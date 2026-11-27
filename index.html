@@ -248,6 +248,7 @@ const FAECHER={
 };
 const LEKTIONEN=[
 {id:'la-1',fach:'la',titel:'Lektion 1: Wo ist Issa?',quelle:'Wörter aus dem Text über Cornelia, Aulus und die Hündin Issa',
+info:['Nominativ (Wer oder was?) ist das Subjekt: servus, catella, māter.','Akkusativ (Wen oder was?) ist meist das Objekt: servum, catellam, mātrem.','Das Prädikat steht oft am Satzende. Die Endung -t heißt er, sie oder es: clāmat = er/sie ruft.','Steht kein Subjekt da, steckt es in der Endung des Prädikats.'],
 woerter:[
 ['familia','die Familie'],['avus','der Großvater'],['pater','der Vater'],['māter','die Mutter'],
 ['fīlius','der Sohn'],['fīlia','die Tochter'],['servus','der Sklave, der Diener'],['catella','das Hündchen'],
@@ -297,36 +298,8 @@ aufgaben:[
 {t:'sent',la:[['Nunc',''],['etiam',''],['māter','S'],['venit','P']],de:['Jetzt','kommt','auch','die Mutter']},
 {t:'sent',la:[['Cornēlia','S'],['patrem','O'],['rogat','P']],de:['Cornelia','fragt','den Vater']}
 ]},
-{id:'en-school',fach:'en',titel:'At school',quelle:'Beispielwörter für Klasse 5, nicht aus deinem Schulbuch',
-woerter:[
-['school','die Schule'],['classroom','das Klassenzimmer'],['teacher','der Lehrer / die Lehrerin'],['pupil','der Schüler / die Schülerin'],
-['friend','der Freund / die Freundin'],['desk','der Schreibtisch, das Pult'],['board','die Tafel'],['exercise book','das Heft'],
-['pencil case','das Federmäppchen'],['ruler','das Lineal'],['rubber','der Radiergummi'],['school bag','die Schultasche'],
-['homework','die Hausaufgaben'],['break','die Pause'],['lesson','die (Unterrichts)stunde'],['timetable','der Stundenplan'],
-['subject','das (Schul)fach'],['easy','leicht, einfach'],['difficult','schwierig'],['late','spät, zu spät'],
-['to start','anfangen, beginnen'],['to listen','zuhören'],['to open','öffnen'],['to close','schließen'],['to write','schreiben'],['to read','lesen']
-],
-auch:{'pupil':['student','schoolboy','schoolgirl'],'friend':['mate'],'desk':['table'],'board':['blackboard','whiteboard','chalkboard'],'exercise book':['exercisebook','notebook','copybook'],
-'pencil case':['pencilcase'],'rubber':['eraser'],'school bag':['schoolbag','bag','backpack','rucksack','satchel'],'break':['break time','breaktime'],'lesson':['class','period'],
-'timetable':['schedule'],'easy':['simple'],'difficult':['hard'],'to start':['to begin'],'to close':['to shut']},
-auchDe:{'classroom':['Klassenraum','Klasse'],'desk':['Tisch','Schultisch'],'board':['Wandtafel'],'exercise book':['Schulheft','Übungsheft'],'pencil case':['Mäppchen','Federmappe','Federtasche','Etui'],
-'rubber':['Radierer'],'school bag':['Schulranzen','Ranzen','Schulrucksack','Tasche'],'homework':['Hausaufgabe'],'break':['Schulpause'],'lesson':['Stunde','Schulstunde','Unterricht'],
-'subject':['Fach','Unterrichtsfach'],'difficult':['schwer'],'late':['verspätet'],'to start':['starten'],'to listen':['hinhören'],'to open':['aufmachen'],'to close':['zumachen'],'teacher':['Lehrkraft']},
-aufgaben:[
-{t:'odd',o:['teacher','pupil','friend','ruler'],a:'ruler',why:'ruler ist ein Gegenstand. Die anderen sind Personen.'},
-{t:'odd',o:['ruler','rubber','pencil case','break'],a:'break',why:'break ist die Pause. Die anderen sind Schulsachen.'},
-{t:'odd',o:['read','write','listen','desk'],a:'desk',why:'desk ist ein Nomen. Die anderen sind Verben.'},
-{t:'odd',o:['easy','difficult','late','lesson'],a:'lesson',why:'lesson ist ein Nomen. Die anderen sind Adjektive.'},
-{t:'gap',q:'I ___ in class 5b.',o:['am','is','are'],a:'am',why:'Nach I steht am.'},
-{t:'gap',q:'My teacher ___ very nice.',o:['am','is','are'],a:'is',why:'Nach he, she oder it (hier: my teacher) steht is.'},
-{t:'gap',q:'Sorry, we ___ late!',o:['am','is','are'],a:'are',why:'Nach we, you und they steht are.'},
-{t:'gap',q:'Please open ___ exercise books.',o:['you','your','yours'],a:'your',why:'euer/eure heißt your.'},
-{t:'gap',q:'Our first ___ is English.',o:['lesson','listen','pupil'],a:'lesson',why:'lesson ist die Unterrichtsstunde.'},
-{t:'puz',q:'Wo ist mein Lineal?',a:['Where','is','my','ruler'],p:'?'},
-{t:'puz',q:'Die Pause beginnt um zehn.',a:['The','break','starts','at','ten']},
-{t:'puz',q:'Mein Lieblingsfach ist Englisch.',a:['My','favourite','subject','is','English']}
-]},
-{id:'en-family',fach:'en',titel:'My family & pronouns',quelle:'Beispielwörter für Klasse 5, nicht aus deinem Schulbuch',
+{id:'en-family',fach:'en',titel:'Theme 1: New in Camden',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
+info:['to be: I am, you are, he/she/it is, we/you/they are.','Fragen mit to be: Is she your sister? – Yes, she is. / No, she isn’t.','Possessivbegleiter: my, your, his, her, its, our, their.','Plural: meist -s (books). Nach s, x, sh, ch: -es (boxes). Konsonant + y wird -ies (families). Ausnahmen: children, men, women.','a vor Konsonant (a dog), an vor Vokal (an apple).'],
 woerter:[
 ['family','die Familie'],['mum','die Mama, die Mutter'],['dad','der Papa, der Vater'],['parents','die Eltern'],
 ['brother','der Bruder'],['sister','die Schwester'],['grandma','die Oma'],['grandpa','der Opa'],['grandparents','die Großeltern'],
@@ -354,11 +327,91 @@ aufgaben:[
 {t:'gap',q:'My brother has got a dog. ___ dog is called Max.',o:['His','Her','Their','My'],a:'His',why:'„Sein Hund“ bei einem Jungen: his.'},
 {t:'gap',q:'We live in Camden. ___ flat is small.',o:['Their','Our','Your','My'],a:'Our',why:'„Unsere Wohnung“: our.'},
 {t:'gap',q:'The pupils are in ___ classroom.',o:['their','there','they','them'],a:'their',why:'„Ihr Klassenzimmer“ bei mehreren: their. Achtung: there heißt „dort“.'},
+{t:'gap',q:'I ___ from Lüneburg.',o:['am','is','are'],a:'am',why:'Nach I steht am.'},
+{t:'gap',q:'Ben and Lisa ___ my friends.',o:['am','is','are'],a:'are',why:'Mehrere Personen (they): are.'},
+{t:'gap',q:'___ you in class 5a?',o:['Am','Is','Are'],a:'Are',why:'Fragen mit to be: Das Verb steht vorne. Bei you: Are.'},
+{t:'gap',q:'Is Emma your sister? – Yes, she ___.',o:['is','are','does'],a:'is',why:'Kurzantwort mit to be: Yes, she is.'},
+{t:'gap',q:'Are you twelve? – No, I ___.',o:['am not',"isn't","aren't"],a:'am not',why:"Kurzantwort mit I: No, I'm not (I am not)."},
+{t:'gap',q:'one box – two ___',o:['boxs','boxes','box'],a:'boxes',why:'Nach s, x, sh und ch hängt man -es an: boxes.'},
+{t:'gap',q:'one family – two ___',o:['familys','families','familyes'],a:'families',why:'Konsonant + y wird zu -ies: families.'},
+{t:'gap',q:'one child – two ___',o:['childs','children','childrens'],a:'children',why:'child hat einen unregelmäßigen Plural: children.'},
+{t:'gap',q:'This is ___ apple.',o:['a','an'],a:'an',why:'Vor einem Vokal (a, e, i, o, u) steht an.'},
+{t:'gap',q:'This is ___ dog.',o:['a','an'],a:'a',why:'Vor einem Konsonanten steht a.'},
 {t:'puz',q:'Das ist meine Schwester.',a:['This','is','my','sister']},
 {t:'puz',q:'Sie wohnt in London.',a:['She','lives','in','London']},
 {t:'puz',q:'Wir haben einen Hund.',a:['We','have','got','a','dog']},
 {t:'puz',q:'Ihr Name ist Lily.',a:['Her','name','is','Lily']},
 {t:'puz',q:'Wie alt bist du?',a:['How','old','are','you'],p:'?'}
+]},
+{id:'en-school',fach:'en',titel:'Theme 2: At school',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
+info:["Besitz mit 's: Tom's bag. Bei Plural auf -s nur ein Apostroph: the pupils' classroom.",'have got: I, you, we, they have got. He, she, it has got. Frage: Have you got …?','can und can’t: I can swim. I can’t sing. Höfliche Bitte: Can I …, please?','Aufforderung: Open your books! Verbot: Don’t talk!'],
+woerter:[
+['school','die Schule'],['classroom','das Klassenzimmer'],['teacher','der Lehrer / die Lehrerin'],['pupil','der Schüler / die Schülerin'],
+['friend','der Freund / die Freundin'],['desk','der Schreibtisch, das Pult'],['board','die Tafel'],['exercise book','das Heft'],
+['pencil case','das Federmäppchen'],['ruler','das Lineal'],['rubber','der Radiergummi'],['school bag','die Schultasche'],
+['homework','die Hausaufgaben'],['break','die Pause'],['lesson','die (Unterrichts)stunde'],['timetable','der Stundenplan'],
+['subject','das (Schul)fach'],['easy','leicht, einfach'],['difficult','schwierig'],['late','spät, zu spät'],
+['to start','anfangen, beginnen'],['to listen','zuhören'],['to open','öffnen'],['to close','schließen'],['to write','schreiben'],['to read','lesen']
+],
+auch:{'pupil':['student','schoolboy','schoolgirl'],'friend':['mate'],'desk':['table'],'board':['blackboard','whiteboard','chalkboard'],'exercise book':['exercisebook','notebook','copybook'],
+'pencil case':['pencilcase'],'rubber':['eraser'],'school bag':['schoolbag','bag','backpack','rucksack','satchel'],'break':['break time','breaktime'],'lesson':['class','period'],
+'timetable':['schedule'],'easy':['simple'],'difficult':['hard'],'to start':['to begin'],'to close':['to shut']},
+auchDe:{'classroom':['Klassenraum','Klasse'],'desk':['Tisch','Schultisch'],'board':['Wandtafel'],'exercise book':['Schulheft','Übungsheft'],'pencil case':['Mäppchen','Federmappe','Federtasche','Etui'],
+'rubber':['Radierer'],'school bag':['Schulranzen','Ranzen','Schulrucksack','Tasche'],'homework':['Hausaufgabe'],'break':['Schulpause'],'lesson':['Stunde','Schulstunde','Unterricht'],
+'subject':['Fach','Unterrichtsfach'],'difficult':['schwer'],'late':['verspätet'],'to start':['starten'],'to listen':['hinhören'],'to open':['aufmachen'],'to close':['zumachen'],'teacher':['Lehrkraft']},
+aufgaben:[
+{t:'odd',o:['teacher','pupil','friend','ruler'],a:'ruler',why:'ruler ist ein Gegenstand. Die anderen sind Personen.'},
+{t:'odd',o:['ruler','rubber','pencil case','break'],a:'break',why:'break ist die Pause. Die anderen sind Schulsachen.'},
+{t:'odd',o:['read','write','listen','desk'],a:'desk',why:'desk ist ein Nomen. Die anderen sind Verben.'},
+{t:'odd',o:['easy','difficult','late','lesson'],a:'lesson',why:'lesson ist ein Nomen. Die anderen sind Adjektive.'},
+{t:'gap',q:'I ___ in class 5b.',o:['am','is','are'],a:'am',why:'Nach I steht am.'},
+{t:'gap',q:'My teacher ___ very nice.',o:['am','is','are'],a:'is',why:'Nach he, she oder it (hier: my teacher) steht is.'},
+{t:'gap',q:'Sorry, we ___ late!',o:['am','is','are'],a:'are',why:'Nach we, you und they steht are.'},
+{t:'gap',q:'Please open ___ exercise books.',o:['you','your','yours'],a:'your',why:'euer/eure heißt your.'},
+{t:'gap',q:'Our first ___ is English.',o:['lesson','listen','pupil'],a:'lesson',why:'lesson ist die Unterrichtsstunde.'},
+{t:'gap',q:'This is ___ bag.',o:["Tom's",'Toms','Tom'],a:"Tom's",why:"Besitz mit 's: Tom's bag heißt Toms Tasche."},
+{t:'gap',q:'The ___ classroom is big.',o:["pupils'","pupil's",'pupils'],a:"pupils'",why:"Viele Schüler: Plural auf -s, dahinter nur ein Apostroph."},
+{t:'gap',q:'She ___ a new pencil case.',o:['have got','has got','is got'],a:'has got',why:'Bei he, she, it heißt es has got.'},
+{t:'gap',q:'We ___ English on Monday.',o:['have got','has got','are got'],a:'have got',why:'Bei I, you, we, they heißt es have got.'},
+{t:'gap',q:'___ you got a ruler?',o:['Have','Has','Are'],a:'Have',why:'Frage mit have got: Have you got …?'},
+{t:'gap',q:'Sorry, I ___ find my homework.',o:["can't",'not can',"don't can"],a:"can't",why:"Die Verneinung von can ist can't (cannot)."},
+{t:'gap',q:'___ I open the window, please?',o:['Can','Do','Am'],a:'Can',why:'Höfliche Bitte um Erlaubnis: Can I …?'},
+{t:'gap',q:'___ your books, please!',o:['Open','Opens','Opening'],a:'Open',why:'Aufforderung: Grundform des Verbs, ohne Subjekt.'},
+{t:'gap',q:'___ talk in class!',o:["Don't",'Not',"Doesn't"],a:"Don't",why:"Verbot: Don't + Grundform."},
+{t:'puz',q:'Wo ist mein Lineal?',a:['Where','is','my','ruler'],p:'?'},
+{t:'puz',q:'Die Pause beginnt um zehn.',a:['The','break','starts','at','ten']},
+{t:'puz',q:'Mein Lieblingsfach ist Englisch.',a:['My','favourite','subject','is','English']}
+]},
+{id:'en-hobbies',fach:'en',titel:'Theme 3: Hobbies and activities',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
+info:['Simple present für Gewohnheiten: I play, he plays.','Bei he, she, it: -s anhängen. Nach s, sh, ch, x und bei go und do: -es (watches, goes, does). Konsonant + y: -ies (tidies).','Fragen: Do you …? Does he …? Verneinung: I don’t … She doesn’t … Nach does und doesn’t steht das Verb ohne -s.','Häufigkeitswörter (always, usually, often, sometimes, never) stehen vor dem Verb, aber hinter am, is, are.'],
+woerter:[
+['hobby','das Hobby'],['free time','die Freizeit'],['to play football','Fußball spielen'],['to ride a bike','Fahrrad fahren'],['to swim','schwimmen'],['to dance','tanzen'],
+['to watch TV','fernsehen'],['to listen to music','Musik hören'],['to meet friends','Freunde treffen'],['to tidy up','aufräumen'],['to help','helfen'],['to wash the dishes','abwaschen, Geschirr spülen'],
+['to cook','kochen'],['to go shopping','einkaufen gehen'],['always','immer'],['usually','normalerweise, meistens'],['often','oft'],['sometimes','manchmal'],['never','nie, niemals'],
+['at the weekend','am Wochenende'],['after school','nach der Schule'],['every day','jeden Tag'],['to like','mögen'],['to hate','hassen']
+],
+auch:{'free time':['spare time','leisure time'],'to ride a bike':['to cycle'],'to watch TV':['to watch television'],'to tidy up':['to tidy'],'to wash the dishes':['to do the dishes','to do the washing-up'],'at the weekend':['on the weekend','at weekends']},
+auchDe:{'to ride a bike':['Rad fahren','Radfahren','Fahrradfahren'],'to swim':['baden'],'to tidy up':['Ordnung machen'],'to wash the dishes':['spülen','abspülen'],'to go shopping':['einkaufen','shoppen','shoppen gehen'],'usually':['gewöhnlich'],'to like':['gern haben','gernhaben']},
+aufgaben:[
+{t:'odd',o:['always','often','never','football'],a:'football',why:'football ist ein Nomen. Die anderen sagen, wie oft etwas passiert.'},
+{t:'odd',o:['to swim','to dance','to cook','hobby'],a:'hobby',why:'hobby ist ein Nomen, die anderen sind Verben.'},
+{t:'odd',o:['plays','watches','goes','play'],a:'play',why:'play hat kein -s. Die anderen sind Formen für he, she, it.'},
+{t:'gap',q:'My brother ___ football every day.',o:['play','plays','playing'],a:'plays',why:'Simple present bei he, she, it: -s anhängen.'},
+{t:'gap',q:'Lisa ___ TV in the evening.',o:['watchs','watches','watch'],a:'watches',why:'Nach ch, sh, s und x hängt man -es an: watches.'},
+{t:'gap',q:'He ___ his homework after school.',o:['do','dos','does'],a:'does',why:'do wird bei he, she, it zu does.'},
+{t:'gap',q:'She ___ to the cinema at the weekend.',o:['go','gos','goes'],a:'goes',why:'go wird bei he, she, it zu goes.'},
+{t:'gap',q:'Tom ___ his room on Saturdays.',o:['tidys','tidies','tidy'],a:'tidies',why:'Konsonant + y wird zu -ies: tidies.'},
+{t:'gap',q:'___ you like music?',o:['Do','Does','Are'],a:'Do',why:'Fragen im simple present: Do bei I, you, we, they.'},
+{t:'gap',q:'___ your sister play the piano?',o:['Do','Does','Is'],a:'Does',why:'Bei he, she, it (your sister): Does. Das Verb bleibt dann ohne -s.'},
+{t:'gap',q:'Does he like fish? – No, he ___.',o:["doesn't","don't","isn't"],a:"doesn't",why:"Kurzantwort bei he: No, he doesn't."},
+{t:'gap',q:'I ___ like spiders.',o:["don't","doesn't",'not'],a:"don't",why:"Verneinung bei I: don't + Grundform."},
+{t:'gap',q:'My dad ___ cook on Mondays.',o:["don't","doesn't","isn't"],a:"doesn't",why:"Verneinung bei he, she, it: doesn't + Grundform."},
+{t:'choice',q:'Welcher Satz ist richtig?',o:['I often play football.','I play often football.','Often I football play.'],a:'I often play football.',why:'Häufigkeitswörter wie often, always und never stehen vor dem Verb.'},
+{t:'choice',q:'Welcher Satz ist richtig?',o:['She is always happy.','She always is happy.','Always she is happy.'],a:'She is always happy.',why:'Bei am, is, are steht das Häufigkeitswort dahinter.'},
+{t:'puz',q:'Ich spiele oft Fußball.',a:['I','often','play','football']},
+{t:'puz',q:'Sie sieht nie fern.',a:['She','never','watches','TV']},
+{t:'puz',q:'Spielt er Gitarre?',a:['Does','he','play','the','guitar'],p:'?'},
+{t:'puz',q:'Wir räumen am Wochenende auf.',a:['We','tidy','up','at','the','weekend']}
 ]},
 /* ---------- MATHE (EdM 5 Niedersachsen, Kapitel 2) ----------
    gen: Namen der Aufgaben-Generatoren unten (GEN), info: Regeln,
@@ -724,22 +777,23 @@ return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data
 function suggest(){let best=null,bv=99;for(const L of lessons()){if(L.woerter.length<2)continue;const a=L.woerter.reduce((s,w)=>s+boxOf(cid(L,w)),0)/L.woerter.length;if(a<bv){bv=a;best=L}}
 if(!best)return '';return `<button class="tip" style="--c:${fa(best.fach).c}" data-act="go" data-v="lesson" data-id="${esc(best.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Vorschlag für heute · ${esc(fa(best.fach).n)}</small><b>${esc(best.titel)}</b></span>${ic('next')}</button>`}
 function mode(k,i,t,d,dis){return `<button class="mode" data-act="start" data-v="${k}" ${dis?'disabled':''}><span class="ic">${ic(i)}</span><b>${t}</b><small>${esc(d)}</small></button>`}
-function aufgDesc(L){const n={odd:'Irrläufer',gap:'Lückensätze',sent:'Satzglieder und Übersetzen',puz:'Satz-Puzzle'};return [...new Set(L.aufgaben.map(a=>n[a.t]))].join(', ')}
+function aufgDesc(L){const n={odd:'Irrläufer',gap:'Lückensätze',sent:'Satzglieder und Übersetzen',puz:'Satz-Puzzle',choice:'Satzbau'};return [...new Set(L.aufgaben.map(a=>n[a.t]))].join(', ')}
 
 function lessonRows(L){const F=fa(L.fach),rows=[],add=(n,keys)=>{let r=0,w=0;for(const k of keys){const e=S.err[k];if(e){r+=e.r;w+=e.w}}rows.push({n,r,t:r+w})};
 if(L.gen)for(const k of L.gen)add(GENNAME[k]||k,['gen:'+k]);
 if(L.woerter.length){if(F.math)add('Fachbegriffe',['v:'+L.id+':f','v:'+L.id+':b']);else{add(`Vokabeln ${F.f} → ${F.t}`,['v:'+L.id+':f']);add(`Vokabeln ${F.t} → ${F.f}`,['v:'+L.id+':b'])}}
 if(L.formen)add('Formen und Genus',['t:'+L.id+':fmc','t:'+L.id+':ftype']);
-for(const t of [...new Set(L.aufgaben.map(a=>a.t))])add(TNAME[t]||t,['t:'+L.id+':'+t]);return rows}
+for(const t of [...new Set(L.aufgaben.map(a=>a.t))])add(t==='choice'&&!F.math?'Satzbau':(TNAME[t]||t),['t:'+L.id+':'+t]);return rows}
 function oftFalsch(prefix,min){return Object.entries(S.err).filter(([k,e])=>k.startsWith(prefix)&&e.w>=min).sort((a,b)=>b[1].w-a[1].w)}
 function statsBlock(L){const h=histOf([L.id]),tests=h.h.filter(x=>x.m==='test'),lt=tests[tests.length-1],rows=lessonRows(L),wf=oftFalsch('w:'+L.id+'|',1).slice(0,8);
 return `<h2>So läuft es bei dir</h2><p class="mut">${h.n?`${h.n} ${h.n===1?'Runde':'Runden'} geübt · ${h.pct} % richtig${lt?` · letzter Probetest: Note ${lt.n}`:''}`:'Noch nicht geübt. Leg los!'}</p>
 ${rows.map(x=>{const p=x.t?Math.round(x.r/x.t*100):0;return `<div class="stat"><span>${esc(x.n)}</span><small class="mut">${x.t?`${x.r} von ${x.t} richtig`:'noch nicht geübt'}</small><span class="tierbar" aria-hidden="true">${x.t?`<i class="${p>=80?'tb3':p>=50?'tb2':'tb1'}" style="width:${Math.max(p,4)}%"></i>`:''}</span></div>`}).join('')}
 ${wf.length?`<p style="margin-top:12px"><b>Oft falsch:</b> ${wf.map(([k,e])=>esc(k.slice(k.indexOf('|')+1))+' ('+e.w+'×)').join(', ')}</p>`:''}`}
+function rulesBox(L){return L.info?`<div class="rules"><h3>Das Wichtigste</h3><ul>${L.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 function mathLesson(L,F,n,tc){const dirs=[['f','Begriff → Bedeutung'],['b','Bedeutung → Begriff'],['mix','Gemischt']],rek=S.best[L.id]?' · Rekord '+S.best[L.id]:'';
 return `${band(L.titel,'fach',`<p class="sub">${esc(L.quelle)}</p>${n?`<div class="seg" role="group" aria-label="Abfragerichtung bei Fachbegriffen">${dirs.map(([k,t])=>`<button data-act="dir" data-v="${k}" aria-pressed="${S.dir===k}">${esc(t)}</button>`).join('')}</div>`:''}`)}
 <main class="wrap">
-${L.info?`<div class="rules"><h3>Das Wichtigste</h3><ul>${L.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+${rulesBox(L)}
 <h2>Spielmodus wählen</h2><div class="modes">
 ${L.gen?mode('rechnen','keyboard','Rechentraining','10 Aufgaben mit Lösungsweg. Was oft falsch ist, kommt öfter dran'):''}
 ${L.gen?mode('blitz','bolt','Kopfrechen-Blitz','60 Sekunden'+rek):''}
@@ -774,6 +828,7 @@ const dirs=[['f',F.f+' → '+F.t],['b',F.t+' → '+F.f],['mix','Gemischt']];
 if(F.math)return mathLesson(L,F,n,tc);
 return `${band(L.titel,'fach',`<p class="sub">${esc(L.quelle)}</p><div class="seg" role="group" aria-label="Abfragerichtung">${dirs.map(([k,t])=>`<button data-act="dir" data-v="${k}" aria-pressed="${S.dir===k}">${esc(t)}</button>`).join('')}</div>`)}
 <main class="wrap">
+${rulesBox(L)}
 ${n?'':'<p class="note">Diese Liste hat noch keine Wörter.</p>'}
 <h2>Spielmodus wählen</h2><div class="modes">
 ${mode('karten','cards','Karteikarten','Umdrehen und selbst prüfen',!n)}
@@ -959,6 +1014,7 @@ const head=(n,txt,t)=>`<p><b>${n}</b> ${txt} <span class="pt">(${ptsOf(t)} P.)</
 const task=t=>t.t==='odd'?`<li>${head('Irrläufer:','Welches Wort passt nicht zu den anderen? Begründe.',t)}<p class="big">${esc(t.o.join(' · '))}</p><div class="ln"></div></li>`
 :t.t==='gap'?`<li>${head('Lücke:','Setze das passende Wort ein.',t)}<p class="big">${esc(t.q.replace('___','____________'))} <span class="pt">(${esc(shuffle(t.o).join(' / '))})</span></p></li>`
 :t.t==='sent'?`<li>${head('Satz:','Unterstreiche Subjekt (einfach), Prädikat (doppelt) und Objekt (Wellenlinie). Übersetze dann ins Deutsche.',t)}<p class="big">${esc(sentLat(t))}</p><div class="ln"></div><div class="ln"></div></li>`
+:t.t==='choice'?`<li>${head('Ankreuzen:',esc(t.q),t)}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`
 :`<li>${head('Übersetzen:','Übersetze ins Englische.',t)}<p class="big">${esc(t.q)}</p><div class="ln"></div></li>`;
 const sol=t=>`<li>${esc(rightOf(t))}${t.why?` <span class="small">${esc(t.why)}</span>`:''}</li>`;
 document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
