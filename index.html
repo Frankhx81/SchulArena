@@ -126,6 +126,8 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .prompt{font-weight:800;font-size:clamp(30px,8vw,46px);overflow-wrap:anywhere}
 .ans{font:800 28px/1.15 'Baloo 2',sans-serif;color:var(--acc);margin-top:10px}
 .back{border-top:2px dashed var(--line);margin-top:16px;padding-top:12px}
+.form{font-size:15px;font-weight:700;color:var(--mut);margin-top:8px;line-height:1.35}
+.wc .m em{display:block;font-style:normal;font-weight:700;color:var(--mut);margin-top:3px}
 .spk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--soft);font-weight:700;font-size:14px}
 .opts{display:grid;gap:10px;margin-top:18px}
 .opt{min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 14px;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--line);text-align:center;overflow-wrap:anywhere}
@@ -226,6 +228,8 @@ html,body{background:#fff!important;color:#000!important}
    INHALTE – neue Lektionen einfach hier unten anhängen.
    woerter: [Fremdwort, Bedeutung, Notiz (optional)]
    Mehrere Bedeutungen mit Komma trennen.
+   formen (Latein): Nomen → [Genitiv, Genus m/f/n, Akkusativ],
+                    Verb → 'Infinitiv'
    aufgaben: odd = Irrläufer, gap = Lückensatz,
              sent = Satzglieder + Übersetzen (S/P/O), puz = Satz-Puzzle
    ========================================================= */
@@ -236,7 +240,7 @@ const FAECHER={
 const LEKTIONEN=[
 {id:'la-1',fach:'la',titel:'Lektion 1: Wo ist Issa?',quelle:'Wörter aus dem Text über Cornelia, Aulus und die Hündin Issa',
 woerter:[
-['familia','die Familie'],['avus','der Großvater'],['pater','der Vater','Als Objekt: patrem'],['māter','die Mutter'],
+['familia','die Familie'],['avus','der Großvater'],['pater','der Vater'],['māter','die Mutter'],
 ['fīlius','der Sohn'],['fīlia','die Tochter'],['servus','der Sklave, der Diener'],['catella','das Hündchen'],
 ['clāmor','das Geschrei, der Lärm'],['ātrium','das Atrium','Die Eingangshalle des römischen Hauses'],
 ['lūdit','er/sie spielt'],['cantat','er/sie singt'],['gaudet','er/sie freut sich'],['venit','er/sie kommt'],
@@ -246,6 +250,13 @@ woerter:[
 ['hodiē','heute'],['subitō','plötzlich'],['nunc','jetzt, nun'],['tum','dann, da'],['ibī','dort'],['ubī?','wo?'],
 ['quid?','was?'],['ecce','sieh da!, schau!'],['nam','denn'],['sed','aber, sondern'],['et','und, auch'],['etiam','auch, sogar'],['nōn','nicht']
 ],
+formen:{
+'familia':['familiae','f','familiam'],'avus':['avī','m','avum'],'pater':['patris','m','patrem'],'māter':['mātris','f','mātrem'],
+'fīlius':['fīliī','m','fīlium'],'fīlia':['fīliae','f','fīliam'],'servus':['servī','m','servum'],'catella':['catellae','f','catellam'],
+'clāmor':['clāmōris','m','clāmōrem'],'ātrium':['ātriī','n','ātrium'],
+'lūdit':'lūdere','cantat':'cantāre','gaudet':'gaudēre','venit':'venīre','exspectat':'exspectāre','est':'esse','clāmat':'clāmāre',
+'audit':'audīre','rogat':'rogāre','currit':'currere','quaerit':'quaerere','videt':'vidēre','intrat':'intrāre','rīdet':'rīdēre','tenet':'tenēre'
+},
 aufgaben:[
 {t:'odd',o:['avus','māter','pater','servus'],a:'servus',why:'servus gehört nicht zur Familie. Die anderen sind Familienmitglieder.'},
 {t:'odd',o:['cantat','gaudet','currit','catella'],a:'catella',why:'catella ist ein Nomen. Die anderen sind Verben.'},
@@ -396,12 +407,27 @@ const byId=id=>lessons().find(l=>l.id===id);
 function fa(f){if(FAECHER[f])return FAECHER[f];const n=String(f||'').slice(2)||'Anderes Fach';return {n,c:'var(--x)',f:'Wort',t:'Bedeutung',neutral:true}}
 function faecher(){const s=['la','en'];for(const o of S.own)if(!s.includes(o.fach))s.push(o.fach);return s}
 const cid=(L,w)=>L.id+'|'+w[0];
+const GN={m:'Maskulinum',f:'Femininum',n:'Neutrum'};
+const fm=(L,w)=>(L&&L.formen&&L.formen[w[0]])||null;
+function formLine(L,w){const f=fm(L,w);if(!f)return '';return Array.isArray(f)?`${w[0]}, ${f[0]} ${f[1]} · ${GN[f[1]]} · Akkusativ: ${f[2]}`:`Infinitiv: ${f}`}
+function shortForm(L,w){const f=fm(L,w);if(!f)return '';return Array.isArray(f)?`${f[0]} ${f[1]}`:`Inf. ${f}`}
+const formP=(L,w)=>{const t=formLine(L,w);return t?`<p class="form">${esc(t)}</p>`:''};
 const boxOf=id=>(S.cards[id]&&S.cards[id].b)||0;
 function tierCounts(Ls){const t=[0,0,0,0,0,0];for(const L of Ls)for(const w of L.woerter)t[boxOf(cid(L,w))]++;return t}
 function countMin(m){let n=0;for(const k in S.cards)if(S.cards[k].b>=m)n++;return n}
 const canSpeak=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-const spk=t=>canSpeak?`<button class="spk" data-act="speak" data-v="${esc(t)}">${ic('speaker')} Anhören</button>`:'';
+let voices=[],spFail=0;
+function loadVoices(){try{voices=window.speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
+if(canSpeak){loadVoices();try{window.speechSynthesis.addEventListener('voiceschanged',()=>{const had=voices.length;loadVoices();if(!had&&voices.length&&(V.v==='game'||V.v==='settings'))render()})}catch(e){}}
+const enVoice=()=>voices.find(v=>/^en[-_]GB/i.test(v.lang))||voices.find(v=>/^en[-_](US|AU|IE)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+const speakOk=()=>canSpeak&&!S.noSpeak&&!!enVoice();
+function failSpeak(){spFail++;if(spFail>=2){S.noSpeak=true;save();render();toast('Vorlesen klappt auf diesem Gerät leider nicht. Der Knopf ist jetzt aus und lässt sich in den Einstellungen wieder einschalten.')}else toast('Vorlesen hat nicht geklappt. Ist der Ton an und das Gerät nicht lautlos?')}
+function speak(t){const v=enVoice();if(!v)return failSpeak();try{const ss=window.speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();
+const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.9;u.volume=1;let ok=false;
+u.onstart=()=>{ok=true;spFail=0};u.onend=()=>{ok=true};u.onboundary=()=>{ok=true};
+u.onerror=e=>{if(!ok&&e&&e.error!=='interrupted'&&e.error!=='canceled'){ok=true;failSpeak()}};
+ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking){ok=true;failSpeak()}},3500)}catch(e){failSpeak()}}
+const spk=t=>speakOk()?`<button class="spk" data-act="speak" data-v="${esc(t)}">${ic('speaker')} Anhören</button>`:'';
 let AC=null;
 function beep(ok){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.26);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.28)}catch(e){}}
 let tT;function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),3400)}
@@ -427,13 +453,20 @@ function askTxt(it,L){const F=fa(L.fach);if(F.neutral)return it.dir==='f'?'Was b
 function pick(L,n){const t=today();const ws=L.woerter.map(w=>{const id=cid(L,w),c=S.cards[id];return {w,cid:id,k:(c?c.b:0)+(c&&c.d===t&&c.b>=2?3:0)+Math.random()*1.5}});ws.sort((a,b)=>a.k-b.k);return ws.slice(0,n).map(x=>({w:x.w,cid:x.cid,dir:dirFor()}))}
 function opts(L,it){const a=A(it);let pool=L.woerter;if(pool.length<4)pool=lessons().filter(x=>x.fach===L.fach).flatMap(x=>x.woerter);const other=[...new Set(shuffle(pool.map(w=>it.dir==='f'?w[1]:w[0])).filter(x=>x!==a))].slice(0,3);return shuffle([a,...other])}
 function taskRound(L,n){const g={};for(const a of L.aufgaben)(g[a.t]=g[a.t]||[]).push(a);const ls=Object.values(g).map(shuffle);const out=[];while(out.length<n&&ls.some(x=>x.length))for(const x of ls)if(x.length&&out.length<n)out.push(Object.assign({},x.shift()));return out}
-function buildTest(L){const ws=shuffle(L.woerter).slice(0,10);return ws.map((w,i)=>({w,cid:cid(L,w),dir:i%2?'b':'f',t:'type'})).concat(taskRound(L,6))}
+function formRound(L,n){if(!L.formen||n<1)return [];const g=[],a=[],v=[];
+for(const w of L.woerter){const f=fm(L,w);if(!f)continue;
+if(Array.isArray(f)){g.push({t:'fmc',q:`Welches Genus hat ${w[0]}?`,o:['Maskulinum','Femininum','Neutrum'],a:GN[f[1]],why:`${w[0]}, ${f[0]} ${f[1]}: ${GN[f[1]]}`});
+a.push({t:'ftype',q:`Wie lautet der Genitiv von ${w[0]}?`,a:f[0],why:`${w[0]}, ${f[0]} ${f[1]}`});
+a.push({t:'ftype',q:`Wie lautet der Akkusativ von ${w[0]}?`,a:f[2],why:`Nominativ ${w[0]}, Akkusativ ${f[2]}`})}
+else v.push({t:'ftype',q:`Zu welchem Infinitiv gehört ${w[0]}?`,a:f,why:`${w[0]} (${w[1]}) kommt von ${f}.`})}
+const ls=[shuffle(g),shuffle(a),shuffle(v)],out=[];while(out.length<n&&ls.some(x=>x.length))for(const x of ls)if(x.length&&out.length<n)out.push(x.shift());return shuffle(out)}
+function buildTest(L){const ws=shuffle(L.woerter).slice(0,10);return ws.map((w,i)=>({w,cid:cid(L,w),dir:i%2?'b':'f',t:'type'})).concat(formRound(L,3),taskRound(L,6))}
 function blitzItem(){const L=byId(sess.lid),last=sess.q.length?sess.q[sess.q.length-1].w:null;let w,n=0;do{w=L.woerter[Math.floor(Math.random()*L.woerter.length)]}while(L.woerter.length>1&&w===last&&++n<10);return {w,cid:cid(L,w),dir:dirFor(),t:'mc'}}
 const sentLat=it=>it.la.map(x=>x[0]).join(' ')+(it.p||'.');
 const sentDe=it=>it.de.join(' ')+(it.p||'.');
 function rolesSol(it){return ['S','P','O'].map(r=>{const ws=it.la.filter(x=>x[1]===r).map(x=>x[0]);return ws.length?RN[r]+': '+ws.join(', '):(r==='S'?'Subjekt: steckt im Prädikat':'')}).filter(Boolean).join(' · ')}
 function promptOf(it){return it.w?P(it):it.t==='odd'?'Irrläufer: '+it.o.join(' · '):it.t==='gap'?it.q:it.t==='sent'?sentLat(it):it.q}
-function rightOf(it){return it.w?A(it):(it.t==='odd'||it.t==='gap')?it.a:it.t==='sent'?rolesSol(it)+' | '+sentDe(it):it.a.join(' ')+(it.p||'.')}
+function rightOf(it){return it.w?A(it):(it.t==='odd'||it.t==='gap'||it.t==='fmc'||it.t==='ftype')?it.a:it.t==='sent'?rolesSol(it)+' | '+sentDe(it):it.a.join(' ')+(it.p||'.')}
 
 function startSession(mode,lid,items){const L=byId(lid);if(!L)return;let q=[];
 if(items)q=items.map(x=>Object.assign({},x,{re:false}));
@@ -441,6 +474,7 @@ else if(mode==='karten')q=pick(L,12).map(x=>Object.assign(x,{t:'card'}));
 else if(mode==='quiz')q=pick(L,10).map(x=>Object.assign(x,{t:'mc'}));
 else if(mode==='schreiben')q=pick(L,10).map(x=>Object.assign(x,{t:'type'}));
 else if(mode==='aufgaben')q=taskRound(L,10);
+else if(mode==='formen')q=formRound(L,10);
 else if(mode==='test')q=buildTest(L);
 const base=sess&&mode==='fehler'?sess.base:mode;
 sess={mode,base,lid,q,i:0,cur:{},right:0,total:0,pts:0,max:0,combo:0,best:0,xp:0,up:0,miss:[],log:[],test:mode==='test',levelUp:false,newBadges:[]};
@@ -518,6 +552,7 @@ ${mode('karten','cards','Karteikarten','Umdrehen und selbst prüfen',!n)}
 ${mode('quiz','quiz','Quiz','10 Fragen mit Antworten zum Antippen',n<2)}
 ${mode('schreiben','keyboard','Schreiben','Die Übersetzung selbst eintippen',!n)}
 ${mode('blitz','bolt','Blitzrunde','60 Sekunden'+(S.best[L.id]?' · Rekord '+S.best[L.id]:''),n<2)}
+${L.formen?mode('formen','scroll','Formen und Genus','Genitiv, Akkusativ, Genus und Infinitiv'):''}
 ${L.aufgaben.length?mode('aufgaben','puzzle','Aufgaben',aufgDesc(L)):''}
 ${mode('test','test','Probetest','Wie eine Klassenarbeit, mit Note',!n)}
 </div>
@@ -525,7 +560,7 @@ ${mode('test','test','Probetest','Wie eine Klassenarbeit, mit Note',!n)}
 <p class="mut" style="font-size:14px;margin-top:8px">Jedes Mal neu gemischt, mit Lösungen auf der letzten Seite. Als PDF auf dem iPad: im Druckfenster das Teilen-Symbol antippen und „In Dateien sichern“ wählen.</p>
 <h2>Deine Sammelkarten <small>${tc[3]+tc[4]+tc[5]} von ${n} auf Gold oder höher</small></h2>
 <p class="mut">Tippe eine Karte an, um die Bedeutung zu sehen. Jede richtige Antwort lässt sie aufsteigen: ${TIERS.slice(1).join(' → ')}. Ab Silber geht es höchstens eine Stufe pro Tag hoch, damit die Wörter hängen bleiben.</p>
-<div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w));return `<button class="wc t${b}" data-act="flipc"><span class="t">${TIERS[b]}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}</span></button>`}).join('')}</div>
+<div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w));return `<button class="wc t${b}" data-act="flipc"><span class="t">${TIERS[b]}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}${shortForm(L,w)?`<em>${esc(shortForm(L,w))}</em>`:''}</span></button>`}).join('')}</div>
 ${L.own?`<h2>Deine Liste</h2>${ph?`<button class="photo" data-act="bigphoto" aria-label="Foto vergrößern"><img src="${esc(ph)}" alt="Foto zur Liste"></button>`:''}<div class="acts"><button class="btn alt" data-act="edit" data-id="${esc(L.id)}">${ic('pen')} Bearbeiten</button><button class="btn alt" data-act="del" data-id="${esc(L.id)}">${ic('trash')} Löschen</button></div>`:''}
 <div style="height:40px"></div></main>`},
 game(){const s=sess,L=byId(s.lid),it=s.q[s.i],blitz=s.mode==='blitz',left=Math.max(0,(s.end||0)-Date.now());
@@ -560,6 +595,7 @@ settings(){return `${band('Einstellungen','home')}<main class="wrap narrow">
 <h2>Dein Name</h2><form class="rowf" data-act="setname"><input id="nm" class="inp sm" value="${esc(S.name)}" maxlength="24" placeholder="Dein Name" autocomplete="off"><button class="btn" type="submit">Speichern</button></form>
 <h2>Tagesziel</h2><div class="seg2" role="group" aria-label="Tagesziel">${[50,100,150,200].map(g=>`<button data-act="goal" data-v="${g}" aria-pressed="${S.goal===g}">${g} XP</button>`).join('')}</div>
 <h2>Töne</h2><button class="btn alt" data-act="sound">${S.sound?'Töne sind an: ausschalten':'Töne sind aus: einschalten'}</button>
+<h2>Vorlesen bei Englisch</h2>${canSpeak&&enVoice()?`<button class="btn alt" data-act="tts">${S.noSpeak?'Vorlesen ist aus: einschalten und testen':'Vorlesen ist an: ausschalten'}</button><p class="mut" style="margin-top:10px">Kein Ton? Lautstärke prüfen und das Gerät nicht auf lautlos stellen.</p>`:'<p class="mut">Auf diesem Gerät gibt es keine englische Vorlesestimme. Der Knopf „Anhören“ wird deshalb nicht angezeigt.</p>'}
 <h2>Auf anderem Gerät weiterlernen</h2>
 <p>Dein Fortschritt liegt nur auf diesem Gerät. So nimmst du ihn mit, zum Beispiel vom iPad aufs iPhone:</p>
 <ol class="steps"><li>Hier auf „Code kopieren“ tippen.</li><li>Den Code an dich selbst schicken, zum Beispiel per AirDrop oder Nachricht.</li><li>Auf dem anderen Gerät diese Seite öffnen, unten den Code einfügen und „Übernehmen“ tippen.</li></ol>
@@ -578,7 +614,8 @@ let title=c.ok?(c.typo?'Fast perfekt!':c.praise):'Nicht ganz.',body='';
 if(it.t==='sent'){title=c.ok?'Perfekt!':(c.rok?'Satzglieder richtig!':c.tok?'Übersetzung richtig!':'Nicht ganz.');
 body=`<p>Satzglieder: ${c.rok?'richtig':'noch nicht'} · Übersetzung: ${c.tok?'richtig':'noch nicht'}</p>${c.rok?'':`<p>${esc(rolesSol(it))}</p>`}${c.tok?'':`<p>Richtig: <strong>${esc(sentDe(it))}</strong></p>`}`}
 else if(it.t==='puz'){body=c.ok?'':`<p>Richtig: <strong>${esc(rightOf(it))}</strong></p>`}
-else{const r=rightOf(it);if(!c.ok)body+=`<p>Richtig ist: <strong>${esc(r)}</strong></p>`;if(c.typo)body+=`<p>Achte auf die Schreibweise: <strong>${esc(r)}</strong></p>`;if(it.w&&!c.ok&&it.w[2])body+=`<p class="mut">${esc(it.w[2])}</p>`;
+else{const r=rightOf(it);if(!c.ok)body+=`<p>Richtig ist: <strong>${esc(r)}</strong></p>`;if(c.typo)body+=`<p>Achte auf die Schreibweise: <strong>${esc(r)}</strong></p>`;if(it.w&&it.dir==='b'){const fl=formLine(byId(sess.lid),it.w);if(fl)body+=`<p class="mut">${esc(fl)}</p>`}
+if(it.w&&!c.ok&&it.w[2])body+=`<p class="mut">${esc(it.w[2])}</p>`;
 if(it.w&&!c.ok&&it.dir==='b'&&fa(byId(sess.lid).fach).voice)body+=spk(it.w[0])}
 if(it.why)body+=`<p>${esc(it.why)}</p>`;
 return `<div class="fb ${c.ok?'ok':'bad'}" role="status"><b><span>${esc(title)}</span>${c.gain?`<span class="pop">+${c.gain} XP</span>`:''}</b>${body}</div>${c.auto?'':'<button class="btn full" data-act="next" id="nextb">Weiter</button>'}`}
@@ -590,13 +627,13 @@ return `<div class="qcard"><p class="ask">${askText}</p><p class="sentq">${esc(p
 ${c.done?'':`<button class="btn full" data-act="checkpuz" ${c.built.length===ans.length?'':'disabled'}>Prüfen</button>`}`}
 const ITEM={
 card(it,L){const c=sess.cur,en=!!fa(L.fach).voice;
-return `<div class="qcard"><p class="ask">${c.flip?'Hast du es gewusst?':'Überleg dir die Bedeutung, dann dreh die Karte um.'}</p><p class="prompt">${esc(P(it))}</p>${en&&it.dir==='f'?spk(it.w[0]):''}
-${c.flip?`<div class="back"><p class="ans">${esc(A(it))}</p>${en&&it.dir==='b'?spk(it.w[0]):''}${it.w[2]?`<p class="mut">${esc(it.w[2])}</p>`:''}</div>`:''}</div>
+return `<div class="qcard"><p class="ask">${c.flip?'Hast du es gewusst?':'Überleg dir die Bedeutung, dann dreh die Karte um.'}</p><p class="prompt">${esc(P(it))}</p>${it.dir==='f'?formP(L,it.w):''}${en&&it.dir==='f'?spk(it.w[0]):''}
+${c.flip?`<div class="back"><p class="ans">${esc(A(it))}</p>${it.dir==='b'?formP(L,it.w):''}${en&&it.dir==='b'?spk(it.w[0]):''}${it.w[2]?`<p class="mut">${esc(it.w[2])}</p>`:''}</div>`:''}</div>
 <div class="acts">${c.flip?'<button class="btn alt" data-act="self" data-v="0">Noch nicht</button><button class="btn" data-act="self" data-v="1">Gewusst</button>':'<button class="btn" data-act="flip" id="nextb">Umdrehen</button>'}</div>`},
 mc(it,L){const c=sess.cur;if(!c.o)c.o=opts(L,it);
-return `<div class="qcard"><p class="ask">${esc(askTxt(it,L))}</p><p class="prompt">${esc(P(it))}</p>${fa(L.fach).voice&&it.dir==='f'?spk(it.w[0]):''}</div>${optBtns(c,A(it))}${fb(it)}`},
+return `<div class="qcard"><p class="ask">${esc(askTxt(it,L))}</p><p class="prompt">${esc(P(it))}</p>${it.dir==='f'?formP(L,it.w):''}${fa(L.fach).voice&&it.dir==='f'?spk(it.w[0]):''}</div>${optBtns(c,A(it))}${fb(it)}`},
 type(it,L){const c=sess.cur;
-return `<div class="qcard"><p class="ask">${esc(askTxt(it,L))}</p><p class="prompt">${esc(P(it))}</p>${fa(L.fach).voice&&it.dir==='f'?spk(it.w[0]):''}</div>
+return `<div class="qcard"><p class="ask">${esc(askTxt(it,L))}</p><p class="prompt">${esc(P(it))}</p>${it.dir==='f'?formP(L,it.w):''}${fa(L.fach).voice&&it.dir==='f'?spk(it.w[0]):''}</div>
 <form class="tform" data-act="type"><input id="ans" class="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Deine Antwort" aria-label="Deine Antwort" value="${esc(c.g||'')}" ${c.done?'disabled':''}>${c.done?'':'<button class="btn full" type="submit">Prüfen</button>'}</form>
 ${L.fach==='la'&&it.dir==='b'&&!c.done?'<p class="mut c" style="margin-top:10px;font-size:14px">Die Längenstriche (ā, ē …) musst du nicht mittippen.</p>':''}${fb(it)}`},
 odd(it){const c=sess.cur;if(!c.o)c.o=shuffle(it.o);
@@ -613,7 +650,13 @@ return `<div class="qcard"><p class="ask">Schritt 1 von 2: Markiere die Satzglie
 ${shown?`<div class="fb ${c.rok?'ok':'bad'}" role="status"><b><span>${c.rok?'Alles richtig markiert!':'Noch nicht ganz.'}</span></b>${c.rok?'':`<p>${esc(rolesSol(it))}</p>`}${it.tip?`<p>${esc(it.tip)}</p>`:''}</div>`:''}
 ${c.rc?(sess.test?'':'<button class="btn full" data-act="toph1" id="nextb">Weiter zur Übersetzung</button>'):'<button class="btn full" data-act="checkroles">Prüfen</button>'}`}
 return puzzleUI(sentLat(it),it.de,c,'Schritt 2 von 2: Übersetze ins Deutsche')+fb(it)},
-puz(it){return puzzleUI(it.q,it.a,sess.cur,'Übersetze ins Englische')+fb(it)}
+puz(it){return puzzleUI(it.q,it.a,sess.cur,'Übersetze ins Englische')+fb(it)},
+fmc(it){const c=sess.cur;if(!c.o)c.o=it.o.slice();
+return `<div class="qcard"><p class="ask">Formen und Genus</p><p class="sentq">${esc(it.q)}</p></div>${optBtns(c,it.a)}${fb(it)}`},
+ftype(it){const c=sess.cur;
+return `<div class="qcard"><p class="ask">Formen und Genus</p><p class="sentq">${esc(it.q)}</p></div>
+<form class="tform" data-act="type"><input id="ans" class="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Deine Antwort" aria-label="Deine Antwort" value="${esc(c.g||'')}" ${c.done?'disabled':''}>${c.done?'':'<button class="btn full" type="submit">Prüfen</button>'}</form>
+${c.done?'':'<p class="mut c" style="margin-top:10px;font-size:14px">Die Längenstriche (ā, ē …) musst du nicht mittippen. Die Endung muss genau stimmen.</p>'}${fb(it)}`}
 };
 
 /* ---------- Eigene Listen ---------- */
@@ -633,7 +676,10 @@ if(!ok)toast('Das Foto war zu groß zum Speichern. Es bleibt nur, bis du die Sei
 function printSheet(L){const F=fa(L.fach),tasks=taskRound(L,6),ws=shuffle(L.woerter).slice(0,tasks.length?10:20);
 const voc=ws.map((w,i)=>({w,dir:i%2?'b':'f'}));
 const ptsOf=t=>t.t==='sent'?4:t.t==='puz'?2:1;
-const max=voc.length+tasks.reduce((s,t)=>s+ptsOf(t),0);
+const nouns=shuffle(L.woerter.filter(w=>Array.isArray(fm(L,w)))).slice(0,4),verbs=shuffle(L.woerter.filter(w=>typeof fm(L,w)==='string')).slice(0,3);
+const fpts=nouns.length*3+verbs.length;
+const max=voc.length+fpts+tasks.reduce((s,t)=>s+ptsOf(t),0);
+const lex=w=>{const f=fm(L,w);return Array.isArray(f)?`${w[0]}, ${f[0]} ${f[1]}`:w[0]};
 const head=(n,txt,t)=>`<p><b>${n}</b> ${txt} <span class="pt">(${ptsOf(t)} P.)</span></p>`;
 const task=t=>t.t==='odd'?`<li>${head('Irrläufer:','Welches Wort passt nicht zu den anderen? Begründe.',t)}<p class="big">${esc(t.o.join(' · '))}</p><div class="ln"></div></li>`
 :t.t==='gap'?`<li>${head('Lücke:','Setze das passende Wort ein.',t)}<p class="big">${esc(t.q.replace('___','____________'))} <span class="pt">(${esc(shuffle(t.o).join(' / '))})</span></p></li>`
@@ -643,10 +689,13 @@ const sol=t=>`<li>${esc(rightOf(t))}${t.why?` <span class="small">${esc(t.why)}<
 document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
 <h2>Teil A: Vokabeln <span class="pt">(${voc.length} P.)</span></h2>
-<table><thead><tr><th>${esc(F.f)}</th><th>${esc(F.t)}</th></tr></thead><tbody>${voc.map(v=>`<tr><td>${v.dir==='f'?esc(v.w[0]):''}</td><td>${v.dir==='b'?esc(v.w[1]):''}</td></tr>`).join('')}</tbody></table>
-${tasks.length?`<h2>Teil B: Aufgaben</h2><ol>${tasks.map(task).join('')}</ol>`:''}
-<div class="sol"><h1>Lösungen</h1><h2>Teil A</h2><ol>${voc.map(v=>`<li>${esc(v.w[0])} = ${esc(v.w[1])}</li>`).join('')}</ol>
-${tasks.length?`<h2>Teil B</h2><ol>${tasks.map(sol).join('')}</ol>`:''}
+<table><thead><tr><th>${esc(F.f)}</th><th>${esc(F.t)}</th></tr></thead><tbody>${voc.map(v=>`<tr><td>${v.dir==='f'?esc(lex(v.w)):''}</td><td>${v.dir==='b'?esc(v.w[1]):''}</td></tr>`).join('')}</tbody></table>
+${fpts?`<h2>Teil B: Formen <span class="pt">(${fpts} P.)</span></h2><table><thead><tr><th>Wort</th><th>Genitiv</th><th>Genus</th><th>Akkusativ</th></tr></thead><tbody>${nouns.map(w=>`<tr><td>${esc(w[0])}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
+${verbs.length?`<table style="margin-top:10px"><thead><tr><th>Verbform</th><th>Infinitiv</th></tr></thead><tbody>${verbs.map(w=>`<tr><td>${esc(w[0])}</td><td></td></tr>`).join('')}</tbody></table>`:''}`:''}
+${tasks.length?`<h2>Teil ${fpts?'C':'B'}: Aufgaben</h2><ol>${tasks.map(task).join('')}</ol>`:''}
+<div class="sol"><h1>Lösungen</h1><h2>Teil A</h2><ol>${voc.map(v=>`<li>${esc(lex(v.w))} = ${esc(v.w[1])}</li>`).join('')}</ol>
+${fpts?`<h2>Teil B</h2><ol>${nouns.map(w=>{const f=fm(L,w);return `<li>${esc(w[0])}: Genitiv ${esc(f[0])} · ${GN[f[1]]} · Akkusativ ${esc(f[2])}</li>`}).join('')}${verbs.map(w=>`<li>${esc(w[0])}: Infinitiv ${esc(fm(L,w))}</li>`).join('')}</ol>`:''}
+${tasks.length?`<h2>Teil ${fpts?'C':'B'}</h2><ol>${tasks.map(sol).join('')}</ol>`:''}
 <p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`;
 try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
 
@@ -700,6 +749,7 @@ rmphoto:()=>{draft.photo='';render()},
 bigphoto:(v,b)=>b.classList.toggle('big'),
 goal:v=>{S.goal=+v;save();render()},
 sound:()=>{S.sound=!S.sound;save();render();if(S.sound)beep(true)},
+tts:()=>{S.noSpeak=!S.noSpeak;spFail=0;save();if(!S.noSpeak)speak('Hello! This is your English voice.');render()},
 export:()=>{const code=makeCode();let copied=false;
 const fail=()=>{const ta=document.getElementById('codeout');if(ta){ta.focus();ta.select()}toast('Bitte den Code markieren und kopieren.')};
 try{navigator.clipboard.writeText(code).then(()=>toast('Code kopiert. Jetzt auf dem anderen Gerät einfügen.'),fail);copied=true}catch(e){}
@@ -715,7 +765,7 @@ function render(){document.documentElement.style.setProperty('--acc',accFor());c
 const a=document.getElementById('ans');if(a&&!a.disabled&&V.v==='game')a.focus();else{const n=document.getElementById('nextb');if(n&&V.v==='game')n.focus({preventScroll:true})}}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b,e)});
 app.addEventListener('submit',e=>{e.preventDefault();const a=e.target.dataset.act;
-if(a==='type'){const s=sess,c=s.cur,it=s.q[s.i];if(c.done)return;const g=document.getElementById('ans').value;if(!g.trim())return;const r=check(g,A(it));c.g=g;c.typo=r===1;answer(r>0,{g,pts:s.test?(r===2?1:r===1?.5:0):undefined});if(s.test)return next();render()}
+if(a==='type'){const s=sess,c=s.cur,it=s.q[s.i];if(c.done)return;const g=document.getElementById('ans').value;if(!g.trim())return;let r=check(g,it.t==='ftype'?it.a:A(it));if(it.t==='ftype'&&r!==2)r=0;c.g=g;c.typo=r===1;answer(r>0,{g,pts:s.test?(r===2?1:r===1?.5:0):undefined});if(s.test)return next();render()}
 else if(a==='savelist')saveList();
 else if(a==='setname'){const el=document.getElementById('nm'),n=el?el.value.trim().slice(0,24):'';if(n){S.name=n;save();render();toast('Hallo, '+n+'!')}}});
 app.addEventListener('input',e=>{if(V.v!=='edit'||!draft)return;const t=e.target;if(t.id==='ol-name')draft.name=t.value;else if(t.id==='ol-other')draft.other=t.value;else if(t.id==='ol-words'){draft.text=t.value;const c=document.getElementById('cnt');if(c)c.textContent=parseWords(t.value).length+' Wörter erkannt'}});
