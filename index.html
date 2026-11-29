@@ -16,7 +16,7 @@
    PICTURE: the player card on top; each list shows its deck of word cards
    COLOUR and TYPE: Pompeian red for Latin, London blue for English, gold for XP; Baloo 2 + Lexend
    LAYOUT: one column on iPhone, wider grids on iPad; every target at least 48px */
-:root{--bg:#fbfaf7;--ink:#17181f;--mut:#5b5e6b;--card:#fff;--soft:#f0eee9;--line:#e3e0d8;--la:#b8292a;--en:#2350d0;--ma:#6a3fb5;--x:#4f566b;--gold:#f2b200;--ok:#13915a;--bad:#d1323a;--acc:var(--la);color-scheme:light}
+:root{--bg:#fbfaf7;--ink:#17181f;--mut:#5b5e6b;--card:#fff;--soft:#f0eee9;--line:#e3e0d8;--la:#b8292a;--en:#2350d0;--ma:#6a3fb5;--ku:#0f7f82;--x:#4f566b;--gold:#f2b200;--ok:#13915a;--bad:#d1323a;--acc:var(--la);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111219;--ink:#f1f1f4;--mut:#a6a9b6;--card:#1b1c26;--soft:#262836;--line:#33354a;--ok:#2bb673;--bad:#ff5a62;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#111219;--ink:#f1f1f4;--mut:#a6a9b6;--card:#1b1c26;--soft:#262836;--line:#33354a;--ok:#2bb673;--bad:#ff5a62;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -168,6 +168,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tile2{min-height:48px;padding:0 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:17px}
 .tile2.in{border-color:var(--acc)}
 .tile2.ghost{opacity:.25;display:inline-flex;align-items:center;box-shadow:none}
+.sw{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.swt{flex:1 1 52px;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:15px}
+.swt i{display:block;width:100%;height:62px;border-radius:10px;border:2px solid var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.swt.in i{border-color:var(--acc)}.swt.ghost{opacity:.25}
+.line .swt{flex:0 1 64px}
 .res{text-align:center;padding-top:28px}
 .rhead{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px 18px;box-shadow:0 8px 0 var(--line);display:grid;gap:8px;justify-items:center}
 .big{font-weight:800;font-size:clamp(34px,8vw,52px)}
@@ -219,6 +224,7 @@ html,body{background:#fff!important;color:#000!important}
 #sheet .big{font-size:13.5pt;font-weight:700;margin:4px 0}
 #sheet .ln{border-bottom:1px solid #888;height:26px}
 #sheet .pt{color:#444;font-size:10pt;white-space:nowrap}
+#sheet .sw{justify-content:flex-start}#sheet .swt{flex:0 0 70px}#sheet .swt i{height:40px;border:1px solid #888}
 #sheet .sol{break-before:page}
 #sheet .sol li{margin-bottom:6px}
 #sheet .small{font-size:9.5pt;color:#444}
@@ -244,7 +250,8 @@ html,body{background:#fff!important;color:#000!important}
 const FAECHER={
   la:{n:'Latein',c:'var(--la)',f:'Latein',t:'Deutsch'},
   en:{n:'Englisch',c:'var(--en)',f:'Englisch',t:'Deutsch',voice:'en-GB'},
-  ma:{n:'Mathe',c:'var(--ma)',f:'Begriff',t:'Bedeutung',neutral:true,math:true}
+  ma:{n:'Mathe',c:'var(--ma)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Rechentraining',trainD:'10 Aufgaben mit Lösungsweg. Was oft falsch ist, kommt öfter dran',blitz:'Kopfrechen-Blitz',sub:'Terme, Rechengesetze, Potenzen'},
+  ku:{n:'Kunst',c:'var(--ku)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Farbtraining',trainD:'10 Aufgaben mit Farbfeldern und Erklärung. Was oft falsch ist, kommt öfter dran',blitz:'Farben-Blitz',sub:'Farbton, Farbenreihe, Mischen'}
 };
 const LEKTIONEN=[
 {id:'la-1',fach:'la',titel:'Lektion 1: Wo ist Issa?',quelle:'Wörter aus dem Text über Cornelia, Aulus und die Hündin Issa',
@@ -416,6 +423,28 @@ aufgaben:[
 /* ---------- MATHE (EdM 5 Niedersachsen, Kapitel 2) ----------
    gen: Namen der Aufgaben-Generatoren unten (GEN), info: Regeln,
    woerter: Fachbegriffe, aufgaben: choice = Auswahlfrage */
+{id:'ku-farben',fach:'ku',titel:'Farben: Farbton und Farbenreihe',quelle:'Arbeitsblätter aus dem Kunstunterricht, Klasse 5',
+gen:['reihe','reihefehler','hellerdunkler','buntunbunt','mischen'],
+info:['Man unterscheidet bunte und unbunte Farbtöne.','Unbunt sind Weiß, Schwarz und Grau in allen Abstufungen. Sie können andere Farben in Mischungen nur aufhellen oder abdunkeln.','Bunt sind zum Beispiel Cyanblau, Gelb und Magentarot. Gemischt ergeben sie neue Farbtöne.','Eine Farbenreihe zeigt die stufenweise Veränderung einer Ausgangsfarbe: zur einen Seite mit Schwarz abgedunkelt, zur anderen mit Weiß aufgehellt. Insgesamt entsteht ein gleichmäßiger Farbverlauf.','Farbübung: Das mittlere Feld malst du mit einer reinen Farbe (nicht Schwarz). Weiß oder Schwarz gibst du tropfenweise dazu und erhöhst den Anteil von Feld zu Feld.','Sauber arbeiten: nicht über den Rand malen und die Farbe nicht zu nass anmischen, damit sie nicht verläuft.'],
+woerter:[
+['Farbton','Die Farbe selbst, z. B. Gelb, Cyanblau oder Grau'],['bunte Farbtöne','Farben wie Gelb, Cyanblau und Magentarot. Gemischt ergeben sie neue Farbtöne'],
+['unbunte Farbtöne','Weiß, Schwarz und Grau in allen Abstufungen'],['Farbenreihe','Stufenweise Veränderung einer Ausgangsfarbe'],['Ausgangsfarbe','Die reine Farbe in der Mitte der Farbenreihe'],
+['aufhellen','Eine Farbe mit Weiß heller machen'],['abdunkeln','Eine Farbe mit Schwarz dunkler machen'],['Farbverlauf','Gleichmäßiger Übergang von hell nach dunkel'],
+['Abstufung','Eine Stufe zwischen hell und dunkel'],['Grundfarben','Cyanblau, Gelb und Magentarot. Aus ihnen mischt man viele andere Farben']
+],
+aufgaben:[
+{t:'choice',q:'Welche Farbe darfst du für das mittlere Feld nicht nehmen?',o:['Schwarz','Gelb','Magentarot','Cyanblau'],a:'Schwarz',why:'Für das mittlere Feld wählst du eine reine Farbe aus dem Farbkasten, ausgenommen Schwarz.'},
+{t:'choice',q:'Womit hellst du eine Farbe auf?',o:['mit Weiß','mit Schwarz','mit Gelb'],a:'mit Weiß',why:'Weiß hellt auf, Schwarz dunkelt ab.'},
+{t:'choice',q:'Womit dunkelst du eine Farbe ab?',o:['mit Schwarz','mit Weiß','mit Gelb'],a:'mit Schwarz',why:'Schwarz dunkelt ab, Weiß hellt auf.'},
+{t:'choice',q:'Wie viel Weiß mischst du für Feld III dazu?',o:['einen Tropfen','gar keins','ganz viel'],a:'einen Tropfen',why:'Feld III: ein Teil (ein Tropfen) Weiß. In Feld II und Feld I kommt jeweils ein weiterer Tropfen dazu.'},
+{t:'choice',q:'In welchem Feld ist am meisten Weiß?',o:['Feld I','Feld II','Feld III'],a:'Feld I',why:'Der Anteil an Weiß steigt von Feld III über Feld II bis Feld I.'},
+{t:'choice',q:'In welchem Feld ist am meisten Schwarz?',o:['Feld IV','Feld V','Feld VI'],a:'Feld VI',why:'Der Anteil an Schwarz steigt von Feld IV über Feld V bis Feld VI.'},
+{t:'choice',q:'Warum sollst du die Farbe nicht zu nass anmischen?',o:['Damit sie auf dem Papier nicht verläuft','Damit sie heller wird','Damit sie schneller trocknet'],a:'Damit sie auf dem Papier nicht verläuft',why:'Zu nasse Farbe läuft über den Rand und in die Nachbarfelder.'},
+{t:'choice',q:'Welcher Farbton ist unbunt?',o:['Grau','Gelb','Cyanblau','Magentarot'],a:'Grau',why:'Unbunt sind Weiß, Schwarz und Grau.'},
+{t:'choice',q:'Was können unbunte Farbtöne in einer Mischung?',o:['nur aufhellen oder abdunkeln','neue bunte Farbtöne ergeben','gar nichts verändern'],a:'nur aufhellen oder abdunkeln',why:'Weiß, Schwarz und Grau machen eine Farbe heller oder dunkler, aber keinen neuen Farbton.'},
+{t:'choice',q:'Was zeigt eine Farbenreihe?',o:['die stufenweise Veränderung einer Ausgangsfarbe','alle Farben aus dem Farbkasten','nur verschiedene Grautöne'],a:'die stufenweise Veränderung einer Ausgangsfarbe',why:'Eine Ausgangsfarbe wird Schritt für Schritt aufgehellt und abgedunkelt.'},
+{t:'choice',q:'Woran erkennst du eine gelungene Farbenreihe?',o:['gleichmäßiger Farbverlauf','große Sprünge zwischen den Feldern','jedes Feld hat einen anderen Farbton'],a:'gleichmäßiger Farbverlauf',why:'Von Feld zu Feld ändert sich die Helligkeit in gleich großen Schritten.'}
+]},
 {id:'ma-terme',fach:'ma',titel:'Terme: Klammern und Punkt vor Strich',quelle:'Kapitel 2.3.1 · Regeln für das Berechnen von Termen',
 gen:['punkt','klammer','termtext','termart'],
 info:['Klammern werden zuerst ausgerechnet.','Dann kommt Punktrechnung (· und :) vor Strichrechnung (+ und −).','Bei gleichen Rechenarten rechnest du von links nach rechts: 40 − 10 − 5 = 25.','Die letzte Rechnung gibt dem Term den Namen: (2 + 3) · 4 ist ein Produkt, 2 + 3 · 4 eine Summe.'],
@@ -506,7 +535,7 @@ const fmtN=n=>Number(n).toLocaleString('de-DE');
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUP[d]).join('');
 function T(k,o){const tr={};for(const[v,m]of Object.entries(o.traps||{})){const x=+v;if(Number.isInteger(x)&&x>=0&&x!==o.a)tr[x]=m}return Object.assign({t:'num',k},o,{traps:tr})}
 function C(k,q,o,a,why){return {t:'choice',k,q,o,a,why}}
-const GENNAME={punkt:'Punkt vor Strich',klammer:'Klammern',termtext:'Terme aus Texten',termart:'Termnamen (Summe, Produkt …)',geschickt:'Geschickt rechnen',gesetz:'Rechengesetze erkennen',ausmult:'Ausmultiplizieren',vorteil:'Vorteilhaft rechnen (z. B. 7 · 98)',ausklammern:'Ausklammern',quadrat:'Quadratzahlen',wurzel:'Quadratzahlen rückwärts',potenz:'Potenzen',potpunkt:'Potenz vor Punkt vor Strich'};
+const GENNAME={reihe:'Farbenreihe ordnen',reihefehler:'Fehler in der Farbenreihe finden',hellerdunkler:'Aufhellen oder abdunkeln',buntunbunt:'Bunt oder unbunt',mischen:'Farben mischen',punkt:'Punkt vor Strich',klammer:'Klammern',termtext:'Terme aus Texten',termart:'Termnamen (Summe, Produkt …)',geschickt:'Geschickt rechnen',gesetz:'Rechengesetze erkennen',ausmult:'Ausmultiplizieren',vorteil:'Vorteilhaft rechnen (z. B. 7 · 98)',ausklammern:'Ausklammern',quadrat:'Quadratzahlen',wurzel:'Quadratzahlen rückwärts',potenz:'Potenzen',potpunkt:'Potenz vor Punkt vor Strich'};
 const LR='Du hast von links nach rechts gerechnet. ';
 const GEN={
 punkt(){const v=R(1,5);
@@ -566,6 +595,29 @@ if(v===3){const a=R(1,8),b=R(1,8),s=a+b,r=s*s;return T('potpunkt',{q:`(${a} + ${
 const b=R(4,12),a=R(1,Math.min(40,b*b-1)),r=b*b-a;return T('potpunkt',{q:`${b}² − ${a}`,a:r,why:`Potenz zuerst: ${b}² = ${b*b}, dann ${b*b} − ${a} = ${r}.`,traps:{[2*b-a]:`${b}² heißt ${b} · ${b}, nicht ${b} · 2.`}})}
 };
 
+/* ---------- Kunst: Farb-Generatoren ---------- */
+const HUES=[['Gelb',[245,196,0]],['Orange',[240,122,26]],['Magentarot',[208,33,122]],['Rot',[212,42,42]],['Cyanblau',[30,160,216]],['Blau',[42,79,212]],['Grün',[47,154,63]],['Violett',[122,59,176]]];
+const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const tint=(c,t)=>c.map(v=>v+(255-v)*t),shade=(c,t)=>c.map(v=>v*(1-t));
+const LEVELS=[c=>tint(c,.62),c=>tint(c,.32),c=>c,c=>shade(c,.3),c=>shade(c,.55)];
+function series(c){return LEVELS.map(f=>hex(f(c)))}
+Object.assign(GEN,{
+reihe(){const [n,c]=pk(HUES),ord=series(c),perm=shuffle([0,1,2,3,4]),sw=perm.map(i=>ord[i]),a=[0,1,2,3,4].map(i=>perm.indexOf(i));
+return {t:'csort',k:'reihe',q:`Bring die ${n}-Farbenreihe in die richtige Reihenfolge: von hell nach dunkel.`,sw,a,why:'Ganz hell ist das Feld mit dem meisten Weiß. Dann kommt weniger Weiß, dann die reine Ausgangsfarbe, dann wenig und zum Schluss viel Schwarz. So entsteht ein gleichmäßiger Farbverlauf.'}},
+reihefehler(){const i1=R(0,HUES.length-1);let i2;do{i2=R(0,HUES.length-1)}while(Math.abs(i2-i1)<2&&!(i1===0&&i2===HUES.length-1));
+const [n,c]=HUES[i1],[n2,c2]=HUES[i2],p=R(0,4),sw=series(c);sw[p]=hex(LEVELS[p](c2));
+return {t:'choice',k:'reihefehler',q:'Welches Feld passt nicht in diese Farbenreihe?',sw,o:['1','2','3','4','5'],a:String(p+1),why:`Feld ${p+1} hat einen anderen Farbton (${n2} statt ${n}). In einer Farbenreihe bleibt der Farbton gleich, es kommt nur Weiß oder Schwarz dazu.`}},
+hellerdunkler(){const [n,c]=pk(HUES),w=R(0,1),a1=w?hex(tint(c,.15)):hex(c),a2=w?hex(tint(c,.55)):hex(shade(c,.45));
+return {t:'choice',k:'hellerdunkler',q:'Feld 2 ist aus Feld 1 entstanden. Was wurde dazugemischt?',sw:[a1,a2],o:['Weiß','Schwarz'],a:w?'Weiß':'Schwarz',why:w?'Feld 2 ist heller. Mit Weiß wird eine Farbe aufgehellt.':'Feld 2 ist dunkler. Mit Schwarz wird eine Farbe abgedunkelt.'}},
+buntunbunt(){const U=[['Weiß',[255,255,255]],['Schwarz',[25,25,25]],['Hellgrau',[200,200,200]],['Dunkelgrau',[90,90,90]],['Mittelgrau',[140,140,140]]];
+const bunt=R(0,1),[n,c]=bunt?pk(HUES):pk(U);
+return {t:'choice',k:'buntunbunt',q:`Ist ${n} ein bunter oder ein unbunter Farbton?`,sw:[hex(c)],swl:[n],o:['bunt','unbunt'],a:bunt?'bunt':'unbunt',why:bunt?`${n} ist ein bunter Farbton. Bunte Farbtöne ergeben beim Mischen neue Farbtöne.`:`${n} ist unbunt. Unbunt sind Weiß, Schwarz und Grau in allen Abstufungen. Sie können nur aufhellen oder abdunkeln.`}},
+mischen(){const P=[['Gelb','Cyanblau','Grün'],['Cyanblau','Magentarot','Violett'],['Gelb','Magentarot','Rot bis Orange'],['Gelb','Schwarz','ein dunkleres, oft olivgrünes Gelb'],['Magentarot','Weiß','ein helles Rosa']];
+const [x,y,a]=pk(P),C=n=>(HUES.find(h=>h[0]===n)||[0,n==='Schwarz'?[25,25,25]:[255,255,255]])[1];
+const o=a.startsWith('ein')?[a,'Blau','Weiß','ein leuchtendes Orange']:['Grün','Violett','Rot bis Orange','Grau'];
+return {t:'choice',k:'mischen',q:`Was entsteht, wenn du ${x} und ${y} mischst?`,sw:[hex(C(x)),hex(C(y))],swl:[x,y],o,a,why:`${x} + ${y} ergibt ${a}.${x==='Gelb'&&y==='Schwarz'?' Schwarz dunkelt ab. Bei Gelb kippt das schnell ins Olivgrüne.':y==='Weiß'?' Weiß hellt auf.':' Zwei bunte Farbtöne ergeben zusammen einen neuen Farbton.'}`}}
+});
+
 const TIERS=['Neu','Bronze','Silber','Gold','Platin','Holo'];
 const RANKS=['Neuling','Lehrling','Entdecker','Kenner','Profi','Meister','Champion','Legende'];
 const RN={S:'Subjekt',P:'Prädikat',O:'Objekt'};
@@ -601,7 +653,7 @@ const BADGES=[
 {id:'satz10',n:'Satz-Profi',d:'10 Sätze komplett richtig',i:'scroll',ok:()=>S.stats.sent>=10},
 {id:'note1',n:'Einser-Kandidat',d:'Note 1 im Probetest',i:'crown',ok:()=>!!sess&&sess.note===1},
 {id:'own',n:'Selbermacher',d:'Eine eigene Liste angelegt',i:'pen',ok:()=>S.own.length>0},
-{id:'mathe50',n:'Rechenprofi',d:'50 Matheaufgaben richtig gerechnet',i:'quiz',ok:()=>Object.entries(S.err).filter(([k])=>k.startsWith('gen:')).reduce((s,[,e])=>s+e.r,0)>=50},
+{id:'mathe50',n:'Trainingsprofi',d:'50 Trainingsaufgaben in Mathe oder Kunst richtig',i:'quiz',ok:()=>Object.entries(S.err).filter(([k])=>k.startsWith('gen:')).reduce((s,[,e])=>s+e.r,0)>=50},
 {id:'xp1000',n:'Tausender',d:'1000 XP gesammelt',i:'trophy',ok:()=>S.xp>=1000}
 ];
 
@@ -629,7 +681,7 @@ const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
 function lessons(){return LEKTIONEN.concat(S.own.map(o=>({id:o.id,fach:o.fach,titel:o.name,quelle:'Deine eigene Liste',woerter:o.woerter||[],aufgaben:[],own:true})))}
 const byId=id=>lessons().find(l=>l.id===id);
 function fa(f){if(FAECHER[f])return FAECHER[f];const n=String(f||'').slice(2)||'Anderes Fach';return {n,c:'var(--x)',f:'Wort',t:'Bedeutung',neutral:true}}
-function faecher(){const s=['la','en','ma'];for(const o of S.own)if(!s.includes(o.fach))s.push(o.fach);return s}
+function faecher(){const s=['la','en','ma','ku'];for(const o of S.own)if(!s.includes(o.fach))s.push(o.fach);return s}
 const cid=(L,w)=>L.id+'|'+w[0];
 const GN={m:'Maskulinum',f:'Femininum',n:'Neutrum'};
 const fm=(L,w)=>(L&&L.formen&&L.formen[w[0]])||null;
@@ -699,13 +751,13 @@ function toMC(it){if(it.t!=='num')return it;const a=it.a,c=new Set([a]);for(cons
 for(const v of shuffle([a+1,a-1,a+10,a-10,a+2,a*2,a+5]))if(c.size<4&&v>=0&&Number.isInteger(v))c.add(v);return Object.assign({},it,{t:'nmc',o:shuffle([...c]).map(fmtN)})}
 function buildTest(L){if(fa(L.fach).math)return genRound(L,8).concat(taskRound(L,4),pick(L,2).map(x=>Object.assign(x,{t:'mc'})));
 const ws=shuffle(L.woerter).slice(0,10);return ws.map((w,i)=>({w,cid:cid(L,w),dir:i%2?'b':'f',t:'type'})).concat(formRound(L,3),taskRound(L,6))}
-function blitzItem(){const L=byId(sess.lid);if(L.gen){let it,g=0;do{it=genItem(L)}while(sess.q.length&&it.q===sess.q[sess.q.length-1].q&&++g<6);return toMC(it)}
+function blitzItem(){const L=byId(sess.lid);if(L.gen){let it,g=0;do{it=genItem(L)}while(((sess.q.length&&it.q===sess.q[sess.q.length-1].q)||it.t==='csort')&&++g<12);return toMC(it)}
 const last=sess.q.length?sess.q[sess.q.length-1].w:null;let w,n=0;do{w=L.woerter[Math.floor(Math.random()*L.woerter.length)]}while(L.woerter.length>1&&w===last&&++n<10);return {w,cid:cid(L,w),dir:dirFor(),t:'mc'}}
 const sentLat=it=>it.la.map(x=>x[0]).join(' ')+(it.p||'.');
 const sentDe=it=>it.de.join(' ')+(it.p||'.');
 function rolesSol(it){return ['S','P','O'].map(r=>{const ws=it.la.filter(x=>x[1]===r).map(x=>x[0]);return ws.length?RN[r]+': '+ws.join(', '):(r==='S'?'Subjekt: steckt im Prädikat':'')}).filter(Boolean).join(' · ')}
 function promptOf(it){return it.w?P(it):it.t==='odd'?'Irrläufer: '+it.o.join(' · '):it.t==='gap'?it.q:it.t==='sent'?sentLat(it):it.q}
-function rightOf(it){return it.w?A(it):(it.t==='num'||it.t==='nmc')?fmtN(it.a):(it.t==='odd'||it.t==='gap'||it.t==='fmc'||it.t==='ftype'||it.t==='choice')?it.a:it.t==='sent'?rolesSol(it)+' | '+sentDe(it):it.a.join(' ')+(it.p||'.')}
+function rightOf(it){return it.t==='csort'?it.a.map(i=>i+1).join(', '):it.w?A(it):(it.t==='num'||it.t==='nmc')?fmtN(it.a):(it.t==='odd'||it.t==='gap'||it.t==='fmc'||it.t==='ftype'||it.t==='choice')?it.a:it.t==='sent'?rolesSol(it)+' | '+sentDe(it):it.a.join(' ')+(it.p||'.')}
 
 function startSession(mode,lid,items){const L=byId(lid);if(!L)return;let q=[];
 if(items)q=items.map(x=>Object.assign({},x,{re:false}));
@@ -772,7 +824,7 @@ function goalRing(){const td=S.days[today()]||0,g=Math.min(1,td/S.goal),C=2*Math
 return `<div class="goal"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="11"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b200" stroke-width="11" stroke-linecap="${g>0?'round':'butt'}" stroke-dasharray="${(C*g).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="gt"><b>${td}</b><span>von ${S.goal} XP</span></div></div><p>${g>=1?'Tagesziel geschafft!':`Tagesziel: ${td} von ${S.goal} XP`}</p></div>`}
 function histOf(ids){const h=S.hist.filter(x=>ids.includes(x.l)),r=h.reduce((s,x)=>s+x.r,0),t=h.reduce((s,x)=>s+x.t,0);return {n:h.length,r,t,pct:t?Math.round(r/t*100):0,h}}
 function ftile(f){const F=fa(f),Ls=lessons().filter(l=>l.fach===f),tc=tierCounts(Ls),n=tc.reduce((a,b)=>a+b,0);
-if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}</b><small>${Ls.length} Themen · Terme, Rechengesetze, Potenzen</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
+if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}</b><small>${Ls.length} ${Ls.length===1?'Thema':'Themen'} · ${esc(F.sub||'')}</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
 return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}</b><small>${Ls.length} ${Ls.length===1?'Liste':'Listen'} · ${n} Wörter</small></span>${tierbar(tc)}<small>${tc[3]+tc[4]+tc[5]} von ${n} Karten auf Gold oder höher${(()=>{const st=histOf(Ls.map(l=>l.id));return st.n?` · ${st.n} ${st.n===1?'Runde':'Runden'}, ${st.pct} % richtig`:''})()}</small></button>`}
 function suggest(){let best=null,bv=99;for(const L of lessons()){if(L.woerter.length<2)continue;const a=L.woerter.reduce((s,w)=>s+boxOf(cid(L,w)),0)/L.woerter.length;if(a<bv){bv=a;best=L}}
 if(!best)return '';return `<button class="tip" style="--c:${fa(best.fach).c}" data-act="go" data-v="lesson" data-id="${esc(best.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Vorschlag für heute · ${esc(fa(best.fach).n)}</small><b>${esc(best.titel)}</b></span>${ic('next')}</button>`}
@@ -789,14 +841,15 @@ function statsBlock(L){const h=histOf([L.id]),tests=h.h.filter(x=>x.m==='test'),
 return `<h2>So läuft es bei dir</h2><p class="mut">${h.n?`${h.n} ${h.n===1?'Runde':'Runden'} geübt · ${h.pct} % richtig${lt?` · letzter Probetest: Note ${lt.n}`:''}`:'Noch nicht geübt. Leg los!'}</p>
 ${rows.map(x=>{const p=x.t?Math.round(x.r/x.t*100):0;return `<div class="stat"><span>${esc(x.n)}</span><small class="mut">${x.t?`${x.r} von ${x.t} richtig`:'noch nicht geübt'}</small><span class="tierbar" aria-hidden="true">${x.t?`<i class="${p>=80?'tb3':p>=50?'tb2':'tb1'}" style="width:${Math.max(p,4)}%"></i>`:''}</span></div>`}).join('')}
 ${wf.length?`<p style="margin-top:12px"><b>Oft falsch:</b> ${wf.map(([k,e])=>esc(k.slice(k.indexOf('|')+1))+' ('+e.w+'×)').join(', ')}</p>`:''}`}
+function swRow(sw,lab){return `<div class="sw">${sw.map((c,i)=>`<span class="swt"><i style="background:${c}"></i><b>${esc(lab?lab[i]:i+1)}</b></span>`).join('')}</div>`}
 function rulesBox(L){return L.info?`<div class="rules"><h3>Das Wichtigste</h3><ul>${L.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 function mathLesson(L,F,n,tc){const dirs=[['f','Begriff → Bedeutung'],['b','Bedeutung → Begriff'],['mix','Gemischt']],rek=S.best[L.id]?' · Rekord '+S.best[L.id]:'';
 return `${band(L.titel,'fach',`<p class="sub">${esc(L.quelle)}</p>${n?`<div class="seg" role="group" aria-label="Abfragerichtung bei Fachbegriffen">${dirs.map(([k,t])=>`<button data-act="dir" data-v="${k}" aria-pressed="${S.dir===k}">${esc(t)}</button>`).join('')}</div>`:''}`)}
 <main class="wrap">
 ${rulesBox(L)}
 <h2>Spielmodus wählen</h2><div class="modes">
-${L.gen?mode('rechnen','keyboard','Rechentraining','10 Aufgaben mit Lösungsweg. Was oft falsch ist, kommt öfter dran'):''}
-${L.gen?mode('blitz','bolt','Kopfrechen-Blitz','60 Sekunden'+rek):''}
+${L.gen?mode('rechnen','keyboard',F.train||'Training',F.trainD||'10 Aufgaben mit Erklärung'):''}
+${L.gen?mode('blitz','bolt',F.blitz||'Blitzrunde','60 Sekunden'+rek):''}
 ${L.aufgaben.length?mode('aufgaben','puzzle','Verstehen','Ankreuzfragen zu Regeln und Begriffen'):''}
 ${n>=2?mode('karten','cards','Fachbegriffe-Karten','Begriffe umdrehen und selbst prüfen'):''}
 ${n>=2?mode('quiz','quiz','Fachbegriffe-Quiz','Begriffe und Bedeutungen zuordnen'):''}
@@ -955,7 +1008,12 @@ return `<div class="qcard"><p class="ask">${esc(it.ask||'Rechne aus.')}</p><p cl
 nmc(it){const c=sess.cur;if(!c.o)c.o=it.o;
 return `<div class="qcard"><p class="ask">${esc(it.ask||'Rechne aus.')}</p><p class="${it.q.length>22?'sentq':'prompt'}">${esc(it.q)}</p></div>${optBtns(c,fmtN(it.a))}${fb(it)}`},
 choice(it){const c=sess.cur;if(!c.o)c.o=(it.k||it.o[0]==='richtig')?it.o.slice():shuffle(it.o);
-return `<div class="qcard"><p class="ask">${it.k==='gesetz'?'Rechengesetze':it.k==='termart'?'Termnamen':'Wähle die richtige Antwort.'}</p><p class="sentq">${esc(it.q)}</p></div>${optBtns(c,it.a)}${fb(it)}`}
+return `<div class="qcard"><p class="ask">${it.k==='gesetz'?'Rechengesetze':it.k==='termart'?'Termnamen':it.sw?'Farben':'Wähle die richtige Antwort.'}</p><p class="sentq">${esc(it.q)}</p>${it.sw?swRow(it.sw,it.swl):''}</div>${optBtns(c,it.a)}${fb(it)}`},
+csort(it){const c=sess.cur;if(!c.built)c.built=[];
+return `<div class="qcard"><p class="ask">Farbenreihe</p><p class="sentq">${esc(it.q)}</p></div>
+<div class="line">${c.built.map((ix,k)=>`<button class="swt in" data-act="untile" data-v="${k}" ${c.done?'disabled':''} aria-label="Feld ${ix+1} zurücklegen"><i style="background:${it.sw[ix]}"></i><b>${ix+1}</b></button>`).join('')||'<span class="mut">Tippe die Felder unten in der richtigen Reihenfolge an.</span>'}</div>
+<div class="sw">${it.sw.map((col,ix)=>c.built.includes(ix)?`<span class="swt ghost"><i style="background:${col}"></i><b>${ix+1}</b></span>`:`<button class="swt" data-act="tile" data-v="${ix}" ${c.done?'disabled':''} aria-label="Feld ${ix+1}"><i style="background:${col}"></i><b>${ix+1}</b></button>`).join('')}</div>
+${c.done?'':`<button class="btn full" data-act="checkpuz" ${c.built.length===it.sw.length?'':'disabled'}>Prüfen</button>`}${fb(it)}`}
 };
 
 /* ---------- Eigene Listen ---------- */
@@ -994,11 +1052,11 @@ if(S.lastErr.length){out.push('','Letzte Fehler:');for(const e of S.lastErr.slic
 return out.join('\n')}
 
 /* ---------- Probearbeit zum Drucken ---------- */
-function printMath(L){const nums=genRound(L,14).filter(x=>x.t==='num').slice(0,8),ch=taskRound(L,4).concat(genRound(L,8).filter(x=>x.t==='choice').slice(0,2)),max=nums.length+ch.length;
-document.getElementById('sheet').innerHTML=`<h1>Probearbeit Mathe: ${esc(L.titel)}</h1>
+function printMath(L){const F=fa(L.fach),nums=genRound(L,14).filter(x=>x.t==='num').slice(0,8),ch=taskRound(L,nums.length?4:6).concat(genRound(L,12).filter(x=>x.t==='choice').slice(0,nums.length?2:5)),max=nums.length+ch.length;
+document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
 ${nums.length?`<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf.</p><ol>${nums.map(t=>`<li>${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></li>`).join('')}</ol>`:''}
-${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p><p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
+${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.sw?swRow(t.sw,t.swl):''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
 <div class="sol"><h1>Lösungen</h1>${nums.length?`<h2>Teil A</h2><ol>${nums.map(t=>`<li><b>${esc(t.q)}: ${fmtN(t.a)}</b> <span class="small">${esc(t.why)}</span></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}</h2><ol>${ch.map(t=>`<li><b>${esc(t.a)}</b> <span class="small">${esc(t.why||'')}</span></li>`).join('')}</ol>`:''}
 <p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`;
@@ -1076,7 +1134,8 @@ checkroles:()=>{const s=sess,c=s.cur,it=s.q[s.i];c.rc=true;c.rok=it.la.every((x,
 toph1:()=>{sess.cur.ph=1;render()},
 tile:v=>{sess.cur.built.push(+v);render()},
 untile:v=>{sess.cur.built.splice(+v,1);render()},
-checkpuz:()=>{const s=sess,c=s.cur,it=s.q[s.i],ans=it.t==='sent'?it.de:it.a,g=c.built.map(i=>ans[i]).join(' ');c.tok=g===ans.join(' ');
+checkpuz:()=>{const s=sess,c=s.cur,it=s.q[s.i];if(it.t==='csort'){c.tok=c.built.join(',')===it.a.join(',');answer(c.tok,{pts:c.tok?2:0,max:2,g:c.built.map(i=>i+1).join(', ')});if(s.test)return next();return render()}
+const ans=it.t==='sent'?it.de:it.a,g=c.built.map(i=>ans[i]).join(' ');c.tok=g===ans.join(' ');
 if(it.t==='sent')answer(c.rok&&c.tok,{pts:(c.rok?2:0)+(c.tok?2:0),max:4,partial:c.rok||c.tok,g:(c.rok?'Satzglieder richtig':'Satzglieder falsch')+' · '+g+(it.p||'.')});
 else answer(c.tok,{pts:c.tok?2:0,max:2,g:g+(it.p||'.')});
 if(s.test)return next();render()},
