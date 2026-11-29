@@ -296,18 +296,18 @@ aufgaben:[
 {t:'gap',q:'Aulus ___ videt.',o:['catella','catellam'],a:'catellam',why:'Wen sieht Aulus? Objekt, also Akkusativ: catellam.'},
 {t:'gap',q:'___ Cornēliam rogat.',o:['Pater','Patrem'],a:'Pater',why:'Wer fragt? Subjekt, also Nominativ: pater.'},
 {t:'gap',q:'Māter ___ exspectat.',o:['familia','familiam'],a:'familiam',why:'Wen erwartet die Mutter? Objekt, also Akkusativ: familiam.'},
-{t:'sent',la:[['Familia','S'],['avum','O'],['exspectat','P']],de:['Die Familie','erwartet','den Großvater']},
-{t:'sent',la:[['Cornēlia','S'],['servum','O'],['audit','P']],de:['Cornelia','hört','den Sklaven']},
-{t:'sent',la:[['Servus','S'],['catellam','O'],['quaerit','P']],de:['Der Sklave','sucht','das Hündchen']},
-{t:'sent',la:[['Hodiē',''],['avus','S'],['venit','P']],de:['Heute','kommt','der Großvater']},
-{t:'sent',la:[['Catellam','O'],['nōn',''],['videt','P']],de:['Sie','sieht','das Hündchen','nicht'],tip:'Hier steht kein Subjekt als eigenes Wort. Es steckt in der Endung von videt: -t heißt er, sie oder es.'},
-{t:'sent',la:[['Avus','S'],['Cornēliam','O'],['videt','P'],['et',''],['rīdet','P']],de:['Der Großvater','sieht','Cornelia','und','lacht']},
-{t:'sent',la:[['Quid','S'],['est','P']],p:'?',de:['Was','ist','los'],tip:'quid (was?) ist das Subjekt, est das Prädikat. Ein Objekt gibt es nicht.'},
-{t:'sent',la:[['Subitō',''],['Aulus','S'],['clāmat','P']],de:['Plötzlich','ruft','Aulus']},
-{t:'sent',la:[['Pater','S'],['ātrium','O'],['intrat','P']],de:['Der Vater','betritt','das Atrium']},
-{t:'sent',la:[['Māter','S'],['catellam','O'],['tenet','P']],de:['Die Mutter','hält','das Hündchen']},
-{t:'sent',la:[['Nunc',''],['etiam',''],['māter','S'],['venit','P']],de:['Jetzt','kommt','auch','die Mutter']},
-{t:'sent',la:[['Cornēlia','S'],['patrem','O'],['rogat','P']],de:['Cornelia','fragt','den Vater']}
+{t:'sent',la:[['Familia','S'],['avum','O'],['exspectat','P']],de:['Die Familie','erwartet','den Großvater'],x:['erwarten','der Großvater','die Familien','den Vater']},
+{t:'sent',la:[['Cornēlia','S'],['servum','O'],['audit','P']],de:['Cornelia','hört','den Sklaven'],x:['hören','der Sklave','die Sklaven','sieht']},
+{t:'sent',la:[['Servus','S'],['catellam','O'],['quaerit','P']],de:['Der Sklave','sucht','das Hündchen'],x:['suchen','den Sklaven','der Hund','findet']},
+{t:'sent',la:[['Hodiē',''],['avus','S'],['venit','P']],de:['Heute','kommt','der Großvater'],x:['kommen','den Großvater','Morgen','geht'],alt:[['Der Großvater','kommt','heute']]},
+{t:'sent',la:[['Catellam','O'],['nōn',''],['videt','P']],de:['Sie','sieht','das Hündchen','nicht'],x:['sehen','den Hund','nie','kein'],tip:'Hier steht kein Subjekt als eigenes Wort. Es steckt in der Endung von videt: -t heißt er, sie oder es.'},
+{t:'sent',la:[['Avus','S'],['Cornēliam','O'],['videt','P'],['et',''],['rīdet','P']],de:['Der Großvater','sieht','Cornelia','und','lacht'],x:['den Großvater','sehen','lachen','oder']},
+{t:'sent',la:[['Quid','S'],['est','P']],p:'?',de:['Was','ist','los'],x:['Wer','sind','Wo'],tip:'quid (was?) ist das Subjekt, est das Prädikat. Ein Objekt gibt es nicht.'},
+{t:'sent',la:[['Subitō',''],['Aulus','S'],['clāmat','P']],de:['Plötzlich','ruft','Aulus'],x:['rufen','Langsam','schweigt'],alt:[['Aulus','ruft','plötzlich']]},
+{t:'sent',la:[['Pater','S'],['ātrium','O'],['intrat','P']],de:['Der Vater','betritt','das Atrium'],x:['betreten','den Vater','verlässt','die Mutter']},
+{t:'sent',la:[['Māter','S'],['catellam','O'],['tenet','P']],de:['Die Mutter','hält','das Hündchen'],x:['halten','Die Mütter','sucht','den Hund']},
+{t:'sent',la:[['Nunc',''],['etiam',''],['māter','S'],['venit','P']],de:['Jetzt','kommt','auch','die Mutter'],x:['kommen','nicht','die Mütter','geht'],alt:[['Jetzt','kommt','die Mutter','auch']]},
+{t:'sent',la:[['Cornēlia','S'],['patrem','O'],['rogat','P']],de:['Cornelia','fragt','den Vater'],x:['fragen','der Vater','ruft','den Großvater']}
 ]},
 {id:'en-family',fach:'en',titel:'Theme 1: New in Camden',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
 info:['to be: I am, you are, he/she/it is, we/you/they are.','Fragen mit to be: Is she your sister? – Yes, she is. / No, she isn’t.','Possessivbegleiter: my, your, his, her, its, our, their.','Plural: meist -s (books). Nach s, x, sh, ch: -es (boxes). Konsonant + y wird -ies (families). Ausnahmen: children, men, women.','a vor Konsonant (a dog), an vor Vokal (an apple).'],
@@ -348,11 +348,11 @@ aufgaben:[
 {t:'gap',q:'one child – two ___',o:['childs','children','childrens'],a:'children',why:'child hat einen unregelmäßigen Plural: children.'},
 {t:'gap',q:'This is ___ apple.',o:['a','an'],a:'an',why:'Vor einem Vokal (a, e, i, o, u) steht an.'},
 {t:'gap',q:'This is ___ dog.',o:['a','an'],a:'a',why:'Vor einem Konsonanten steht a.'},
-{t:'puz',q:'Das ist meine Schwester.',a:['This','is','my','sister']},
-{t:'puz',q:'Sie wohnt in London.',a:['She','lives','in','London']},
-{t:'puz',q:'Wir haben einen Hund.',a:['We','have','got','a','dog']},
-{t:'puz',q:'Ihr Name ist Lily.',a:['Her','name','is','Lily']},
-{t:'puz',q:'Wie alt bist du?',a:['How','old','are','you'],p:'?'}
+{t:'puz',q:'Das ist meine Schwester.',a:['This','is','my','sister'],x:['are','me','sisters','brother']},
+{t:'puz',q:'Sie wohnt in London.',a:['She','lives','in','London'],x:['live','is','at','He']},
+{t:'puz',q:'Wir haben einen Hund.',a:['We','have','got','a','dog'],x:['has','an','dogs','Us'],alt:[['We','have','a','dog']]},
+{t:'puz',q:'Ihr Name ist Lily.',a:['Her','name','is','Lily'],x:['His','are','She','names']},
+{t:'puz',q:'Wie alt bist du?',a:['How','old','are','you'],p:'?',x:['is','Who','your','years']}
 ]},
 {id:'en-school',fach:'en',titel:'Theme 2: At school',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
 info:["Besitz mit 's: Tom's bag. Bei Plural auf -s nur ein Apostroph: the pupils' classroom.",'have got: I, you, we, they have got. He, she, it has got. Frage: Have you got …?','can und can’t: I can swim. I can’t sing. Höfliche Bitte: Can I …, please?','Aufforderung: Open your books! Verbot: Don’t talk!'],
@@ -389,9 +389,9 @@ aufgaben:[
 {t:'gap',q:'___ I open the window, please?',o:['Can','Do','Am'],a:'Can',why:'Höfliche Bitte um Erlaubnis: Can I …?'},
 {t:'gap',q:'___ your books, please!',o:['Open','Opens','Opening'],a:'Open',why:'Aufforderung: Grundform des Verbs, ohne Subjekt.'},
 {t:'gap',q:'___ talk in class!',o:["Don't",'Not',"Doesn't"],a:"Don't",why:"Verbot: Don't + Grundform."},
-{t:'puz',q:'Wo ist mein Lineal?',a:['Where','is','my','ruler'],p:'?'},
-{t:'puz',q:'Die Pause beginnt um zehn.',a:['The','break','starts','at','ten']},
-{t:'puz',q:'Mein Lieblingsfach ist Englisch.',a:['My','favourite','subject','is','English']}
+{t:'puz',q:'Wo ist mein Lineal?',a:['Where','is','my','ruler'],p:'?',x:['are','Were','me','rubber']},
+{t:'puz',q:'Die Pause beginnt um zehn.',a:['The','break','starts','at','ten'],x:['start','in','lesson','is']},
+{t:'puz',q:'Mein Lieblingsfach ist Englisch.',a:['My','favourite','subject','is','English'],x:['Me','are','Englisch','lesson']}
 ]},
 {id:'en-hobbies',fach:'en',titel:'Theme 3: Hobbies and activities',quelle:'Camden Town Gymnasium 5 · Beispielwörter, nicht aus deinem Buch',
 info:['Simple present für Gewohnheiten: I play, he plays.','Bei he, she, it: -s anhängen. Nach s, sh, ch, x und bei go und do: -es (watches, goes, does). Konsonant + y: -ies (tidies).','Fragen: Do you …? Does he …? Verneinung: I don’t … She doesn’t … Nach does und doesn’t steht das Verb ohne -s.','Häufigkeitswörter (always, usually, often, sometimes, never) stehen vor dem Verb, aber hinter am, is, are.'],
@@ -419,10 +419,10 @@ aufgaben:[
 {t:'gap',q:'My dad ___ cook on Mondays.',o:["don't","doesn't","isn't"],a:"doesn't",why:"Verneinung bei he, she, it: doesn't + Grundform."},
 {t:'choice',q:'Welcher Satz ist richtig?',o:['I often play football.','I play often football.','Often I football play.'],a:'I often play football.',why:'Häufigkeitswörter wie often, always und never stehen vor dem Verb.'},
 {t:'choice',q:'Welcher Satz ist richtig?',o:['She is always happy.','She always is happy.','Always she is happy.'],a:'She is always happy.',why:'Bei am, is, are steht das Häufigkeitswort dahinter.'},
-{t:'puz',q:'Ich spiele oft Fußball.',a:['I','often','play','football']},
-{t:'puz',q:'Sie sieht nie fern.',a:['She','never','watches','TV']},
-{t:'puz',q:'Spielt er Gitarre?',a:['Does','he','play','the','guitar'],p:'?'},
-{t:'puz',q:'Wir räumen am Wochenende auf.',a:['We','tidy','up','at','the','weekend']}
+{t:'puz',q:'Ich spiele oft Fußball.',a:['I','often','play','football'],x:['plays','never','Me','basketball']},
+{t:'puz',q:'Sie sieht nie fern.',a:['She','never','watches','TV'],x:['watch','always','He','sees']},
+{t:'puz',q:'Spielt er Gitarre?',a:['Does','he','play','the','guitar'],p:'?',x:['Do','plays','Is','she']},
+{t:'puz',q:'Wir räumen am Wochenende auf.',a:['We','tidy','up','at','the','weekend'],x:['tidies','in','Our','is'],alt:[['At','the','weekend','we','tidy','up']]}
 ]},
 /* ---------- MATHE (EdM 5 Niedersachsen, Kapitel 2) ----------
    gen: Namen der Aufgaben-Generatoren unten (GEN), info: Regeln,
@@ -1019,11 +1019,14 @@ if(it.why)body+=`<p>${it.t==='num'||it.t==='nmc'?'<b>So geht’s:</b> ':''}${esc
 const canOv=!c.ok&&it.t==='type'&&it.w&&c.g;
 return `<div class="fb ${c.ok?'ok':'bad'}" role="status"><b><span>${esc(title)}</span>${c.gain?`<span class="pop">+${c.gain} XP</span>`:''}</b>${body}</div>${canOv?'<button class="btn alt full" data-act="ovr">Meine Antwort stimmt auch</button>':''}${c.auto?'':'<button class="btn full" data-act="next" id="nextb">Weiter</button>'}`}
 function optBtns(c,right){return `<div class="opts">${c.o.map((o,i)=>{const cls=c.done&&!sess.test?(o===right?'ok':(i===c.pick?'bad':'')):'';return `<button class="opt ${cls}" data-act="pick" data-v="${i}" ${c.done?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`}
-function puzzleUI(prompt,ans,c,askText){if(!c.pool){c.pool=shuffle(ans.map((t,i)=>i));c.built=[]}
+function puzDistr(it,ans){const low=ans.map(w=>w.toLowerCase()),own=(it.x||[]).filter(w=>!low.includes(w.toLowerCase()));
+const L=sess&&byId(sess.lid),other=L?shuffle(L.aufgaben.filter(t=>t!==it&&t.t===it.t).flatMap(t=>t.t==='sent'?t.de:t.a)).filter(w=>!low.includes(w.toLowerCase())&&!own.includes(w)):[];
+return own.concat(other.slice(0,own.length>=3?1:3-own.length+1))}
+function puzzleUI(prompt,ans,c,askText,it){if(!c.pool){c.tk=ans.concat(it?puzDistr(it,ans):[]);c.pool=shuffle(c.tk.map((t,i)=>i));c.built=[]}const tk=c.tk||ans;
 return `<div class="qcard"><p class="ask">${askText}</p><p class="sentq">${esc(prompt)}</p></div>
-<div class="line" aria-label="Deine Übersetzung">${c.built.map((ix,k)=>`<button class="tile2 in" data-act="untile" data-v="${k}" ${c.done?'disabled':''}>${esc(ans[ix])}</button>`).join('')||'<span class="mut">Tippe die Wörter unten in der richtigen Reihenfolge an.</span>'}</div>
-<div class="tiles2">${c.pool.map(ix=>c.built.includes(ix)?`<span class="tile2 ghost">${esc(ans[ix])}</span>`:`<button class="tile2" data-act="tile" data-v="${ix}" ${c.done?'disabled':''}>${esc(ans[ix])}</button>`).join('')}</div>
-${c.done?'':`<button class="btn full" data-act="checkpuz" ${c.built.length===ans.length?'':'disabled'}>Prüfen</button>`}`}
+<div class="line" aria-label="Deine Übersetzung">${c.built.map((ix,k)=>`<button class="tile2 in" data-act="untile" data-v="${k}" ${c.done?'disabled':''}>${esc(tk[ix])}</button>`).join('')||'<span class="mut">Tippe die passenden Wörter in der richtigen Reihenfolge an. Vorsicht: Ein paar Wörter gehören nicht in den Satz!</span>'}</div>
+<div class="tiles2">${c.pool.map(ix=>c.built.includes(ix)?`<span class="tile2 ghost">${esc(tk[ix])}</span>`:`<button class="tile2" data-act="tile" data-v="${ix}" ${c.done?'disabled':''}>${esc(tk[ix])}</button>`).join('')}</div>
+${c.done?'':`<button class="btn full" data-act="checkpuz" ${c.built.length?'':'disabled'}>Prüfen</button>`}`}
 const ITEM={
 card(it,L){const c=sess.cur,en=!!fa(L.fach).voice;
 return `<div class="qcard"><p class="ask">${c.flip?'Hast du es gewusst?':'Überleg dir die Bedeutung, dann dreh die Karte um.'}</p><p class="prompt">${esc(P(it))}</p>${it.dir==='f'?formP(L,it.w):''}${en&&it.dir==='f'?spk(it.w[0]):''}
@@ -1048,8 +1051,8 @@ return `<div class="qcard"><p class="ask">Schritt 1 von 2: Markiere die Satzglie
 <p class="howto">Tippe ein Wort an: 1× Subjekt, 2× Prädikat, 3× Objekt, 4× wieder leer. Wörter, die nichts davon sind, lässt du leer.</p></div>
 ${shown?`<div class="fb ${c.rok?'ok':'bad'}" role="status"><b><span>${c.rok?'Alles richtig markiert!':'Noch nicht ganz.'}</span></b>${c.rok?'':`<p>${esc(rolesSol(it))}</p>`}${it.tip?`<p>${esc(it.tip)}</p>`:''}</div>`:''}
 ${c.rc?(sess.test?'':'<button class="btn full" data-act="toph1" id="nextb">Weiter zur Übersetzung</button>'):'<button class="btn full" data-act="checkroles">Prüfen</button>'}`}
-return puzzleUI(sentLat(it),it.de,c,'Schritt 2 von 2: Übersetze ins Deutsche')+fb(it)},
-puz(it){return puzzleUI(it.q,it.a,sess.cur,'Übersetze ins Englische')+fb(it)},
+return puzzleUI(sentLat(it),it.de,c,'Schritt 2 von 2: Übersetze ins Deutsche',it)+fb(it)},
+puz(it){return puzzleUI(it.q,it.a,sess.cur,'Übersetze ins Englische',it)+fb(it)},
 fmc(it){const c=sess.cur;if(!c.o)c.o=it.o.slice();
 return `<div class="qcard"><p class="ask">Formen und Genus</p><p class="sentq">${esc(it.q)}</p></div>${optBtns(c,it.a)}${fb(it)}`},
 ftype(it){const c=sess.cur;
@@ -1190,7 +1193,7 @@ toph1:()=>{sess.cur.ph=1;render()},
 tile:v=>{sess.cur.built.push(+v);render()},
 untile:v=>{sess.cur.built.splice(+v,1);render()},
 checkpuz:()=>{const s=sess,c=s.cur,it=s.q[s.i];if(it.t==='csort'){c.tok=c.built.join(',')===it.a.join(',');answer(c.tok,{pts:c.tok?2:0,max:2,g:c.built.map(i=>i+1).join(', ')});if(s.test)return next();return render()}
-const ans=it.t==='sent'?it.de:it.a,g=c.built.map(i=>ans[i]).join(' ');c.tok=g===ans.join(' ');
+const ans=it.t==='sent'?it.de:it.a,tk=c.tk||ans,g=c.built.map(i=>tk[i]).join(' '),lw=x=>x.join(' ').toLowerCase();c.tok=[ans].concat(it.alt||[]).some(a=>lw(a)===g.toLowerCase());
 if(it.t==='sent')answer(c.rok&&c.tok,{pts:(c.rok?2:0)+(c.tok?2:0),max:4,partial:c.rok||c.tok,g:(c.rok?'Satzglieder richtig':'Satzglieder falsch')+' · '+g+(it.p||'.')});
 else answer(c.tok,{pts:c.tok?2:0,max:2,g:g+(it.p||'.')});
 if(s.test)return next();render()},
