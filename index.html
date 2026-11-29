@@ -16,7 +16,7 @@
    PICTURE: the player card on top; each list shows its deck of word cards
    COLOUR and TYPE: Pompeian red for Latin, London blue for English, gold for XP; Baloo 2 + Lexend
    LAYOUT: one column on iPhone, wider grids on iPad; every target at least 48px */
-:root{--bg:#fbfaf7;--ink:#17181f;--mut:#5b5e6b;--card:#fff;--soft:#f0eee9;--line:#e3e0d8;--la:#b8292a;--en:#2350d0;--ma:#6a3fb5;--ku:#0f7f82;--x:#4f566b;--gold:#f2b200;--ok:#13915a;--bad:#d1323a;--acc:var(--la);color-scheme:light}
+:root{--bg:#fbfaf7;--ink:#17181f;--mut:#5b5e6b;--card:#fff;--soft:#f0eee9;--line:#e3e0d8;--la:#b8292a;--en:#2350d0;--ma:#6a3fb5;--ku:#0f7f82;--ek:#2f6f3e;--x:#4f566b;--gold:#f2b200;--ok:#13915a;--bad:#d1323a;--acc:var(--la);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111219;--ink:#f1f1f4;--mut:#a6a9b6;--card:#1b1c26;--soft:#262836;--line:#33354a;--ok:#2bb673;--bad:#ff5a62;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#111219;--ink:#f1f1f4;--mut:#a6a9b6;--card:#1b1c26;--soft:#262836;--line:#33354a;--ok:#2bb673;--bad:#ff5a62;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -168,6 +168,9 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tile2{min-height:48px;padding:0 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:17px}
 .tile2.in{border-color:var(--acc)}
 .tile2.ghost{opacity:.25;display:inline-flex;align-items:center;box-shadow:none}
+.newchip{font:700 12px Lexend,sans-serif;background:#fff;color:var(--c);padding:2px 8px;border-radius:99px;vertical-align:middle;font-style:normal}
+.gsvg{max-width:220px;margin:12px auto 0}.gsvg svg{width:100%;height:auto;display:block}
+#sheet .gsvg{margin:6px 0;max-width:150px}
 .sw{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
 .swt{flex:1 1 52px;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:15px}
 .swt i{display:block;width:100%;height:62px;border-radius:10px;border:2px solid var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -251,6 +254,7 @@ const FAECHER={
   la:{n:'Latein',c:'var(--la)',f:'Latein',t:'Deutsch'},
   en:{n:'Englisch',c:'var(--en)',f:'Englisch',t:'Deutsch',voice:'en-GB'},
   ma:{n:'Mathe',c:'var(--ma)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Rechentraining',trainD:'10 Aufgaben mit Lösungsweg. Was oft falsch ist, kommt öfter dran',blitz:'Kopfrechen-Blitz',sub:'Terme, Rechengesetze, Potenzen'},
+  ek:{n:'Erdkunde',c:'var(--ek)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Orientierungstraining',trainD:'10 Aufgaben mit Kompass, Maßstab und Karten. Was oft falsch ist, kommt öfter dran',blitz:'Kompass-Blitz',sub:'Orientierung, Karten, Maßstab'},
   ku:{n:'Kunst',c:'var(--ku)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Farbtraining',trainD:'10 Aufgaben mit Farbfeldern und Erklärung. Was oft falsch ist, kommt öfter dran',blitz:'Farben-Blitz',sub:'Farbton, Farbenreihe, Mischen'}
 };
 const LEKTIONEN=[
@@ -423,6 +427,29 @@ aufgaben:[
 /* ---------- MATHE (EdM 5 Niedersachsen, Kapitel 2) ----------
    gen: Namen der Aufgaben-Generatoren unten (GEN), info: Regeln,
    woerter: Fachbegriffe, aufgaben: choice = Auswahlfrage */
+{id:'ek-orientierung',fach:'ek',titel:'Orientierung: Himmelsrichtungen, Karten, Maßstab',quelle:'Typische Inhalte der ersten Erdkundearbeit in Klasse 5',
+gen:['kompass','abk','gegen','luftbild','massstab','strecke'],
+info:['Die vier Haupthimmelsrichtungen: Norden (N), Osten (O), Süden (S), Westen (W). Auf Karten ist Norden oben.','Nebenhimmelsrichtungen liegen dazwischen: Nordost (NO), Südost (SO), Südwest (SW), Nordwest (NW). Noch feiner: Nordnordost (NNO), Ostnordost (ONO) usw.','Orientieren kannst du dich mit dem Kompass (die Nadel zeigt nach Norden), mit der Sonne (geht im Osten auf, steht mittags im Süden, geht im Westen unter) und mit der Armbanduhr. Moos an Bäumen ist nur ein ungenauer Hinweis.','Senkrechtluftbild: genau von oben, nur Dächer. Schrägluftbild: schräg von oben, man sieht Wände, Fenster und Höhe. Karte: gezeichnet, mit Beschriftung, Legende und Maßstab.','Die Legende erklärt die Kartenzeichen. Im Atlas findest du Orte über das Register: Seitenzahl und Planquadrat, z. B. Seite 26, E4.','Maßstab 1 : 100.000 heißt: 1 cm auf der Karte sind 100.000 cm = 1.000 m = 1 km in Wirklichkeit. Von cm zu m zwei Nullen weg, von cm zu km fünf Nullen weg.'],
+woerter:[
+['Himmelsrichtungen','Norden, Osten, Süden und Westen und die Richtungen dazwischen'],['Kompass','Gerät, dessen Nadel immer nach Norden zeigt'],['Kompassrose','Zeichnung mit allen Himmelsrichtungen'],
+['Legende','Erklärung der Kartenzeichen'],['Kartenzeichen','Symbole und Farben auf der Karte, z. B. blaue Linie für einen Fluss'],['Maßstab','Gibt an, wie stark die Karte verkleinert ist, z. B. 1 : 50.000'],
+['Planquadrat','Feld im Gitternetz einer Atlaskarte, z. B. B2'],['Register','Namensverzeichnis im Atlas mit Seite und Planquadrat'],['Atlas','Buch mit vielen Karten'],
+['Senkrechtluftbild','Foto genau von oben: nur Dächer zu sehen'],['Schrägluftbild','Foto schräg von oben: Wände, Fenster und Höhe zu sehen']
+],
+aufgaben:[
+{t:'choice',q:'In welcher Himmelsrichtung geht die Sonne auf?',o:['Osten','Westen','Süden','Norden'],a:'Osten',why:'Die Sonne geht im Osten auf, steht mittags im Süden und geht im Westen unter.'},
+{t:'choice',q:'Wo steht die Sonne bei uns mittags?',o:['im Süden','im Norden','im Osten','im Westen'],a:'im Süden',why:'Mittags steht die Sonne bei uns im Süden.'},
+{t:'choice',q:'In welcher Himmelsrichtung geht die Sonne unter?',o:['Westen','Osten','Norden','Süden'],a:'Westen',why:'Abends geht die Sonne im Westen unter.'},
+{t:'choice',q:'Wohin zeigt die Kompassnadel?',o:['nach Norden','nach Süden','nach Osten','dorthin, wo du hinläufst'],a:'nach Norden',why:'Die (meist rote) Spitze der Kompassnadel zeigt nach Norden.'},
+{t:'choice',q:'Wie findest du mit der Armbanduhr Süden? Richte den Stundenzeiger auf die Sonne. Süden liegt dann …',o:['in der Mitte zwischen Stundenzeiger und der 12','genau beim Stundenzeiger','bei der 6'],a:'in der Mitte zwischen Stundenzeiger und der 12',why:'Die Winkelhalbierende zwischen Stundenzeiger und der 12 zeigt nach Süden. In der Sommerzeit nimmst du statt der 12 die 1.'},
+{t:'choice',q:'Was erklärt die Legende einer Karte?',o:['die Kartenzeichen','die Himmelsrichtungen','die Seitenzahlen im Atlas'],a:'die Kartenzeichen',why:'In der Legende steht, was die Zeichen und Farben auf der Karte bedeuten.'},
+{t:'choice',q:'Wie wird ein Fluss auf Karten meistens dargestellt?',o:['als blaue Linie','als schwarz-weiße Linie','als roter Punkt'],a:'als blaue Linie',why:'Gewässer sind auf Karten blau. Schwarz-weiß gestrichelt ist meist die Eisenbahn.'},
+{t:'choice',q:'Wo schlägst du nach, auf welcher Seite eine Stadt im Atlas zu finden ist?',o:['im Register','in der Legende','auf der ersten Karte'],a:'im Register',why:'Das Register ist das Namensverzeichnis hinten im Atlas. Dort stehen Seite und Planquadrat.'},
+{t:'choice',q:'Was bedeutet „Seite 26, E4“?',o:['Auf Seite 26 im Feld aus Spalte E und Zeile 4','Auf Seite 4 im Feld E26','26 km bis E4'],a:'Auf Seite 26 im Feld aus Spalte E und Zeile 4',why:'Das Planquadrat setzt sich aus einem Buchstaben und einer Zahl zusammen.'},
+{t:'choice',q:'Wo ist auf einer Karte normalerweise Norden?',o:['oben','unten','links','rechts'],a:'oben',why:'Karten sind fast immer eingenordet: Norden ist oben.'},
+{t:'choice',q:'Welche Karte zeigt mehr Einzelheiten?',o:['1 : 5.000','1 : 500.000','beide gleich viele'],a:'1 : 5.000',why:'Je kleiner die Zahl hinter dem Doppelpunkt, desto weniger ist verkleinert und desto mehr Einzelheiten sieht man.'},
+{t:'choice',q:'Welche Haupthimmelsrichtung liegt zwischen Nordost und Südost?',o:['Osten','Westen','Norden','Süden'],a:'Osten',why:'Zwischen Nordost und Südost liegt Osten.'}
+]},
 {id:'ku-farben',fach:'ku',titel:'Farben: Farbton und Farbenreihe',quelle:'Arbeitsblätter aus dem Kunstunterricht, Klasse 5',
 gen:['reihe','reihefehler','hellerdunkler','buntunbunt','mischen'],
 info:['Man unterscheidet bunte und unbunte Farbtöne.','Unbunt sind Weiß, Schwarz und Grau in allen Abstufungen. Sie können andere Farben in Mischungen nur aufhellen oder abdunkeln.','Bunt sind zum Beispiel Cyanblau, Gelb und Magentarot. Gemischt ergeben sie neue Farbtöne.','Eine Farbenreihe zeigt die stufenweise Veränderung einer Ausgangsfarbe: zur einen Seite mit Schwarz abgedunkelt, zur anderen mit Weiß aufgehellt. Insgesamt entsteht ein gleichmäßiger Farbverlauf.','Farbübung: Das mittlere Feld malst du mit einer reinen Farbe (nicht Schwarz). Weiß oder Schwarz gibst du tropfenweise dazu und erhöhst den Anteil von Feld zu Feld.','Sauber arbeiten: nicht über den Rand malen und die Farbe nicht zu nass anmischen, damit sie nicht verläuft.'],
@@ -535,7 +562,7 @@ const fmtN=n=>Number(n).toLocaleString('de-DE');
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUP[d]).join('');
 function T(k,o){const tr={};for(const[v,m]of Object.entries(o.traps||{})){const x=+v;if(Number.isInteger(x)&&x>=0&&x!==o.a)tr[x]=m}return Object.assign({t:'num',k},o,{traps:tr})}
 function C(k,q,o,a,why){return {t:'choice',k,q,o,a,why}}
-const GENNAME={reihe:'Farbenreihe ordnen',reihefehler:'Fehler in der Farbenreihe finden',hellerdunkler:'Aufhellen oder abdunkeln',buntunbunt:'Bunt oder unbunt',mischen:'Farben mischen',punkt:'Punkt vor Strich',klammer:'Klammern',termtext:'Terme aus Texten',termart:'Termnamen (Summe, Produkt …)',geschickt:'Geschickt rechnen',gesetz:'Rechengesetze erkennen',ausmult:'Ausmultiplizieren',vorteil:'Vorteilhaft rechnen (z. B. 7 · 98)',ausklammern:'Ausklammern',quadrat:'Quadratzahlen',wurzel:'Quadratzahlen rückwärts',potenz:'Potenzen',potpunkt:'Potenz vor Punkt vor Strich'};
+const GENNAME={kompass:'Himmelsrichtung am Kompass',abk:'Abkürzungen der Himmelsrichtungen',gegen:'Gegenrichtungen',luftbild:'Luftbild oder Karte',massstab:'Maßstab: 1 cm auf der Karte',strecke:'Entfernungen mit dem Maßstab',reihe:'Farbenreihe ordnen',reihefehler:'Fehler in der Farbenreihe finden',hellerdunkler:'Aufhellen oder abdunkeln',buntunbunt:'Bunt oder unbunt',mischen:'Farben mischen',punkt:'Punkt vor Strich',klammer:'Klammern',termtext:'Terme aus Texten',termart:'Termnamen (Summe, Produkt …)',geschickt:'Geschickt rechnen',gesetz:'Rechengesetze erkennen',ausmult:'Ausmultiplizieren',vorteil:'Vorteilhaft rechnen (z. B. 7 · 98)',ausklammern:'Ausklammern',quadrat:'Quadratzahlen',wurzel:'Quadratzahlen rückwärts',potenz:'Potenzen',potpunkt:'Potenz vor Punkt vor Strich'};
 const LR='Du hast von links nach rechts gerechnet. ';
 const GEN={
 punkt(){const v=R(1,5);
@@ -595,6 +622,30 @@ if(v===3){const a=R(1,8),b=R(1,8),s=a+b,r=s*s;return T('potpunkt',{q:`(${a} + ${
 const b=R(4,12),a=R(1,Math.min(40,b*b-1)),r=b*b-a;return T('potpunkt',{q:`${b}² − ${a}`,a:r,why:`Potenz zuerst: ${b}² = ${b*b}, dann ${b*b} − ${a} = ${r}.`,traps:{[2*b-a]:`${b}² heißt ${b} · ${b}, nicht ${b} · 2.`}})}
 };
 
+/* ---------- Erdkunde: Orientierung ---------- */
+const DIRS=[['Norden','N'],['Nordnordost','NNO'],['Nordost','NO'],['Ostnordost','ONO'],['Osten','O'],['Ostsüdost','OSO'],['Südost','SO'],['Südsüdost','SSO'],['Süden','S'],['Südsüdwest','SSW'],['Südwest','SW'],['Westsüdwest','WSW'],['Westen','W'],['Westnordwest','WNW'],['Nordwest','NW'],['Nordnordwest','NNW']];
+const fmtS=n=>fmtN(n).replace(/\./g,' ');
+function compassSVG(i){const ticks=DIRS.map((d,j)=>{const a=j*22.5*Math.PI/180,r1=j%4===0?62:j%2===0?66:70,x1=100+r1*Math.sin(a),y1=100-r1*Math.cos(a),x2=100+78*Math.sin(a),y2=100-78*Math.cos(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="${j%4===0?3:1.5}"/>`}).join('');
+const a=i*22.5*Math.PI/180,tx=100+58*Math.sin(a),ty=100-58*Math.cos(a),px=Math.cos(a)*7,py=Math.sin(a)*7;
+return `<svg viewBox="0 0 200 200" role="img" aria-label="Kompassrose mit Pfeil"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/>${ticks}<text x="100" y="15" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">N</text><polygon points="${(100+px).toFixed(1)},${(100+py).toFixed(1)} ${(100-px).toFixed(1)},${(100-py).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}" fill="#d1323a"/><circle cx="100" cy="100" r="5" fill="currentColor"/></svg>`}
+Object.assign(GEN,{
+kompass(){const i=Math.random()<.7?R(0,7)*2:R(0,15),lab=d=>`${d[0]} (${d[1]})`,near=shuffle(DIRS.filter((d,j)=>j!==i&&(i%2?true:j%2===0))).slice(0,3);
+return {t:'choice',k:'kompass',q:'In welche Himmelsrichtung zeigt der rote Pfeil?',svg:compassSVG(i),o:shuffle([lab(DIRS[i]),...near.map(lab)]),a:lab(DIRS[i]),why:`Der Pfeil zeigt nach ${DIRS[i][0]} (${DIRS[i][1]}). Norden ist oben, Osten rechts, Süden unten, Westen links.`}},
+abk(){const i=R(0,15),[n,k]=DIRS[i],oth=shuffle(DIRS.filter((d,j)=>j!==i)).slice(0,3);
+if(R(0,1))return {t:'choice',k:'abk',q:`Wofür steht die Abkürzung ${k}?`,o:shuffle([n,...oth.map(d=>d[0])]),a:n,why:`${k} steht für ${n}. Bei Nebenhimmelsrichtungen wird die Hauptrichtung (Norden oder Süden) zuerst genannt, bei den Zwischenrichtungen kommt die nähere Hauptrichtung vorn.`};
+return {t:'choice',k:'abk',q:`Wie kürzt man ${n} ab?`,o:shuffle([k,...oth.map(d=>d[1])]),a:k,why:`${n} kürzt man mit ${k} ab. Osten ist O, nicht E wie im Englischen.`}},
+gegen(){const i=R(0,7)*2,j=(i+8)%16,oth=shuffle(DIRS.filter((d,x)=>x%2===0&&x!==j)).slice(0,3);
+return {t:'choice',k:'gegen',q:`Was ist die Gegenrichtung von ${DIRS[i][0]}?`,o:shuffle([DIRS[j][0],...oth.map(d=>d[0])]),a:DIRS[j][0],why:`Die Gegenrichtung liegt auf der Kompassrose genau gegenüber: ${DIRS[i][0]} und ${DIRS[j][0]}.`}},
+luftbild(){const P=[['Straßen und wichtige Gebäude sind beschriftet.','Karte'],['Es gibt eine Legende.','Karte'],['Es gibt einen Maßstab und Kartenzeichen.','Karte'],['Man sieht Fenster und die Höhe der Gebäude.','Schrägluftbild'],['Das Foto wurde schräg von oben aufgenommen.','Schrägluftbild'],['Man sieht nur die Dächer, keine Fenster oder Schilder.','Senkrechtluftbild'],['Das Foto wurde senkrecht von oben aufgenommen.','Senkrechtluftbild']];
+const [q,a]=pk(P),W={Karte:'Eine Karte ist gezeichnet und vereinfacht: mit Beschriftung, Legende und Maßstab.',Schrägluftbild:'Beim Schrägluftbild sieht man Hauswände, Fenster und die Höhe der Gebäude.',Senkrechtluftbild:'Beim Senkrechtluftbild schaut man genau von oben: Man sieht Dächer, aber keine Hauswände.'};
+return {t:'choice',k:'luftbild',q:`Senkrechtluftbild, Schrägluftbild oder Karte? ${q}`,o:['Senkrechtluftbild','Schrägluftbild','Karte'],a,why:W[a]}},
+massstab(){if(R(0,1)){const k=pk([2,3,4,5,7,8,10,20,25,50,75,95,100]),X=k*100000;
+return T('massstab',{ask:'Wie viele Kilometer sind 1 cm auf der Karte?',q:`Maßstab 1 : ${fmtS(X)}`,a:k,why:`1 cm auf der Karte sind ${fmtS(X)} cm in Wirklichkeit. Zwei Nullen weg ergibt Meter (${fmtS(X/100)} m), drei weitere ergeben Kilometer: ${k} km.`,traps:{[X/1000]:'Du hast nur drei Nullen weggestrichen. Von Zentimeter zu Kilometer sind es fünf Nullen: 100.000 cm = 1 km.',[X/100]:'Das sind Meter. Gefragt sind Kilometer: Streiche noch drei Nullen.'}})}
+const X=pk([1000,2000,2500,5000,10000,20000,25000,50000]);
+return T('massstab',{ask:'Wie viele Meter sind 1 cm auf der Karte?',q:`Maßstab 1 : ${fmtS(X)}`,a:X/100,why:`1 cm auf der Karte sind ${fmtS(X)} cm in Wirklichkeit. Zwei Nullen weg ergibt Meter: ${fmtS(X/100)} m.`,traps:{[X/1000]:'Von Zentimeter zu Meter sind es nur zwei Nullen: 100 cm = 1 m.',[X]:'Das sind noch Zentimeter. Streiche zwei Nullen, dann hast du Meter.'}})},
+strecke(){const X=pk([5000,10000,25000,50000]),m=X/100,L=R(2,9),a=L*m;
+return T('strecke',{ask:'Rechne die Entfernung in Meter aus.',q:`Maßstab 1 : ${fmtS(X)}. Die Strecke ist auf der Karte ${L} cm lang. Wie lang ist sie in Wirklichkeit?`,a,why:`Bei 1 : ${fmtS(X)} ist 1 cm = ${fmtS(m)} m. Also ${L} cm = ${L} · ${fmtS(m)} m = ${fmtS(a)} m.`,traps:{[m]:`Das ist nur 1 cm. Die Strecke ist ${L} cm lang, also noch mit ${L} malnehmen.`,[L*X]:'Das sind Zentimeter. Gefragt sind Meter: Teile durch 100.',[L*X/1000]:'Von Zentimeter zu Meter teilt man durch 100, nicht durch 1000.'}})}
+});
 /* ---------- Kunst: Farb-Generatoren ---------- */
 const HUES=[['Gelb',[245,196,0]],['Orange',[240,122,26]],['Magentarot',[208,33,122]],['Rot',[212,42,42]],['Cyanblau',[30,160,216]],['Blau',[42,79,212]],['Grün',[47,154,63]],['Violett',[122,59,176]]];
 const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -663,9 +714,11 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- Speichern (nur auf diesem Gerät) ---------- */
 const KEY='vokabel-arena-v1',FKEY='vokabel-arena-foto-';
-const blank=()=>({name:'',xp:0,days:{},streak:0,last:'',cards:{},badges:{},best:{},own:[],sound:true,goal:100,dir:'mix',stats:{rounds:0,sent:0},hist:[],err:{},lastErr:[],syn:{},ovr:[]});
+const blank=()=>({name:'',xp:0,days:{},streak:0,last:'',cards:{},badges:{},best:{},own:[],sound:true,goal:100,dir:'mix',stats:{rounds:0,sent:0},hist:[],err:{},lastErr:[],syn:{},ovr:[],seen:null,backup:''});
 let S=blank(),storeOk=true,sess=null,draft=null,V={v:'home'};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(blank(),o);S.stats=Object.assign(blank().stats,o.stats||{})}}catch(e){storeOk=false}
+if(!Array.isArray(S.seen))S.seen=['la','en','ma'];
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 function save(){try{const ks=Object.keys(S.days).sort();while(ks.length>45)delete S.days[ks.shift()];localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}}
 const photos={};
 function getPhoto(id){if(photos[id]!==undefined)return photos[id];try{return localStorage.getItem(FKEY+id)||''}catch(e){return ''}}
@@ -681,7 +734,7 @@ const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
 function lessons(){return LEKTIONEN.concat(S.own.map(o=>({id:o.id,fach:o.fach,titel:o.name,quelle:'Deine eigene Liste',woerter:o.woerter||[],aufgaben:[],own:true})))}
 const byId=id=>lessons().find(l=>l.id===id);
 function fa(f){if(FAECHER[f])return FAECHER[f];const n=String(f||'').slice(2)||'Anderes Fach';return {n,c:'var(--x)',f:'Wort',t:'Bedeutung',neutral:true}}
-function faecher(){const s=['la','en','ma','ku'];for(const o of S.own)if(!s.includes(o.fach))s.push(o.fach);return s}
+function faecher(){const s=['la','en','ma','ek','ku'];for(const o of S.own)if(!s.includes(o.fach))s.push(o.fach);return s}
 const cid=(L,w)=>L.id+'|'+w[0];
 const GN={m:'Maskulinum',f:'Femininum',n:'Neutrum'};
 const fm=(L,w)=>(L&&L.formen&&L.formen[w[0]])||null;
@@ -824,8 +877,8 @@ function goalRing(){const td=S.days[today()]||0,g=Math.min(1,td/S.goal),C=2*Math
 return `<div class="goal"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="11"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b200" stroke-width="11" stroke-linecap="${g>0?'round':'butt'}" stroke-dasharray="${(C*g).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="gt"><b>${td}</b><span>von ${S.goal} XP</span></div></div><p>${g>=1?'Tagesziel geschafft!':`Tagesziel: ${td} von ${S.goal} XP`}</p></div>`}
 function histOf(ids){const h=S.hist.filter(x=>ids.includes(x.l)),r=h.reduce((s,x)=>s+x.r,0),t=h.reduce((s,x)=>s+x.t,0);return {n:h.length,r,t,pct:t?Math.round(r/t*100):0,h}}
 function ftile(f){const F=fa(f),Ls=lessons().filter(l=>l.fach===f),tc=tierCounts(Ls),n=tc.reduce((a,b)=>a+b,0);
-if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}</b><small>${Ls.length} ${Ls.length===1?'Thema':'Themen'} · ${esc(F.sub||'')}</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
-return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}</b><small>${Ls.length} ${Ls.length===1?'Liste':'Listen'} · ${n} Wörter</small></span>${tierbar(tc)}<small>${tc[3]+tc[4]+tc[5]} von ${n} Karten auf Gold oder höher${(()=>{const st=histOf(Ls.map(l=>l.id));return st.n?` · ${st.n} ${st.n===1?'Runde':'Runden'}, ${st.pct} % richtig`:''})()}</small></button>`}
+if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${Ls.length} ${Ls.length===1?'Thema':'Themen'} · ${esc(F.sub||'')}</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
+return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${Ls.length} ${Ls.length===1?'Liste':'Listen'} · ${n} Wörter</small></span>${tierbar(tc)}<small>${tc[3]+tc[4]+tc[5]} von ${n} Karten auf Gold oder höher${(()=>{const st=histOf(Ls.map(l=>l.id));return st.n?` · ${st.n} ${st.n===1?'Runde':'Runden'}, ${st.pct} % richtig`:''})()}</small></button>`}
 function suggest(){let best=null,bv=99;for(const L of lessons()){if(L.woerter.length<2)continue;const a=L.woerter.reduce((s,w)=>s+boxOf(cid(L,w)),0)/L.woerter.length;if(a<bv){bv=a;best=L}}
 if(!best)return '';return `<button class="tip" style="--c:${fa(best.fach).c}" data-act="go" data-v="lesson" data-id="${esc(best.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Vorschlag für heute · ${esc(fa(best.fach).n)}</small><b>${esc(best.titel)}</b></span>${ic('next')}</button>`}
 function mode(k,i,t,d,dis){return `<button class="mode" data-act="start" data-v="${k}" ${dis?'disabled':''}><span class="ic">${ic(i)}</span><b>${t}</b><small>${esc(d)}</small></button>`}
@@ -865,13 +918,14 @@ home(){return `<header class="band"><div class="wrap"><div class="bar"><div clas
 <main class="wrap">
 ${S.name?'':`<form class="namebox" data-act="setname"><h3>Wie heißt du?</h3><p class="mut">Dein Name steht dann auf deiner Spielerkarte.</p><div class="rowf"><input id="nm" class="inp sm" maxlength="24" placeholder="Dein Name" autocomplete="off"><button class="btn" type="submit">Los geht’s</button></div></form>`}
 ${suggest()}
+${S.xp>=200&&(!S.backup||(Date.now()-new Date(S.backup).getTime())>14*864e5)?`<div class="note" style="margin-top:20px"><b>Sichere deinen Fortschritt!</b> Dein letzter Sicherungscode ist ${S.backup?'über zwei Wochen alt':'noch nicht erstellt'}. Er schützt deine XP und Karten, falls der Browser einmal Daten löscht. <button class="btn alt" style="margin-top:10px;width:100%" data-act="go" data-v="settings">Jetzt Sicherungscode erstellen</button></div>`:''}
 <h2>Fächer</h2><div class="tiles">${faecher().map(ftile).join('')}</div>
 <h2>Abzeichen <small>${Object.keys(S.badges).length} von ${BADGES.length}</small></h2><div class="badges">${BADGES.map(medal).join('')}</div>
 <h2>Eigene Vokabeln</h2><p class="mut">Fotografiere eine Buchseite und tippe die Wörter daneben ab. Die Liste übst du dann genauso wie die anderen.</p>
 <p style="margin-top:14px"><button class="btn" data-act="newlist">${ic('camera')} Neue Liste anlegen</button></p>
 <footer class="foot"><p>Neue Lektionen erscheinen hier automatisch. Dein Fortschritt wird auf diesem Gerät gespeichert.</p><button data-act="go" data-v="bericht">Lernbericht ansehen und an Papa oder Mama schicken</button><button data-act="go" data-v="settings">Fortschritt aufs iPhone oder iPad übertragen</button>${storeOk?'':'<p class="warn">Dieser Browser speichert gerade nicht. Der Fortschritt geht beim Schließen verloren.</p>'}</footer>
 </main>`},
-fach(){const F=fa(V.f),Ls=lessons().filter(l=>l.fach===V.f);
+fach(){const F=fa(V.f),Ls=lessons().filter(l=>l.fach===V.f);if(!S.seen.includes(V.f)){S.seen.push(V.f);save()}
 return `${band(F.n,'home',`<p class="sub">${Ls.length} ${Ls.length===1?'Liste':'Listen'}</p>`)}
 <main class="wrap"><div style="margin-top:22px">${Ls.map(L=>`<button class="row" data-act="go" data-v="lesson" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)}${L.gen?'':` · ${L.woerter.length} Wörter`}</small>${L.gen?`<span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${histOf([L.id]).pct}%"></i></span>`:tierbar(tierCounts([L]))}</span>${ic('next')}</button>`).join('')||'<p class="mut">Noch keine Listen.</p>'}</div>
 <p style="margin-top:16px"><button class="btn alt" data-act="newlist" data-f="${esc(V.f)}">${ic('plus')} Eigene Liste für ${esc(F.n)}</button></p></main>`},
@@ -1008,7 +1062,7 @@ return `<div class="qcard"><p class="ask">${esc(it.ask||'Rechne aus.')}</p><p cl
 nmc(it){const c=sess.cur;if(!c.o)c.o=it.o;
 return `<div class="qcard"><p class="ask">${esc(it.ask||'Rechne aus.')}</p><p class="${it.q.length>22?'sentq':'prompt'}">${esc(it.q)}</p></div>${optBtns(c,fmtN(it.a))}${fb(it)}`},
 choice(it){const c=sess.cur;if(!c.o)c.o=(it.k||it.o[0]==='richtig')?it.o.slice():shuffle(it.o);
-return `<div class="qcard"><p class="ask">${it.k==='gesetz'?'Rechengesetze':it.k==='termart'?'Termnamen':it.sw?'Farben':'Wähle die richtige Antwort.'}</p><p class="sentq">${esc(it.q)}</p>${it.sw?swRow(it.sw,it.swl):''}</div>${optBtns(c,it.a)}${fb(it)}`},
+return `<div class="qcard"><p class="ask">${it.k==='gesetz'?'Rechengesetze':it.k==='termart'?'Termnamen':it.sw?'Farben':it.k&&['kompass','abk','gegen','luftbild'].includes(it.k)?'Orientierung':'Wähle die richtige Antwort.'}</p><p class="sentq">${esc(it.q)}</p>${it.sw?swRow(it.sw,it.swl):''}${it.svg?`<div class="gsvg">${it.svg}</div>`:''}</div>${optBtns(c,it.a)}${fb(it)}`},
 csort(it){const c=sess.cur;if(!c.built)c.built=[];
 return `<div class="qcard"><p class="ask">Farbenreihe</p><p class="sentq">${esc(it.q)}</p></div>
 <div class="line">${c.built.map((ix,k)=>`<button class="swt in" data-act="untile" data-v="${k}" ${c.done?'disabled':''} aria-label="Feld ${ix+1} zurücklegen"><i style="background:${it.sw[ix]}"></i><b>${ix+1}</b></button>`).join('')||'<span class="mut">Tippe die Felder unten in der richtigen Reihenfolge an.</span>'}</div>
@@ -1056,7 +1110,7 @@ function printMath(L){const F=fa(L.fach),nums=genRound(L,14).filter(x=>x.t==='nu
 document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
 ${nums.length?`<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf.</p><ol>${nums.map(t=>`<li>${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></li>`).join('')}</ol>`:''}
-${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.sw?swRow(t.sw,t.swl):''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
+${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.sw?swRow(t.sw,t.swl):''}${t.svg?`<div class="gsvg">${t.svg}</div>`:''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
 <div class="sol"><h1>Lösungen</h1>${nums.length?`<h2>Teil A</h2><ol>${nums.map(t=>`<li><b>${esc(t.q)}: ${fmtN(t.a)}</b> <span class="small">${esc(t.why)}</span></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}</h2><ol>${ch.map(t=>`<li><b>${esc(t.a)}</b> <span class="small">${esc(t.why||'')}</span></li>`).join('')}</ol>`:''}
 <p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`;
@@ -1105,6 +1159,7 @@ if(Array.isArray(o.hist)){const key=x=>[x.d,x.l,x.m,x.r,x.t,x.n].join('|'),have=
 for(const[k,e]of Object.entries(o.err||{})){if(!e||typeof e!=='object'||k.length>120)continue;const c=S.err[k]||(S.err[k]={r:0,w:0});c.r=Math.max(c.r,num(e.r));c.w=Math.max(c.w,num(e.w))}
 for(const[k,v]of Object.entries(o.syn||{})){if(!Array.isArray(v)||k.length>120)continue;const L=S.syn[k]||(S.syn[k]=[]);for(const g of v){const x=String(g).slice(0,40);if(x&&!L.includes(x))L.push(x)}}
 if(Array.isArray(o.ovr)){const have=new Set(S.ovr.map(x=>x.w+'|'+x.g));for(const x of o.ovr){if(!x||typeof x!=='object')continue;const c={d:String(x.d||'').slice(0,10),l:String(x.l||'').slice(0,40),w:String(x.w||'').slice(0,60),a:String(x.a||'').slice(0,60),g:String(x.g||'').slice(0,40)};if(!have.has(c.w+'|'+c.g)){S.ovr.push(c);have.add(c.w+'|'+c.g)}}if(S.ovr.length>30)S.ovr.length=30}
+if(Array.isArray(o.seen))for(const f of o.seen)if(typeof f==='string'&&f.length<30&&!S.seen.includes(f))S.seen.push(f);
 if(Array.isArray(o.lastErr)){const have=new Set(S.lastErr.map(x=>x.p+'|'+x.g));for(const x of o.lastErr){if(!x||typeof x!=='object')continue;const c={d:String(x.d||'').slice(0,10),l:String(x.l||'').slice(0,40),p:String(x.p||'').slice(0,90),g:String(x.g||'').slice(0,60),a:String(x.a||'').slice(0,120)};if(!have.has(c.p+'|'+c.g)){S.lastErr.push(c);have.add(c.p+'|'+c.g)}}S.lastErr.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);if(S.lastErr.length>30)S.lastErr.length=30}
 if(!S.name&&o.name)S.name=String(o.name).slice(0,24)}
 
@@ -1154,7 +1209,7 @@ bigphoto:(v,b)=>b.classList.toggle('big'),
 goal:v=>{S.goal=+v;save();render()},
 sound:()=>{S.sound=!S.sound;save();render();if(S.sound)beep(true)},
 tts:()=>{S.noSpeak=!S.noSpeak;spFail=0;save();if(!S.noSpeak)speak('Hello! This is your English voice.');render()},
-export:()=>{const code=makeCode();let copied=false;
+export:()=>{S.backup=today();save();const code=makeCode();let copied=false;
 const fail=()=>{const ta=document.getElementById('codeout');if(ta){ta.focus();ta.select()}toast('Bitte den Code markieren und kopieren.')};
 try{navigator.clipboard.writeText(code).then(()=>toast('Code kopiert. Jetzt auf dem anderen Gerät einfügen.'),fail);copied=true}catch(e){}
 V.code=code;render();if(!copied)fail()},
