@@ -9024,7 +9024,7 @@ ${wk?`<button class="tip" style="--c:${F.c};margin-top:20px" data-act="go" data-
 ${Ls.length?`<h2>Das übst du <small>${arbProg(a)} % sicher</small></h2>${Ls.map(L=>{const pr=lessonProg(L);return `<button class="row" data-act="go" data-v="lesson" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)} · ${pr} % sicher</small><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${pr}%"></i></span></span>${ic('next')}</button>`}).join('')}`:'<p class="mut" style="margin-top:20px">Noch keine Themen gewählt. Tippe auf „Bearbeiten“ und wähle passende Themen aus.</p>'}
 ${lines.length?`<h2>Deine Stichpunkte</h2>${lines.map(t=>{const m=arbMatch(a.fach,t).slice(0,2).map(byId).filter(Boolean);return `<div class="stat"><span>${esc(t)}</span>${m.length?`<small class="mut">Dazu üben: ${m.map(L=>`<button type="button" class="lnk" data-act="go" data-v="lesson" data-id="${esc(L.id)}">${esc(L.titel)}</button>`).join(' ')}</small>`:'<small class="mut">Dazu gibt es noch kein Thema. Frag Papa oder Mama.</small>'}</div>`}).join('')}`:''}
 ${Ls.length?`<h2>Probearbeit</h2><p class="mut">Eine Probearbeit mit allen gewählten Themen, mit Lösungen auf den letzten Seiten. Zum Ausfüllen mit Stift: drucken oder als PDF sichern (auf dem iPad: Teilen → Drucken, dann mit zwei Fingern auf die Vorschau zoomen und „Sichern“ wählen).</p><div class="acts"><button class="btn" data-act="arbprint" data-id="${esc(a.id)}">Probearbeit drucken / als PDF</button><button class="btn alt" data-act="arbtest" data-id="${esc(a.id)}">Probetest am Bildschirm (schwächstes Thema)</button></div>`:''}
-<div class="acts" style="margin-top:22px"><button class="btn alt" data-act="arbedit" data-id="${esc(a.id)}">Bearbeiten</button><button class="btn alt" data-act="arbdel" data-id="${esc(a.id)}">Löschen</button></div><div style="height:40px"></div></main>`},
+<div class="acts" style="margin-top:22px"><button class="btn alt" data-act="arbshare" data-id="${esc(a.id)}">Auf anderes Gerät schicken</button><button class="btn alt" data-act="arbedit" data-id="${esc(a.id)}">Bearbeiten</button><button class="btn alt" data-act="arbdel" data-id="${esc(a.id)}">Löschen</button></div><div style="height:40px"></div></main>`},
 arbedit(){const d=adraft;if(!d){V={v:'home'};return VIEWS.home()}
 const Ls=lessons().filter(l=>l.fach===d.fach&&!l.extra);let last=null;
 return `${band(d.id?'Arbeit bearbeiten':'Arbeit eintragen','home')}
@@ -9274,6 +9274,13 @@ ${tasks.length?`<h2>Teil ${fpts?'C':'B'}</h2><ol>${tasks.map(sol).join('')}</ol>
 
 function doPrint(html){document.getElementById('sheet').innerHTML=html;try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
 function printSheet(L){doPrint(sheetHTML(L))}
+function arbLink(a){const o={i:a.id,f:a.fach,n:a.name,d:a.datum,t:a.notes,l:a.lids};return location.href.split('#')[0]+'#arb='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function arbFromHash(){const m=/^#arb=([\w-]+)$/.exec(location.hash||'');if(!m)return;try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+if(!o||typeof o.i!=='string'||typeof o.f!=='string'||!faecher().includes(o.f))return;
+const c={id:o.i.slice(0,20),fach:o.f.slice(0,30),name:String(o.n||'Arbeit').slice(0,40),datum:/^\d{4}-\d\d-\d\d$/.test(o.d||'')?o.d:'',notes:String(o.t||'').slice(0,800),lids:(Array.isArray(o.l)?o.l:[]).map(x=>String(x).slice(0,40)).filter(x=>byId(x)).slice(0,60),u:Date.now()};
+try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+const i=S.arb.findIndex(x=>x.id===c.id);
+ask(`Arbeit „${c.name}“ (${fa(c.fach).n}) ${i>=0?'aktualisieren':'übernehmen'}? Dein Lernfortschritt bleibt, wie er ist.`,i>=0?'Aktualisieren':'Übernehmen',()=>{if(i>=0)S.arb[i]=c;else S.arb.push(c);save();go('arbview',{id:c.id});toast('Arbeit übernommen.')})}catch(e){}}
 function printArb(a){const Ls=arbLessons(a).filter(L=>L.woerter.length||L.gen||L.aufgaben.length);if(!Ls.length)return toast('Wähle zuerst Themen für diese Arbeit aus.');
 const parts=Ls.map(L=>sheetHTML(L).split('<div class="sol">')),tests=parts.map((x,i)=>(i?'<div style="break-before:page"></div>':'')+x[0]).join(''),sols=parts.map((x,i)=>'<div class="sol">'+x[1].replace('<h1>Lösungen</h1>',`<h1>Lösungen: ${esc(Ls[i].titel)}</h1>`)).join('');
 doPrint(tests+sols)}
@@ -9306,6 +9313,8 @@ go:(v,b)=>go(v,{f:b.dataset.f,id:b.dataset.id}),
 arbnew:()=>{adraft={id:'',fach:'ma',name:'',datum:'',notes:'',lids:[]};go('arbedit')},
 arbedit:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;adraft={id:a.id,fach:a.fach,name:a.name,datum:a.datum||'',notes:a.notes||'',lids:(a.lids||[]).slice()};go('arbedit')},
 arbsuggest:()=>{const d=adraft;if(!d)return;const m=arbMatch(d.fach,d.notes+' '+d.name).slice(0,5);if(!m.length)return toast('Dazu habe ich kein passendes Thema gefunden. Wähle es selbst aus.');d.lids=[...new Set(d.lids.concat(m))];render();toast(m.length+' Themen markiert.')},
+arbshare:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;const u=arbLink(a);
+if(navigator.share){navigator.share({title:'Arbeit: '+a.name,text:'Arbeit für SchulArena:',url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(u).then(()=>toast('Link kopiert. Auf dem anderen Gerät öffnen.'),()=>toast('Kopieren klappt hier nicht.'))}catch(e){toast('Kopieren klappt hier nicht.')}}},
 arbprint:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(a)printArb(a)},
 arbtest:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id),L=a&&arbWeak(a);if(!L)return toast('Wähle zuerst Themen für diese Arbeit aus.');go('lesson',{id:L.id});startSession('test',L.id)},
 arbdel:(v,b)=>{const id=b.dataset.id;ask('Diese Arbeit wirklich löschen? Dein Lernfortschritt bleibt erhalten.','Löschen',()=>{S.arb=S.arb.filter(x=>x.id!==id);save();go('home')})},
@@ -9378,6 +9387,7 @@ app.addEventListener('input',e=>{if(V.v!=='arbedit'||!adraft)return;const t=e.ta
 app.addEventListener('change',e=>{if(V.v!=='arbedit'||!adraft)return;const t=e.target;if(t.id==='ar-fach'){adraft.fach=t.value;adraft.lids=[];render()}else if(t.id==='ar-date')adraft.datum=t.value;else if(t.classList.contains('ar-l')){const i=adraft.lids.indexOf(t.value);if(t.checked&&i<0)adraft.lids.push(t.value);else if(!t.checked&&i>=0)adraft.lids.splice(i,1)}});
 app.addEventListener('change',e=>{if(V.v!=='edit'||!draft)return;const t=e.target;if(t.id==='ol-fach'){draft.fach=t.value;render()}else if(t.id==='ol-photo'&&t.files&&t.files[0]){loadPhoto(t.files[0]).then(d=>{if(draft){draft.photo=d;render()}},()=>toast('Das Foto konnte nicht geladen werden.'))}});
 render();
+arbFromHash();window.addEventListener('hashchange',arbFromHash);
 }
 </script>
 </body>
