@@ -264,7 +264,7 @@ const FAECHER={
   mu:{n:'Musik',c:'var(--mu)',f:'Begriff',t:'Bedeutung',neutral:true,math:true,train:'Musiklehre-Training',trainD:'10 Aufgaben zu Noten, Takt und Instrumenten, mit Erklärung',blitz:'Noten-Blitz',sub:'Noten, Rhythmus, Instrumente, Mozart'}
 };
 const LEKTIONEN=[
-{id:"la-1", fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 1: Wohnen im alten Rom",quelle:"Pontes · Klett-Wortliste Lektion 1. Zusatz: Wörter aus Übungen und Ponticulus",
+{id:"la-1",fmNo:['gen','p','inf'], fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 1: Wohnen im alten Rom",quelle:"Pontes · Klett-Wortliste Lektion 1. Zusatz: Wörter aus Übungen und Ponticulus",
 gen:["lkasus1"],
 genT:"Formen-Training",
 genD:"Nominativ oder Akkusativ? Mit Erklärung",
@@ -389,7 +389,7 @@ aufgaben:[
 {"t": "sent", "la": [["Nunc", ""], ["etiam", ""], ["māter", "S"], ["venit", "P"]], "de": ["Jetzt", "kommt", "auch", "die Mutter"], "x": ["kommen", "nicht", "die Mütter", "geht"], "alt": [["Jetzt", "kommt", "die Mutter", "auch"]]},
 {"t": "sent", "la": [["Cornēlia", "S"], ["patrem", "O"], ["rogat", "P"]], "de": ["Cornelia", "fragt", "den Vater"], "x": ["fragen", "der Vater", "ruft", "den Großvater"]}
 ]},
-{id:"la-2", fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 2: Die römische Hausgemeinschaft",quelle:"Pontes · Klett-Wortliste Lektion 2. Zusatz: Wörter aus Übungen und Ponticulus",
+{id:"la-2",fmNo:['gen','p'], fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 2: Die römische Hausgemeinschaft",quelle:"Pontes · Klett-Wortliste Lektion 2. Zusatz: Wörter aus Übungen und Ponticulus",
 gen:["lkasus", "lplural", "lpers"],
 genT:"Formen-Training",
 genD:"Kasus und Plural bestimmen, Personalendungen",
@@ -546,7 +546,7 @@ aufgaben:[
 {"t": "choice", "q": "Wie galten Sklaven nach römischem Recht?", "o": ["als Sache (rēs), die man verkaufen konnte", "als Familienmitglieder mit allen Rechten", "als freie Bürger"], "a": "als Sache (rēs), die man verkaufen konnte", "why": "Sklaven hatten keine Rechte und konnten verkauft werden. Manche wurden später freigelassen."},
 {"t": "choice", "q": "Was bedeutet nōn dēbēre?", "o": ["nicht dürfen", "nicht müssen", "nicht wollen"], "a": "nicht dürfen", "why": "dēbēre = müssen. nōn dēbēre = nicht dürfen (wie mustn’t im Englischen)."}
 ]},
-{id:"la-3", fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 3: Auf dem Land",quelle:"Pontes · Klett-Wortliste Lektion 3. Zusatz: Wörter aus Übungen und Ponticulus",
+{id:"la-3",fmNo:['gen'], fach:"la", kap:"Sequenz I: Zeitreise ins alte Rom",titel:"Lektion 3: Auf dem Land",quelle:"Pontes · Klett-Wortliste Lektion 3. Zusatz: Wörter aus Übungen und Ponticulus",
 gen:["lkonj", "lpers", "lesse"],
 genT:"Formen-Training",
 genD:"Verbformen bilden, Personen bestimmen, esse",
@@ -739,7 +739,7 @@ aufgaben:[
 {t:'choice',q:'Welche Form gehört zur konsonantischen Konjugation?',o:['agimus','amāmus','vidēmus'],a:'agimus',why:'Konsonantische Konjugation: Bindevokal -i-: agimus.'},
 {t:'choice',q:'Was heißt potestis?',o:['ihr könnt','ihr seid','wir können'],a:'ihr könnt',why:'posse: possum, potes, potest, possumus, potestis, possunt.'}
 ]},
-{id:"la-4", fach:"la", kap:"Lektion 4 bis 8",titel:"Lektion 4: In der Schule",quelle:"Pontes · Klett-Wortliste Lektion 4",
+{id:"la-4",fmNo:['gen'], fach:"la", kap:"Lektion 4 bis 8",titel:"Lektion 4: In der Schule",quelle:"Pontes · Klett-Wortliste Lektion 4",
 gen:["limp", "lkonj", "lpers"],
 genT:"Formen-Training",
 genD:"Imperativ und Verbformen, mit Erklärung",
@@ -871,7 +871,7 @@ aufgaben:[
 {"t": "odd", "o": ["ad", "cupere", "vocāre", "properāre"], "a": "ad", "why": "ad ist eine Präposition (zu). Die anderen sind Verben (Infinitive)."},
 {"t": "odd", "o": ["puer", "līberī", "equus", "discipula"], "a": "discipula", "why": "discipula ist Femininum. Die anderen sind Maskulinum."}
 ]},
-{id:"la-5", fach:"la", kap:"Lektion 4 bis 8",titel:"Lektion 5: Das Forum Romanum",quelle:"Pontes · Klett-Wortliste Lektion 5",
+{id:"la-5",fmNo:['gen'], fach:"la", kap:"Lektion 4 bis 8",titel:"Lektion 5: Das Forum Romanum",quelle:"Pontes · Klett-Wortliste Lektion 5",
 info:["Hier stehen alle Wörter dieser Lektion in der Reihenfolge des Lektionstextes, so wie in der Klett-Liste. Wörter aus früheren Lektionen kommen noch einmal vor, weil sie auch im neuen Text stehen.", "Bei Nomen lernst du Genitiv und Genus, bei Verben die Stammformen. Die Formen stehen unter dem Wort.", "Grammatik in diesem Kapitel (Stoffverteilung Niedersachsen): Adj. als Attribut, KNG-Kongruenz, Subst. als Attribut, Adj. als Prädikatsnomen, Subst. und Adj. aus verschiedenen Deklinationsklassen, Verben: gem. Konj.."],
 woerter:[
 ["servus", "der Sklave"],
@@ -8722,13 +8722,13 @@ function askTxt(it,L){const F=fa(L.fach);if(F.neutral)return it.dir==='f'?'Was b
 function pick(L,n){const t=today();const ws=act(L).map(w=>{const id=cid(L,w),c=S.cards[id];return {w,cid:id,k:(c?c.b:0)+(c&&c.d===t&&c.b>=2?3:0)+Math.random()*1.5}});ws.sort((a,b)=>a.k-b.k);return ws.slice(0,n).map(x=>({w:x.w,cid:x.cid,dir:dirFor()}))}
 function opts(L,it){const a=A(it);let pool=L.woerter;if(pool.length<4)pool=lessons().filter(x=>x.fach===L.fach).flatMap(x=>x.woerter);const other=[...new Set(shuffle(pool.map(w=>it.dir==='f'?w[1]:w[0])).filter(x=>x!==a))].slice(0,3);return shuffle([a,...other])}
 function taskRound(L,n){const g={};for(const a of L.aufgaben)(g[a.t]=g[a.t]||[]).push(a);const ls=Object.values(g).map(shuffle);const out=[];while(out.length<n&&ls.some(x=>x.length))for(const x of ls)if(x.length&&out.length<n)out.push(Object.assign({},x.shift()));return out}
-function formRound(L,n){if(!L.formen||n<1)return [];const g=[],a=[],v=[];
+function formRound(L,n){if(!L.formen||n<1)return [];const g=[],a=[],v=[],no=L.fmNo||[];
 for(const w of act(L)){const f=fm(L,w);if(!f)continue;
 if(Array.isArray(f)){g.push({t:'fmc',q:`Welches Genus hat ${w[0]}?`,o:['Maskulinum','Femininum','Neutrum'],a:GN[f[1]],why:`${w[0]}, ${f[0]} ${f[1]}: ${GN[f[1]]}`});
-a.push({t:'ftype',q:`Wie lautet der Genitiv von ${w[0]}?`,a:f[0],why:`${w[0]}, ${f[0]} ${f[1]}`});
+if(!no.includes('gen'))a.push({t:'ftype',q:`Wie lautet der Genitiv von ${w[0]}?`,a:f[0],why:`${w[0]}, ${f[0]} ${f[1]}`});
 a.push({t:'ftype',q:`Wie lautet der Akkusativ von ${w[0]}?`,a:f[2],why:`Nominativ ${w[0]}, Akkusativ ${f[2]}`})}
-else if(typeof f==='object'){v.push({t:'ftype',q:`Wie lautet die 1. Person Singular (ich-Form) von ${w[0]}?`,a:f.p,why:`${w[0]}, ${f.p}: ${KONJ[f.k]||''}`});if(f.k!=='u')g.push({t:'fmc',q:`Zu welcher Konjugation gehört ${w[0]}?`,o:['a-Konjugation','e-Konjugation','i-Konjugation','konsonantische Konjugation'],a:KONJ[f.k],why:`${w[0]}, ${f.p}: ${KONJ[f.k]}`})}
-else v.push({t:'ftype',q:`Zu welchem Infinitiv gehört ${w[0]}?`,a:f,why:`${w[0]} (${w[1]}) kommt von ${f}.`})}
+else if(typeof f==='object'){if(!no.includes('p'))v.push({t:'ftype',q:`Wie lautet die 1. Person Singular (ich-Form) von ${w[0]}?`,a:f.p,why:`${w[0]}, ${f.p}: ${KONJ[f.k]||''}`});if(f.k!=='u')g.push({t:'fmc',q:`Zu welcher Konjugation gehört ${w[0]}?`,o:['a-Konjugation','e-Konjugation','i-Konjugation','konsonantische Konjugation'],a:KONJ[f.k],why:`${w[0]}, ${f.p}: ${KONJ[f.k]}`})}
+else if(!no.includes('inf'))v.push({t:'ftype',q:`Zu welchem Infinitiv gehört ${w[0]}?`,a:f,why:`${w[0]} (${w[1]}) kommt von ${f}.`})}
 const ls=[shuffle(g),shuffle(a),shuffle(v)],out=[];while(out.length<n&&ls.some(x=>x.length))for(const x of ls)if(x.length&&out.length<n)out.push(x.shift());return shuffle(out)}
 function errRate(k){const e=S.err['gen:'+k];return e?(e.w+1)/(e.r+e.w+2):.5}
 function genItem(L){const ks=L.gen,ws=ks.map(k=>.4+errRate(k)*2);let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;while(i<ks.length-1&&r>ws[i]){r-=ws[i];i++}return GEN[ks[i]]()}
@@ -8879,7 +8879,7 @@ ${mode('karten','cards','Karteikarten','Umdrehen und selbst prüfen',!n)}
 ${mode('quiz','quiz','Quiz','10 Fragen mit Antworten zum Antippen',n<2)}
 ${mode('schreiben','keyboard','Schreiben','Selbst eintippen. Andere richtige Wörter zählen auch',!n)}
 ${mode('blitz','bolt','Blitzrunde','60 Sekunden'+(S.best[L.id]?' · Rekord '+S.best[L.id]:''),n<2)}
-${L.formen?mode('formen','scroll','Formen und Genus','Genitiv, Akkusativ, Genus, Konjugation'):''}
+${L.formen?mode('formen','scroll','Formen und Genus',((L.fmNo||[]).includes('gen')?'':'Genitiv, ')+'Akkusativ, Genus'+((L.fmNo||[]).includes('p')?'':', Konjugation')):''}
 ${L.gen?mode('rechnen','keyboard',L.genT||'Grammatik-Training',L.genD||'10 Aufgaben mit Erklärung. Was oft falsch ist, kommt öfter dran'):''}
 ${L.aufgaben.length?mode('aufgaben','puzzle','Aufgaben',aufgDesc(L)):''}
 ${mode('test','test','Probetest','Wie eine Klassenarbeit, mit Note',!n)}
