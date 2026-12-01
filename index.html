@@ -9023,6 +9023,7 @@ return `${band(a.name,'home',`<p class="sub">${esc(F.n)} · ${esc(dayLbl(d))}${a
 ${wk?`<button class="tip" style="--c:${F.c};margin-top:20px" data-act="go" data-v="lesson" data-id="${esc(wk.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Hier zuerst üben (am wenigsten sicher)</small><b>${esc(wk.titel)}</b></span>${ic('next')}</button>`:''}
 ${Ls.length?`<h2>Das übst du <small>${arbProg(a)} % sicher</small></h2>${Ls.map(L=>{const pr=lessonProg(L);return `<button class="row" data-act="go" data-v="lesson" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)} · ${pr} % sicher</small><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${pr}%"></i></span></span>${ic('next')}</button>`}).join('')}`:'<p class="mut" style="margin-top:20px">Noch keine Listen gewählt. Tippe auf „Bearbeiten“ und wähle passende Listen aus.</p>'}
 ${lines.length?`<h2>Deine Stichpunkte</h2>${lines.map(t=>{const m=arbMatch(a.fach,t).slice(0,2).map(byId).filter(Boolean);return `<div class="stat"><span>${esc(t)}</span>${m.length?`<small class="mut">Dazu üben: ${m.map(L=>`<button type="button" class="lnk" data-act="go" data-v="lesson" data-id="${esc(L.id)}">${esc(L.titel)}</button>`).join(' ')}</small>`:'<small class="mut">Dazu gibt es noch keine Liste. Frag Papa oder Mama.</small>'}</div>`}).join('')}`:''}
+${Ls.length?`<h2>Probearbeit</h2><p class="mut">Eine Probearbeit mit allen gewählten Listen, mit Lösungen auf den letzten Seiten. Zum Ausfüllen mit Stift: drucken oder als PDF sichern (auf dem iPad: Teilen → Drucken, dann mit zwei Fingern auf die Vorschau zoomen und „Sichern“ wählen).</p><div class="acts"><button class="btn" data-act="arbprint" data-id="${esc(a.id)}">Probearbeit drucken / als PDF</button><button class="btn alt" data-act="arbtest" data-id="${esc(a.id)}">Probetest am Bildschirm (schwächste Liste)</button></div>`:''}
 <div class="acts" style="margin-top:22px"><button class="btn alt" data-act="arbedit" data-id="${esc(a.id)}">Bearbeiten</button><button class="btn alt" data-act="arbdel" data-id="${esc(a.id)}">Löschen</button></div><div style="height:40px"></div></main>`},
 arbedit(){const d=adraft;if(!d){V={v:'home'};return VIEWS.home()}
 const Ls=lessons().filter(l=>l.fach===d.fach&&!l.extra);let last=null;
@@ -9237,16 +9238,15 @@ if(S.lastErr.length){out.push('','Letzte Fehler:');for(const e of S.lastErr.slic
 return out.join('\n')}
 
 /* ---------- Probearbeit zum Drucken ---------- */
-function printMath(L){const F=fa(L.fach),nums=genRound(L,14).filter(x=>x.t==='num').slice(0,8),ch=taskRound(L,nums.length?4:6).concat(genRound(L,12).filter(x=>x.t==='choice').slice(0,nums.length?2:5)),max=nums.length+ch.length;
-document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
+function mathHTML(L){const F=fa(L.fach),nums=genRound(L,14).filter(x=>x.t==='num').slice(0,8),ch=taskRound(L,nums.length?4:6).concat(genRound(L,12).filter(x=>x.t==='choice').slice(0,nums.length?2:5)),max=nums.length+ch.length;
+return `<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
 ${nums.length?`<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf.</p><ol>${nums.map(t=>`<li>${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.sw?swRow(t.sw,t.swl):''}${t.svg?`<div class="gsvg">${t.svg}</div>`:''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
 <div class="sol"><h1>Lösungen</h1>${nums.length?`<h2>Teil A</h2><ol>${nums.map(t=>`<li><b>${esc(t.q)}: ${fmtN(t.a)}</b> <span class="small">${esc(t.why)}</span></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}</h2><ol>${ch.map(t=>`<li><b>${esc(t.a)}</b> <span class="small">${esc(t.why||'')}</span></li>`).join('')}</ol>`:''}
-<p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`;
-try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
-function printSheet(L){if(isTrain(L))return printMath(L);const F=fa(L.fach),tasks=taskRound(L,6),AW=act(L),ws=shuffle(AW).slice(0,tasks.length?10:20);
+<p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`}
+function sheetHTML(L){if(isTrain(L))return mathHTML(L);const F=fa(L.fach),tasks=taskRound(L,6),AW=act(L),ws=shuffle(AW).slice(0,tasks.length?10:20);
 const voc=ws.map((w,i)=>({w,dir:i%2?'b':'f'}));
 const ptsOf=t=>t.t==='sent'?4:t.t==='puz'?2:1;
 const nouns=shuffle(AW.filter(w=>Array.isArray(fm(L,w)))).slice(0,4),verbs=shuffle(AW.filter(w=>typeof fm(L,w)==='string')).slice(0,3),verbsO=shuffle(AW.filter(w=>{const f=fm(L,w);return f&&!Array.isArray(f)&&typeof f==='object'})).slice(0,3);
@@ -9260,7 +9260,7 @@ const task=t=>t.t==='odd'?`<li>${head('Irrläufer:','Welches Wort passt nicht zu
 :t.t==='choice'?`<li>${head('Ankreuzen:',esc(t.q),t)}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`
 :`<li>${head('Übersetzen:','Übersetze ins Englische.',t)}<p class="big">${esc(t.q)}</p><div class="ln"></div></li>`;
 const sol=t=>`<li>${esc(rightOf(t))}${t.why?` <span class="small">${esc(t.why)}</span>`:''}</li>`;
-document.getElementById('sheet').innerHTML=`<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
+return `<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
 <h2>Teil A: Vokabeln <span class="pt">(${voc.length} P.)</span></h2>
 <table><thead><tr><th>${esc(F.f)}</th><th>${esc(F.t)}</th></tr></thead><tbody>${voc.map(v=>`<tr><td>${v.dir==='f'?esc(lex(v.w)):''}</td><td>${v.dir==='b'?esc(v.w[1]):''}</td></tr>`).join('')}</tbody></table>
@@ -9270,9 +9270,13 @@ ${tasks.length?`<h2>Teil ${fpts?'C':'B'}: Aufgaben</h2><ol>${tasks.map(task).joi
 <div class="sol"><h1>Lösungen</h1><h2>Teil A</h2><ol>${voc.map(v=>`<li>${esc(lex(v.w))} = ${esc(v.w[1])}</li>`).join('')}</ol>
 ${fpts?`<h2>Teil B</h2><ol>${nouns.map(w=>{const f=fm(L,w);return `<li>${esc(w[0])}: Genitiv ${esc(f[0])} · ${GN[f[1]]} · Akkusativ ${esc(f[2])}</li>`}).join('')}${verbs.map(w=>`<li>${esc(w[0])}: Infinitiv ${esc(fm(L,w))}</li>`).join('')}${verbsO.map(w=>`<li>${esc(w[0])}: ${esc(fm(L,w).p)} (${KONJ[fm(L,w).k]||''})</li>`).join('')}</ol>`:''}
 ${tasks.length?`<h2>Teil ${fpts?'C':'B'}</h2><ol>${tasks.map(sol).join('')}</ol>`:''}
-<p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`;
-try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
+<p class="small" style="margin-top:14px">Grober Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab 67 % Note 3, ab 50 % Note 4, ab 30 % Note 5.</p></div>`}
 
+function doPrint(html){document.getElementById('sheet').innerHTML=html;try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
+function printSheet(L){doPrint(sheetHTML(L))}
+function printArb(a){const Ls=arbLessons(a).filter(L=>L.woerter.length||L.gen||L.aufgaben.length);if(!Ls.length)return toast('Wähle zuerst Listen für diese Arbeit aus.');
+const parts=Ls.map(L=>sheetHTML(L).split('<div class="sol">')),tests=parts.map((x,i)=>(i?'<div style="break-before:page"></div>':'')+x[0]).join(''),sols=parts.map((x,i)=>'<div class="sol">'+x[1].replace('<h1>Lösungen</h1>',`<h1>Lösungen: ${esc(Ls[i].titel)}</h1>`)).join('');
+doPrint(tests+sols)}
 /* ---------- Fortschritt übertragen ---------- */
 function b64e(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)}
 function b64d(s){const x=atob(s),b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)}
@@ -9302,6 +9306,8 @@ go:(v,b)=>go(v,{f:b.dataset.f,id:b.dataset.id}),
 arbnew:()=>{adraft={id:'',fach:'ma',name:'',datum:'',notes:'',lids:[]};go('arbedit')},
 arbedit:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;adraft={id:a.id,fach:a.fach,name:a.name,datum:a.datum||'',notes:a.notes||'',lids:(a.lids||[]).slice()};go('arbedit')},
 arbsuggest:()=>{const d=adraft;if(!d)return;const m=arbMatch(d.fach,d.notes+' '+d.name).slice(0,5);if(!m.length)return toast('Dazu habe ich keine passende Liste gefunden. Wähle sie selbst aus.');d.lids=[...new Set(d.lids.concat(m))];render();toast(m.length+' Listen markiert.')},
+arbprint:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(a)printArb(a)},
+arbtest:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id),L=a&&arbWeak(a);if(!L)return toast('Wähle zuerst Listen für diese Arbeit aus.');go('lesson',{id:L.id});startSession('test',L.id)},
 arbdel:(v,b)=>{const id=b.dataset.id;ask('Diese Arbeit wirklich löschen? Dein Lernfortschritt bleibt erhalten.','Löschen',()=>{S.arb=S.arb.filter(x=>x.id!==id);save();go('home')})},
 back:v=>{if(v==='fach'){const L=byId(V.id);go('fach',{f:L?L.fach:'la'})}else{draft=null;go(v||'home')}},
 dir:v=>{S.dir=v;save();render()},
