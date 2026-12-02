@@ -57,6 +57,16 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .xpbar i{display:block;height:100%;background:#2a2100;border-radius:inherit}
 .xpt{font-size:13px;margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rowx{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}.rowx .row{flex:1;min-width:0;margin-bottom:0}
+.hadc{display:flex;flex-direction:column;gap:6px;justify-content:center;flex:0 0 84px}
+.hadb{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;border:2px solid var(--line);background:var(--card);border-radius:14px;font:700 12px/1.1 Lexend,system-ui,sans-serif;color:var(--mut);padding:6px 4px}.hadb b{font-size:20px;line-height:1}
+.hadb.on{background:rgba(19,145,90,.12);border-color:var(--ok);color:var(--ok)}
+.hadu{background:none;border:0;color:var(--acc);font:700 13px/1.2 Lexend,system-ui,sans-serif;text-decoration:underline;padding:8px 2px;cursor:pointer}
+.kapr{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:22px 0 8px}.kapr.noch{margin-top:26px;border-top:2px dashed var(--line);padding-top:12px}
+.kaph{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:0;background:none;border:0;padding:8px 0;font:800 19px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--acc);text-align:left;flex:1;min-width:0}.kaph small{color:var(--mut);font:600 13px Lexend,system-ui,sans-serif;flex-basis:100%;padding-left:20px;margin-top:-2px}
+.chev{width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);flex:none;transition:transform .15s}.chev.open{transform:rotate(45deg)}
+.rng{margin:0 0 12px 34px;padding:10px 12px;border:2px dashed var(--line);border-radius:14px}.rng .rowf{display:flex;gap:10px;margin-bottom:8px}.rng label{flex:1;font-size:13px;color:var(--mut);display:block;min-width:0}.rng select{width:100%;margin-top:4px}
+.wc.out{opacity:.4}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:16px}.chk input{width:22px;height:22px;flex:none;margin-top:1px}.lnk{background:none;border:0;padding:6px 8px 6px 0;color:var(--acc);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(42,33,0,.1);font-weight:700;font-size:14px}
 .chip svg.i{width:17px;height:17px}
@@ -6243,7 +6253,7 @@ aufgaben:[
 {"t": "odd", "o": ["scīre", "quaerere", "ad", "mittere"], "a": "ad", "why": "ad ist eine Präposition (zu). Die anderen sind Verben (Infinitive)."},
 {"t": "odd", "o": ["iūdex", "amor", "animus", "puella"], "a": "puella", "why": "puella ist Femininum. Die anderen sind Maskulinum."}
 ]},
-{id:'en-welcome',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Welcome to Camden Town!",quelle:"Camden Town 5 · Wortliste S. 207–209",
+{id:'en-welcome',fach:'en',pg:[207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,207,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Welcome to Camden Town!",quelle:"Camden Town 5 · Wortliste S. 207–209",
 info:["Fett gedruckte Wörter musst du lernen. Die gelben Kästen (Pick-up) kennst du schon aus der Grundschule.", "a vor Konsonant (a car), an vor Vokal (an orange).", "Fragen nach dem Ort: Where is …? (Einzahl) – Where are …? (Mehrzahl).", "there is … / there are … = es gibt …: There is a cat. There are two dogs.", "Lieblings…: What’s your favourite colour? – My favourite colour is blue."],
 gen:["ebe", "eqw"],genT:"Grammatik-Training",genD:"to be und Fragewörter, mit Erklärung",
 woerter:[
@@ -6326,7 +6336,7 @@ aufgaben:[
 {t:'puz',q:'Ich mag keine Katzen.',a:['I',"don't",'like','cats'],x:['likes','not','cat','me']},
 {t:'choice',q:'Wie fragst du nach dem Namen?',o:["What's your name?","Who is your name?","How is your name?"],a:"What's your name?",why:'Nach dem Namen fragt man mit What: What’s your name?'}
 ]},
-{id:'en-family',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 1: New in Camden",quelle:"Camden Town 5 · Wortliste S. 209–213",
+{id:'en-family',fach:'en',pg:[209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,209,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,211,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213,213],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 1: New in Camden",quelle:"Camden Town 5 · Wortliste S. 209–213",
 info:["to be: I am, you are, he/she/it is, we/you/they are. Kurzformen: I’m, you’re, he’s, it’s, we’re, they’re.", "Fragen mit to be: Is she your sister? – Yes, she is. / No, she isn’t.", "Fragewörter: what, where, who, how, why, how many …?", "Possessivbegleiter: my, your, his, her, its, our, their.", "Plural: meist -s (books). Nach s, x, sh, ch: -es (boxes). Konsonant + y: -ies (families). Unregelmäßig: child – children, mouse – mice.", "a vor Konsonant (a dog), an vor Vokal (an apple)."],
 gen:["ebe", "eposs", "eqw", "eplural"],genT:"Grammatik-Training",genD:"to be, my/your/his …, Fragewörter, Plural (G1–G7)",
 woerter:[
@@ -6546,7 +6556,7 @@ aufgaben:[
 {t:'puz',q:'Wie geht es dir?',a:['How','are','you'],p:'?',x:['is','What','your']},
 {t:'puz',q:'Lass uns ein Spiel spielen!',a:["Let's",'play','a','game'],p:'!',x:['plays','an','Let','games']}
 ]},
-{id:'en-school',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 2: At school",quelle:"Camden Town 5 · Wortliste S. 214–218",
+{id:'en-school',fach:'en',pg:[214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,215,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,217,218,218,218],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 2: At school",quelle:"Camden Town 5 · Wortliste S. 214–218",
 info:["Besitz mit 's: Tom's bag. Bei Plural auf -s nur ein Apostroph: the pupils' classroom.", "have got: I, you, we, they have got. He, she, it has got. Frage: Have you got …? Verneinung: haven’t got / hasn’t got.", "can und can’t: I can swim. I can’t sing. Höfliche Bitte: Can I …, please?", "Imperativ (Aufforderung): Open your books! Verbot: Don’t talk in class!", "Wochentage und Schulfächer schreibt man im Englischen groß: Monday, English, French."],
 gen:["eimp", "ecan", "ehave", "egen"],genT:"Grammatik-Training",genD:"Imperativ, can, have got, Genitiv (G8–G11)",
 woerter:[
@@ -6734,7 +6744,7 @@ aufgaben:[
 {t:'puz',q:'Ich glaube, diese Regel ist blöd.',a:['I','think','this','rule','is','stupid'],x:['thinks','these','are','role']},
 {t:'puz',q:'Caroline hat eine Katze.',a:['Caroline','has','got','a','cat'],x:['have','an','cats','is'],alt:[['Caroline','has','a','cat']]}
 ]},
-{id:'en-hobbies',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 3: Hobbies and activities",quelle:"Camden Town 5 · Wortliste S. 218–222",
+{id:'en-hobbies',fach:'en',pg:[218,218,218,218,218,218,218,218,218,218,218,218,218,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,219,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,221,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222,222],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 3: Hobbies and activities",quelle:"Camden Town 5 · Wortliste S. 218–222",
 info:["Simple present für Gewohnheiten: I play, he plays.", "Bei he, she, it: -s anhängen. Nach s, sh, ch, x und bei go und do: -es (watches, goes, does). Konsonant + y: -ies (tidies). have → has.", "Fragen: Do you …? Does he …? Verneinung: I don’t … She doesn’t …", "Häufigkeitsadverbien (always, usually, often, sometimes, never) stehen vor dem Verb, aber nach am/is/are.", "Uhrzeit: It’s half past seven = 7:30 (halb acht!). It’s quarter to eight = 7:45. 7 am = morgens, 7 pm = abends."],
 gen:["es3", "edo", "eadv", "etime"],genT:"Grammatik-Training",genD:"Simple present, do/does, always/never, Uhrzeit (G12–G15)",
 woerter:[
@@ -6927,7 +6937,7 @@ aufgaben:[
 {t:'puz',q:'Ich bringe manchmal den Müll raus.',a:['I','sometimes','take','out','the','rubbish'],x:['takes','never','in','always']},
 {t:'puz',q:'Warum machst du nicht bei einer Talentshow mit?',a:['Why',"don't",'you','take','part','in','a','talent','show'],p:'?',x:["doesn't",'takes','on','What']}
 ]},
-{id:'en-birthdays',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 4: Birthdays",quelle:"Camden Town 5 · Wortliste S. 223–227",
+{id:'en-birthdays',fach:'en',pg:[223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,223,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,227,227,227,227,227,227,227,227,227,227,227,227,227,227,227,227],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 4: Birthdays",quelle:"Camden Town 5 · Wortliste S. 223–227",
 info:["Present progressive (was gerade passiert): am/is/are + Verb mit -ing: I am reading. She is swimming.", "Signalwörter: now, at the moment, Look!, Listen! → present progressive. every day, always, often → simple present.", "ing-Form: dance → dancing (stummes e fällt weg), swim → swimming, run → running (Konsonant verdoppeln).", "some in bejahten Sätzen, any in Fragen und Verneinungen: There are some apples. Have we got any eggs?", "Datum: on the 23rd of May (am 23. Mai), in September (im September). 1st, 2nd, 3rd, 4th … 21st, 22nd, 23rd."],
 gen:["eing", "esp", "esome", "eord"],genT:"Grammatik-Training",genD:"Present progressive, some/any, Datum (G16–G19)",
 woerter:[
@@ -7127,7 +7137,7 @@ aufgaben:[
 {t:'puz',q:'Entschuldigung, wie viel kostet die Tasche?',a:['Excuse','me','how','much','is','the','bag'],p:'?',x:['many','are','Sorry','bags']},
 {t:'puz',q:'Das ist ein bisschen teuer.',a:["That's",'a','bit','expensive'],x:['cheap','an','little','bits']}
 ]},
-{id:'en-pets',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 5: Pets and animals",quelle:"Camden Town 5 · Wortliste S. 228–232",
+{id:'en-pets',fach:'en',pg:[228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,228,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,229,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,231,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 5: Pets and animals",quelle:"Camden Town 5 · Wortliste S. 228–232",
 info:["Objektpronomen: me, you, him, her, it, us, them. Can you help me? I like her.", "must = müssen · mustn’t = nicht dürfen! · needn’t = nicht müssen · should = sollte · shouldn’t = sollte nicht.", "this (dieses hier) – these (diese hier, Mehrzahl) · that (das dort) – those (die dort, Mehrzahl).", "Unregelmäßige Plurale: tooth – teeth, foot – feet, sheep – sheep, fish – fish, life – lives.", "information steht immer im Singular: The information is new."],
 gen:["eobj", "emod", "ethis"],genT:"Grammatik-Training",genD:"Objektpronomen, must/mustn’t/needn’t/should, this/these (G20–G21)",
 woerter:[
@@ -7312,7 +7322,7 @@ aufgaben:[
 {t:'puz',q:'Hunde dürfen kein Eis essen.',a:['Dogs',"mustn't",'eat','ice','cream'],x:["needn't",'eats','no','dog']},
 {t:'puz',q:'Du musst dich um dein Haustier kümmern.',a:['You','must','look','after','your','pet'],x:["mustn't",'for','he','pets']}
 ]},
-{id:'en-holidays',fach:'en',kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 6: Holidays in Britain",quelle:"Camden Town 5 · Wortliste S. 233–237 · Dieses Theme ist im Buch freiwillig",
+{id:'en-holidays',fach:'en',pg:[233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,233,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,234,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,235,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,236,237,237,237,237,237,237,237,237,237,237,237,237,237],kap:'Themes: Lernwortschatz aus dem Buch',titel:"Theme 6: Holidays in Britain",quelle:"Camden Town 5 · Wortliste S. 233–237 · Dieses Theme ist im Buch freiwillig",
 info:["Theme 6 ist im Buch freiwillig. Die fett gedruckten Wörter sind trotzdem der Lernwortschatz.", "I would like to … = ich würde gern …: I’d like to visit London. I wouldn’t like to go there.", "Himmelsrichtungen: north, south, east, west – in the north of England.", "Verkehrsmittel: by bike, by bus, by train, by taxi – aber: on foot (zu Fuß).", "Hier kannst du die ganze Grammatik aus Theme 1–5 wiederholen."],
 gen:["ebe", "eposs", "eqw", "eplural", "eimp", "ecan", "ehave", "egen", "es3", "edo", "eadv", "etime", "eing", "esp", "esome", "eord", "eobj", "emod", "ethis"],genT:"Grammatik-Wiederholung",genD:"Alles aus Theme 1–5 gemischt, mit Erklärung",
 woerter:[
@@ -8782,9 +8792,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- Speichern (nur auf diesem Gerät) ---------- */
 const KEY='vokabel-arena-v1',FKEY='vokabel-arena-foto-';
-const blank=()=>({name:'',xp:0,days:{},streak:0,last:'',cards:{},badges:{},best:{},own:[],sound:true,goal:100,dir:'mix',stats:{rounds:0,sent:0},hist:[],err:{},lastErr:[],syn:{},ovr:[],seen:null,backup:'',pflicht:true,arb:[]});
+const blank=()=>({name:'',xp:0,days:{},streak:0,last:'',cards:{},badges:{},best:{},own:[],sound:true,goal:100,dir:'mix',stats:{rounds:0,sent:0},hist:[],err:{},lastErr:[],syn:{},ovr:[],seen:null,backup:'',pflicht:true,arb:[],had:{},fold:{}});
 let S=blank(),storeOk=true,sess=null,draft=null,V={v:'home'};
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(blank(),o);if(!Array.isArray(S.arb))S.arb=[];S.stats=Object.assign(blank().stats,o.stats||{})}}catch(e){storeOk=false}
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(blank(),o);if(!Array.isArray(S.arb))S.arb=[];if(!S.had||typeof S.had!=='object'||Array.isArray(S.had))S.had={};if(!S.fold||typeof S.fold!=='object'||Array.isArray(S.fold))S.fold={};S.stats=Object.assign(blank().stats,o.stats||{})}}catch(e){storeOk=false}
 if(!Array.isArray(S.seen))S.seen=['la','en','ma'];
 function migrateCards(){try{const have=new Set(),byWord={},ALIAS={'en|to listen':'to listen to','en|to write':'to write (down)','en|to ride a bike':'to cycle'};for(const L of LEKTIONEN)for(const w of L.woerter){const k=L.id+'|'+w[0];have.add(k);const bw=L.fach+'|'+w[0];if(!byWord[bw])byWord[bw]=k}
 let ch=false;for(const[k,c]of Object.entries(S.cards)){if(have.has(k)||!c)continue;const i=k.indexOf('|'),L=LEKTIONEN.find(l=>l.id===k.slice(0,i));if(!L)continue;const wk=k.slice(i+1),t=byWord[L.fach+'|'+wk]||byWord[L.fach+'|'+(ALIAS[L.fach+'|'+wk]||'')];if(t&&(!S.cards[t]||S.cards[t].b<c.b)){S.cards[t]={b:c.b,d:c.d||''};ch=true}}
@@ -8812,7 +8822,16 @@ function faecher(){const s=['la','en','ma','de','bio','ek','ge','mu','ku'];for(c
 const cid=(L,w)=>L.id+'|'+w[0];
 const zset=L=>L.zusatz&&L.zusatz.length?(L._zs||(L._zs=new Set(L.zusatz))):null;
 const isZ=(L,w)=>{const z=zset(L);return !!(z&&z.has(w[0]))};
-function act(L){const z=zset(L);if(!z||!S.pflicht)return L.woerter;const a=L.woerter.filter(w=>!z.has(w[0]));return a.length>=2?a:L.woerter}
+function act0(L){const z=zset(L);if(!z||!S.pflicht)return L.woerter;const a=L.woerter.filter(w=>!z.has(w[0]));return a.length>=2?a:L.woerter}
+let FOCUS={},focusArbId=null;
+function clearFocus(){FOCUS={};focusArbId=null}
+function act(L){const b=act0(L),f=FOCUS[L.id];if(!f)return b;const a=b.filter(w=>f.has(w[0]));return a.length>=2?a:b}
+function rngIdx(L,r){if(!r)return null;const n=L.woerter.length;let i=r.f?L.woerter.findIndex(w=>w[0]===r.f):0,j=r.t?L.woerter.findIndex(w=>w[0]===r.t):n-1;if(i<0)i=0;if(j<0)j=n-1;if(i>j){const t=i;i=j;j=t}return [i,j]}
+function focusOf(a){const m={};for(const L of arbLessons(a)){const r=a.rng&&a.rng[L.id];if(r&&!isTrain(L)&&(r.f||r.t)){const [i,j]=rngIdx(L,r);m[L.id]=new Set(L.woerter.slice(i,j+1).map(w=>w[0]))}}return m}
+function cleanRng(r){const o={};if(r&&typeof r==='object')for(const k in r){const x=r[k];if(x&&typeof x==='object'&&(x.f||x.t))o[String(k).slice(0,40)]={f:String(x.f||'').slice(0,80),t:String(x.t||'').slice(0,80)}}return o}
+const hadOn=f=>lessons().some(l=>l.fach===f&&!l.own&&S.had[l.id]);
+const dran=L=>!hadOn(L.fach)||!!L.own||!!S.had[L.id];
+const keepY=fn=>{const y=window.scrollY;fn();window.scrollTo(0,y)};
 const GN={m:'Maskulinum',f:'Femininum',n:'Neutrum'};
 const fm=(L,w)=>(L&&L.formen&&L.formen[w[0]])||null;
 const KONJ={a:'a-Konjugation',e:'e-Konjugation',i:'i-Konjugation',k:'konsonantische Konjugation',u:'unregelmäßig'},KS={a:'a-Konj.',e:'e-Konj.',i:'i-Konj.',k:'kons. Konj.',u:'unregelm.'};
@@ -8955,10 +8974,10 @@ return `<div class="pcard"><svg class="shield" viewBox="0 0 96 112" aria-hidden=
 function goalRing(){const td=S.days[today()]||0,g=Math.min(1,td/S.goal),C=2*Math.PI*44;
 return `<div class="goal"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="11"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b200" stroke-width="11" stroke-linecap="${g>0?'round':'butt'}" stroke-dasharray="${(C*g).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="gt"><b>${td}</b><span>von ${S.goal} XP</span></div></div><p>${g>=1?'Tagesziel geschafft!':`Tagesziel: ${td} von ${S.goal} XP`}</p></div>`}
 function histOf(ids){const h=S.hist.filter(x=>ids.includes(x.l)),r=h.reduce((s,x)=>s+x.r,0),t=h.reduce((s,x)=>s+x.t,0);return {n:h.length,r,t,pct:t?Math.round(r/t*100):0,h}}
-function ftile(f){const F=fa(f),Ls=lessons().filter(l=>l.fach===f),tc=tierCounts(Ls.filter(l=>!l.extra)),n=tc.reduce((a,b)=>a+b,0),pf=Ls.some(l=>zset(l))&&S.pflicht;
-if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${Ls.length} ${Ls.length===1?'Thema':'Themen'} · ${esc(F.sub||'')}</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
-return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${Ls.length} ${Ls.length===1?'Thema':'Themen'} · ${n} ${pf?'Pflichtwörter':'Wörter'}</small></span>${tierbar(tc)}<small>${tc[3]+tc[4]+tc[5]} von ${n} ${pf?'Pflichtwörtern':'Karten'} auf Gold oder höher${(()=>{const st=histOf(Ls.map(l=>l.id));return st.n?` · ${st.n} ${st.n===1?'Runde':'Runden'}, ${st.pct} % richtig`:''})()}</small></button>`}
-function suggest(){let best=null,bv=99;const au=arbUpcoming().filter(a=>{const d=daysTo(a.datum);return d!==null&&d<=14&&arbLessons(a).length})[0];if(au){const wl=arbWeak(au);if(wl&&lessonProg(wl)<90){const d=daysTo(au.datum);return `<button class="tip" style="--c:${fa(wl.fach).c}" data-act="go" data-v="lesson" data-id="${esc(wl.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>${esc(au.name)} ${esc(dayLbl(d))} · hier zuerst üben</small><b>${esc(wl.titel)}</b></span>${ic('next')}</button>`}}for(const L of lessons()){if(L.extra)continue;const W=act(L);if(W.length<2)continue;const a=W.reduce((s,w)=>s+boxOf(cid(L,w)),0)/W.length;if(a<bv){bv=a;best=L}}
+function ftile(f){const F=fa(f),all=lessons().filter(l=>l.fach===f),on=hadOn(f),Ls=all.filter(dran),tc=tierCounts(Ls.filter(l=>!l.extra)),n=tc.reduce((a,b)=>a+b,0),pf=Ls.some(l=>zset(l))&&S.pflicht;
+if(F.math){const st=histOf(Ls.map(l=>l.id));return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${on?Ls.length+' von '+all.length:Ls.length} ${Ls.length===1?'Thema':'Themen'}${on?' dran':''} · ${esc(F.sub||'')}</small></span><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${st.pct}%"></i></span><small>${st.n?`${st.n} ${st.n===1?'Runde':'Runden'} geübt · ${st.pct} % richtig`:'Noch nicht geübt'}</small></button>`}
+return `<button class="tile" style="--c:${F.c}" data-act="go" data-v="fach" data-f="${esc(f)}"><span><b class="tn">${esc(F.n)}${S.seen.includes(f)?'':' <em class="newchip">Neu</em>'}</b><small>${on?Ls.length+' von '+all.length:Ls.length} ${Ls.length===1?'Thema':'Themen'}${on?' dran':''} · ${n} ${pf?'Pflichtwörter':'Wörter'}</small></span>${tierbar(tc)}<small>${tc[3]+tc[4]+tc[5]} von ${n} ${pf?'Pflichtwörtern':'Karten'} auf Gold oder höher${(()=>{const st=histOf(Ls.map(l=>l.id));return st.n?` · ${st.n} ${st.n===1?'Runde':'Runden'}, ${st.pct} % richtig`:''})()}</small></button>`}
+function suggest(){let best=null,bv=99;const au=arbUpcoming().filter(a=>{const d=daysTo(a.datum);return d!==null&&d<=14&&arbLessons(a).length})[0];if(au){const wl=arbWeak(au);if(wl&&lessonProg(wl,au)<90){const d=daysTo(au.datum);return `<button class="tip" style="--c:${fa(wl.fach).c}" data-act="goarb" data-arb="${esc(au.id)}" data-id="${esc(wl.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>${esc(au.name)} ${esc(dayLbl(d))} · hier zuerst üben</small><b>${esc(wl.titel)}</b></span>${ic('next')}</button>`}}for(const L of lessons()){if(L.extra||!dran(L))continue;const W=act(L);if(W.length<2)continue;const a=W.reduce((s,w)=>s+boxOf(cid(L,w)),0)/W.length;if(a<bv){bv=a;best=L}}
 if(!best)return '';return `<button class="tip" style="--c:${fa(best.fach).c}" data-act="go" data-v="lesson" data-id="${esc(best.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Vorschlag für heute · ${esc(fa(best.fach).n)}</small><b>${esc(best.titel)}</b></span>${ic('next')}</button>`}
 function mode(k,i,t,d,dis){return `<button class="mode" data-act="start" data-v="${k}" ${dis?'disabled':''}><span class="ic">${ic(i)}</span><b>${t}</b><small>${esc(d)}</small></button>`}
 function aufgDesc(L){const n={odd:'Irrläufer',gap:'Lückensätze',sent:'Satzglieder und Übersetzen',puz:'Satz-Puzzle',choice:'Satzbau'};return [...new Set(L.aufgaben.map(a=>n[a.t]))].join(', ')}
@@ -8974,6 +8993,7 @@ return `<h2>So läuft es bei dir</h2><p class="mut">${h.n?`${h.n} ${h.n===1?'Run
 ${rows.map(x=>{const p=x.t?Math.round(x.r/x.t*100):0;return `<div class="stat"><span>${esc(x.n)}</span><small class="mut">${x.t?`${x.r} von ${x.t} richtig`:'noch nicht geübt'}</small><span class="tierbar" aria-hidden="true">${x.t?`<i class="${p>=80?'tb3':p>=50?'tb2':'tb1'}" style="width:${Math.max(p,4)}%"></i>`:''}</span></div>`}).join('')}
 ${wf.length?`<p style="margin-top:12px"><b>Oft falsch:</b> ${wf.map(([k,e])=>esc(k.slice(k.indexOf('|')+1))+' ('+e.w+'×)').join(', ')}</p>`:''}`}
 function swRow(sw,lab){return `<div class="sw">${sw.map((c,i)=>`<span class="swt"><i style="background:${c}"></i><b>${esc(lab?lab[i]:i+1)}</b></span>`).join('')}</div>`}
+function focusBanner(L){const f=FOCUS[L.id];if(!f)return '';const a=S.arb.find(x=>x.id===focusArbId);return `<div class="note"><b>Prüfungsbereich${a?' für „'+esc(a.name)+'“':''}:</b> ${act(L).length} von ${L.woerter.length} Wörtern. Der Rest ist grau und kommt nicht dran.<br><button class="btn alt" style="margin-top:10px" data-act="focusoff">Ganzes Thema üben</button></div>`}
 function rulesBox(L){return L.info?`<div class="rules"><h3>Das Wichtigste</h3><ul>${L.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 function mathLesson(L,F,n,tc){const dirs=[['f','Begriff → Bedeutung'],['b','Bedeutung → Begriff'],['mix','Gemischt']],rek=S.best[L.id]?' · Rekord '+S.best[L.id]:'';
 return `${band(L.titel,'fach',`<p class="sub">${esc(L.quelle)}</p>${n?`<div class="seg" role="group" aria-label="Abfragerichtung bei Fachbegriffen">${dirs.map(([k,t])=>`<button data-act="dir" data-v="${k}" aria-pressed="${S.dir===k}">${esc(t)}</button>`).join('')}</div>`:''}`)}
@@ -8989,7 +9009,7 @@ ${mode('test','test','Probetest','Wie eine Klassenarbeit, mit Note',!L.gen&&n<2&
 ${statsBlock(L)}
 <div class="acts" style="margin-top:18px"><button class="btn alt" data-act="print">${ic('print')} Probearbeit drucken oder als PDF</button></div>
 <p class="mut" style="font-size:14px;margin-top:8px">Jedes Mal neu gemischt, mit Lösungsweg auf der letzten Seite. Als PDF auf dem iPad: im Druckfenster das Teilen-Symbol antippen und „In Dateien sichern“ wählen.</p>
-${n?`<h2>Fachbegriffe als Sammelkarten <small>${tc[3]+tc[4]+tc[5]} von ${n} auf Gold oder höher</small></h2><div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w)),z=isZ(L,w);return `<button class="wc t${b}${z?' zus':''}" data-act="flipc"><span class="t">${TIERS[b]}${z?' · Zusatz':''}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}</span></button>`}).join('')}</div>`:''}
+${n?`<h2>Fachbegriffe als Sammelkarten <small>${tc[3]+tc[4]+tc[5]} von ${n} auf Gold oder höher</small></h2><div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w)),z=isZ(L,w);return `<button class="wc t${b}${z?' zus':''}${FOCUS[L.id]&&!FOCUS[L.id].has(w[0])?' out':''}" data-act="flipc"><span class="t">${TIERS[b]}${z?' · Zusatz':''}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}</span></button>`}).join('')}</div>`:''}
 <div style="height:40px"></div></main>`}
 
 /* ---------- Arbeiten und Tests ---------- */
@@ -8998,10 +9018,10 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 const daysTo=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return null;return Math.round((new Date(d+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5)};
 const dayLbl=n=>n===null?'ohne Datum':n<0?'vorbei':n===0?'heute':n===1?'morgen':'in '+n+' Tagen';
 const fmtDE=d=>{const p=String(d||'').split('-');return p.length===3?`${+p[2]}.${+p[1]}.${p[0]}`:''};
-function lessonProg(L){if(isTrain(L)){const h=histOf([L.id]);return h.n?h.pct:0}const W=act(L);if(!W.length)return 0;return Math.round(W.filter(w=>boxOf(cid(L,w))>=3).length/W.length*100)}
+function lessonProg(L,a){const o=FOCUS;if(a)FOCUS=focusOf(a);try{if(isTrain(L)){const h=histOf([L.id]);return h.n?h.pct:0}const W=act(L);if(!W.length)return 0;return Math.round(W.filter(w=>boxOf(cid(L,w))>=3).length/W.length*100)}finally{FOCUS=o}}
 function arbLessons(a){return (a.lids||[]).map(byId).filter(Boolean)}
-function arbProg(a){const Ls=arbLessons(a);return Ls.length?Math.round(Ls.reduce((s,L)=>s+lessonProg(L),0)/Ls.length):0}
-function arbWeak(a){const Ls=arbLessons(a);return Ls.length?Ls.slice().sort((x,y)=>lessonProg(x)-lessonProg(y))[0]:null}
+function arbProg(a){const Ls=arbLessons(a);return Ls.length?Math.round(Ls.reduce((s,L)=>s+lessonProg(L,a),0)/Ls.length):0}
+function arbWeak(a){const Ls=arbLessons(a);return Ls.length?Ls.slice().sort((x,y)=>lessonProg(x,a)-lessonProg(y,a))[0]:null}
 function arbMatch(fach,text){const toks=[...new Set(nrm(text).split(/[^a-z0-9]+/).filter(t=>t.length>=4))];if(!toks.length)return [];const out=[];
 for(const L of lessons().filter(l=>l.fach===fach&&!l.extra)){const head=nrm([L.titel,L.kap||'',(L.info||[]).join(' ')].join(' ')),words=nrm(L.woerter.map(w=>w[0]+' '+w[1]).join(' '));let sc=0;
 for(const t of toks){const st=t.slice(0,Math.max(4,t.length-2));if(head.includes(st))sc+=3;else if(words.includes(st))sc+=1}
@@ -9012,21 +9032,31 @@ return `<button class="row" data-act="go" data-v="arbview" data-id="${esc(a.id)}
 function arbCard(){const up=arbUpcoming();return `<h2>Arbeiten und Tests</h2>${up.length?up.map(arbRow).join(''):'<p class="mut">Schreibt ihr bald eine Arbeit? Trag sie ein, dann übst du gezielt dafür.</p>'}<p style="margin-top:12px"><button class="btn alt" data-act="arbnew">${ic('plus')} Arbeit eintragen</button>${(S.arb||[]).length>up.length?` <button class="btn alt" data-act="go" data-v="arbliste">Alle Arbeiten</button>`:''}</p>`}
 function saveArb(){const d=adraft;if(!d)return;const name=(d.name||'').trim().slice(0,40)||('Arbeit '+fa(d.fach).n),notes=(d.notes||'').trim().slice(0,800);
 if(!notes&&!d.lids.length)return toast('Trag Stichpunkte ein oder wähle mindestens ein Thema.');
-const o={id:d.id||'a'+Date.now().toString(36),fach:d.fach,name,datum:/^\d{4}-\d\d-\d\d$/.test(d.datum)?d.datum:'',notes,lids:d.lids.filter(id=>byId(id)),u:Date.now()};
+const o={id:d.id||'a'+Date.now().toString(36),fach:d.fach,name,datum:/^\d{4}-\d\d-\d\d$/.test(d.datum)?d.datum:'',notes,lids:d.lids.filter(id=>byId(id)),rng:cleanRng(Object.fromEntries(Object.entries(d.rng||{}).filter(([k])=>d.lids.includes(k)))),u:Date.now()};
 const i=S.arb.findIndex(x=>x.id===o.id);if(i>=0)S.arb[i]=o;else S.arb.push(o);adraft=null;save();go('arbview',{id:o.id});toast('Gespeichert.')}
 const VIEWS={
 arbliste(){const all=(S.arb||[]).slice().sort((x,y)=>(y.datum||'')<(x.datum||'')?-1:1);return `${band('Alle Arbeiten','home')}<main class="wrap narrow"><div style="margin-top:22px">${all.map(arbRow).join('')||'<p class="mut">Noch nichts eingetragen.</p>'}</div></main>`},
 arbview(){const a=(S.arb||[]).find(x=>x.id===V.id);if(!a){V={v:'home'};return VIEWS.home()}
 const F=fa(a.fach),Ls=arbLessons(a),wk=arbWeak(a),d=daysTo(a.datum),lines=a.notes.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const rl=L=>{const r=a.rng&&a.rng[L.id];if(!r||isTrain(L)||!(r.f||r.t))return '';const [i,j]=rngIdx(L,r),pg=L.pg?(L.pg[i]===L.pg[j]?` (S. ${L.pg[i]})`:` (S. ${L.pg[i]}–${L.pg[j]})`):'';return `<small>Bereich: ${esc(L.woerter[i][0])} bis ${esc(L.woerter[j][0])}${pg} · ${j-i+1} Wörter</small>`};
 return `${band(a.name,'home',`<p class="sub">${esc(F.n)} · ${esc(dayLbl(d))}${a.datum?' ('+esc(fmtDE(a.datum))+')':''}</p>`)}
 <main class="wrap narrow">
-${wk?`<button class="tip" style="--c:${F.c};margin-top:20px" data-act="go" data-v="lesson" data-id="${esc(wk.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Hier zuerst üben (am wenigsten sicher)</small><b>${esc(wk.titel)}</b></span>${ic('next')}</button>`:''}
-${Ls.length?`<h2>Das übst du <small>${arbProg(a)} % sicher</small></h2>${Ls.map(L=>{const pr=lessonProg(L);return `<button class="row" data-act="go" data-v="lesson" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)} · ${pr} % sicher</small><span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${pr}%"></i></span></span>${ic('next')}</button>`}).join('')}`:'<p class="mut" style="margin-top:20px">Noch keine Themen gewählt. Tippe auf „Bearbeiten“ und wähle passende Themen aus.</p>'}
-${lines.length?`<h2>Deine Stichpunkte</h2>${lines.map(t=>{const m=arbMatch(a.fach,t).slice(0,2).map(byId).filter(Boolean);return `<div class="stat"><span>${esc(t)}</span>${m.length?`<small class="mut">Dazu üben: ${m.map(L=>`<button type="button" class="lnk" data-act="go" data-v="lesson" data-id="${esc(L.id)}">${esc(L.titel)}</button>`).join(' ')}</small>`:'<small class="mut">Dazu gibt es noch kein Thema. Frag Papa oder Mama.</small>'}</div>`}).join('')}`:''}
-${Ls.length?`<h2>Probearbeit</h2><p class="mut">Eine Probearbeit mit allen gewählten Themen, mit Lösungen auf den letzten Seiten. Zum Ausfüllen mit Stift: drucken oder als PDF sichern (auf dem iPad: Teilen → Drucken, dann mit zwei Fingern auf die Vorschau zoomen und „Sichern“ wählen).</p><div class="acts"><button class="btn" data-act="arbprint" data-id="${esc(a.id)}">Probearbeit drucken / als PDF</button><button class="btn alt" data-act="arbtest" data-id="${esc(a.id)}">Probetest am Bildschirm (schwächstes Thema)</button></div>`:''}
+${wk?`<button class="tip" style="--c:${F.c};margin-top:20px" data-act="goarb" data-arb="${esc(a.id)}" data-id="${esc(wk.id)}"><span class="ic">${ic('bolt')}</span><span class="grow"><small>Hier zuerst üben (am wenigsten sicher)</small><b>${esc(wk.titel)}</b></span>${ic('next')}</button>`:''}
+${Ls.length?`<h2>Das übst du <small>${arbProg(a)} % sicher</small></h2>${Ls.map(L=>{const pr=lessonProg(L,a);return `<button class="row" data-act="goarb" data-arb="${esc(a.id)}" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)} · ${pr} % sicher</small>${rl(L)}<span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${pr}%"></i></span></span>${ic('next')}</button>`}).join('')}`:'<p class="mut" style="margin-top:20px">Noch keine Themen gewählt. Tippe auf „Bearbeiten“ und wähle passende Themen aus.</p>'}
+${lines.length?`<h2>Deine Stichpunkte</h2>${lines.map(t=>{const m=arbMatch(a.fach,t).slice(0,2).map(byId).filter(Boolean);return `<div class="stat"><span>${esc(t)}</span>${m.length?`<small class="mut">Dazu üben: ${m.map(L=>`<button type="button" class="lnk" data-act="goarb" data-arb="${esc(a.id)}" data-id="${esc(L.id)}">${esc(L.titel)}</button>`).join(' ')}</small>`:'<small class="mut">Dazu gibt es noch kein Thema. Frag Papa oder Mama.</small>'}</div>`}).join('')}`:''}
+${Ls.length?`<h2>Probearbeit</h2><p class="mut">Eine Probearbeit mit allen gewählten Themen (bei einem festgelegten Bereich nur mit diesen Wörtern), mit Lösungen auf den letzten Seiten. Zum Ausfüllen mit Stift: drucken oder als PDF sichern (auf dem iPad: Teilen → Drucken, dann mit zwei Fingern auf die Vorschau zoomen und „Sichern“ wählen).</p><div class="acts"><button class="btn" data-act="arbprint" data-id="${esc(a.id)}">Probearbeit drucken / als PDF</button><button class="btn alt" data-act="arbtest" data-id="${esc(a.id)}">Probetest am Bildschirm (schwächstes Thema)</button></div>`:''}
 <div class="acts" style="margin-top:22px"><button class="btn alt" data-act="arbshare" data-id="${esc(a.id)}">Auf anderes Gerät schicken</button><button class="btn alt" data-act="arbedit" data-id="${esc(a.id)}">Bearbeiten</button><button class="btn alt" data-act="arbdel" data-id="${esc(a.id)}">Löschen</button></div><div style="height:40px"></div></main>`},
 arbedit(){const d=adraft;if(!d){V={v:'home'};return VIEWS.home()}
-const Ls=lessons().filter(l=>l.fach===d.fach&&!l.extra);let last=null;
+if(!d.rng)d.rng={};if(!d.ro)d.ro={};
+const Ls=lessons().filter(l=>l.fach===d.fach&&!l.extra&&!l.own);let last=null;
+const rb=L=>{if(!d.lids.includes(L.id)||isTrain(L)||L.woerter.length<6)return '';const r=d.rng[L.id]||{},id=esc(L.id),W=L.woerter;
+if(!(d.ro[L.id]||r.f||r.t))return `<button type="button" class="hadu" style="margin:0 0 8px 34px" data-act="rngopen" data-id="${id}">Bereich festlegen (ganzes Thema)</button>`;
+const wo=sel=>W.map((w,i)=>`<option value="${esc(w[0])}"${sel===w[0]?' selected':''}>${esc(w[0])}${L.pg?' (S. '+L.pg[i]+')':''}</option>`).join('');
+const pages=L.pg?[...new Set(L.pg)]:null,fi=r.f?W.findIndex(w=>w[0]===r.f):-1,ti=r.t?W.findIndex(w=>w[0]===r.t):-1,pf=fi>=0&&L.pg?L.pg[fi]:'',pt=ti>=0&&L.pg?L.pg[ti]:'';
+const po=sel=>pages.map(p=>`<option value="${p}"${sel===p?' selected':''}>Seite ${p}</option>`).join('');
+return `<div class="rng">${pages?`<div class="rowf"><label>Von Seite<select class="inp sm ar-pf" data-id="${id}"><option value="">Anfang</option>${po(pf)}</select></label><label>Bis Seite<select class="inp sm ar-pt" data-id="${id}"><option value="">Ende</option>${po(pt)}</select></label></div>`:''}
+<div class="rowf"><label>Von Wort<select class="inp sm ar-rf" data-id="${id}"><option value="">Anfang</option>${wo(r.f)}</select></label><label>Bis Wort<select class="inp sm ar-rt" data-id="${id}"><option value="">Ende</option>${wo(r.t)}</select></label></div>
+<button type="button" class="hadu" data-act="rngreset" data-id="${id}">Ganzes Thema</button></div>`};
 return `${band(d.id?'Arbeit bearbeiten':'Arbeit eintragen','home')}
 <main class="wrap narrow"><form data-act="arbsave">
 <label class="field"><span>Fach</span><select id="ar-fach" class="inp sm">${faecher().filter(f=>!f.startsWith('x:')).map(f=>`<option value="${esc(f)}" ${d.fach===f?'selected':''}>${esc(fa(f).n)}</option>`).join('')}</select></label>
@@ -9034,8 +9064,9 @@ return `${band(d.id?'Arbeit bearbeiten':'Arbeit eintragen','home')}
 <label class="field"><span>Datum der Arbeit (darf leer bleiben)</span><input id="ar-date" class="inp sm" type="date" value="${esc(d.datum)}"></label>
 <label class="field"><span>Was kommt dran? Stichpunkte, einer pro Zeile</span><textarea id="ar-notes" class="inp area" rows="6" maxlength="800" placeholder="z. B.&#10;Flächeninhalt Rechteck&#10;Umfang&#10;Vokabeln Lektion 12">${esc(d.notes)}</textarea></label>
 <p style="margin:-6px 0 10px"><button type="button" class="btn alt" data-act="arbsuggest">${ic('bolt')} Passende Themen vorschlagen</button></p>
+${Ls.length>=4?`<div class="field"><span>Oder: von Thema … bis Thema …</span><div class="rowf"><select id="ar-tf" class="inp sm" aria-label="Von Thema">${Ls.map(L=>`<option value="${esc(L.id)}">${esc(L.titel)}</option>`).join('')}</select><select id="ar-tt" class="inp sm" aria-label="Bis Thema">${Ls.map((L,i)=>`<option value="${esc(L.id)}"${i===Ls.length-1?' selected':''}>${esc(L.titel)}</option>`).join('')}</select></div><p style="margin-top:8px"><button type="button" class="btn alt" data-act="arbrange">Dazwischen markieren</button></p></div>`:''}
 <div class="field"><span>Diese Themen übe ich dafür</span>
-${Ls.map(L=>{const h=(L.kap&&L.kap!==last)?`<h3 class="kap" style="margin-top:14px">${esc(L.kap)}</h3>`:'';last=L.kap||last;return h+`<label class="chk"><input type="checkbox" class="ar-l" value="${esc(L.id)}" ${d.lids.includes(L.id)?'checked':''}><span>${esc(L.titel)}</span></label>`}).join('')||'<p class="mut">Für dieses Fach gibt es noch keine Themen.</p>'}</div>
+${Ls.map(L=>{const h=(L.kap&&L.kap!==last)?`<h3 class="kap" style="margin-top:14px">${esc(L.kap)}</h3>`:'';last=L.kap||last;return h+`<label class="chk"><input type="checkbox" class="ar-l" value="${esc(L.id)}" ${d.lids.includes(L.id)?'checked':''}><span>${esc(L.titel)}${/Seite|S\./.test(L.quelle||'')?`<small class="mut" style="display:block">${esc(L.quelle)}</small>`:''}</span></label>`+rb(L)}).join('')||'<p class="mut">Für dieses Fach gibt es noch keine Themen.</p>'}</div>
 <button class="btn full" type="submit">Speichern</button></form><div style="height:40px"></div></main>`},
 home(){return `<header class="band"><div class="wrap"><div class="bar"><div class="grow"><p class="hi">${S.name?'Hallo, '+esc(S.name)+'!':'Willkommen in der SchulArena!'}</p><p class="tag">Salve! Hello! Sammle Karten, löse Aufgaben und steig im Level auf.</p></div><button class="icon-btn" data-act="go" data-v="settings" aria-label="Einstellungen">${ic('gear')}</button></div>
 <div class="hero">${pcard()}${goalRing()}</div></div></header>
@@ -9050,18 +9081,30 @@ ${arbCard()}<h2>Fächer</h2><div class="tiles">${faecher().map(ftile).join('')}<
 <footer class="foot"><p>Neue Lektionen erscheinen hier automatisch. Dein Fortschritt wird auf diesem Gerät gespeichert.</p><button data-act="go" data-v="bericht">Lernbericht ansehen und an Papa oder Mama schicken</button><button data-act="go" data-v="settings">Fortschritt aufs iPhone oder iPad übertragen</button>${storeOk?'':'<p class="warn">Dieser Browser speichert gerade nicht. Der Fortschritt geht beim Schließen verloren.</p>'}</footer>
 </main>`},
 fach(){const F=fa(V.f),Ls=lessons().filter(l=>l.fach===V.f);if(!S.seen.includes(V.f)){S.seen.push(V.f);save()}
-const groups=[];for(const L of Ls){const k=L.kap||'';let g=groups[groups.length-1];if(!g||g.k!==k){g={k,ls:[]};groups.push(g)}g.ls.push(L)}
+const on=hadOn(V.f),many=Ls.filter(l=>!l.own).length>=8;
 const row=L=>{const tr=isTrain(L),W=act(L);return `<button class="row" data-act="go" data-v="lesson" data-id="${esc(L.id)}"><span class="grow"><b>${esc(L.titel)}</b><small>${esc(L.quelle)}${tr?'':` · ${W.length}${zset(L)&&S.pflicht?' Pflichtwörter':' Wörter'}`}</small>${tr?`<span class="tierbar" aria-hidden="true"><i class="tb3" style="width:${histOf([L.id]).pct}%"></i></span>`:tierbar(tierCounts([L]))}</span>${ic('next')}</button>`};
-return `${band(F.n,'home',`<p class="sub">${Ls.length} ${Ls.length===1?'Thema':'Themen'}${groups.length>1?` in ${groups.length} Kapiteln`:''}</p>`)}
-<main class="wrap"><div style="margin-top:22px">${groups.map(g=>`${g.k&&groups.length>1&&!(g.ls.length===1&&g.ls[0].titel===g.k)?`<h2 class="kap">${esc(g.k)}</h2>`:''}${g.ls.map(row).join('')}`).join('')||'<p class="mut">Noch keine Listen.</p>'}</div>
-<p style="margin-top:16px"><button class="btn alt" data-act="newlist" data-f="${esc(V.f)}">${ic('plus')} Eigene Liste für ${esc(F.n)}</button></p></main>`},
+const rowx=L=>L.own?row(L):`<div class="rowx">${row(L)}<div class="hadc"><button class="hadb${S.had[L.id]?' on':''}" data-act="hadtoggle" data-id="${esc(L.id)}" aria-pressed="${!!S.had[L.id]}"><b aria-hidden="true">${S.had[L.id]?'✓':'○'}</b><span>Hatten wir</span></button>${many?`<button class="hadu" data-act="hadupto" data-id="${esc(L.id)}">alles bis hier</button>`:''}</div></div>`;
+const mk=arr=>{const g=[];for(const L of arr){const k=L.kap||'';let x=g[g.length-1];if(!x||x.k!==k){x={k,ls:[]};g.push(x)}x.ls.push(L)}return g};
+const fk=(key,def)=>S.fold[key]==='c'?true:S.fold[key]==='o'?false:def;
+const chev=cl=>`<i class="chev${cl?'':' open'}" aria-hidden="true"></i>`;
+const grp=(g,sec,def)=>{const key='k:'+V.f+':'+sec+':'+g.k,single=!g.k||(g.ls.length===1&&g.ls[0].titel===g.k),cl=!single&&fk(key,def),own=g.ls.filter(l=>!l.own);
+const head=single?'':`<div class="kapr"><button class="kaph" data-act="fold" data-key="${esc(key)}" data-state="${cl?'c':'o'}" aria-expanded="${!cl}">${chev(cl)}<span>${esc(g.k)}</span><small>${g.ls.length} ${g.ls.length===1?'Thema':'Themen'}</small></button>${own.length?`<button class="hadu" data-act="hadkap" data-ids="${esc(own.map(l=>l.id).join(','))}">${own.every(l=>S.had[l.id])?'alle abwählen':'alle ✓'}</button>`:''}</div>`;
+return head+(cl?'':g.ls.map(rowx).join(''))};
+let body,sub;
+if(!on){sub=`${Ls.length} ${Ls.length===1?'Thema':'Themen'}`;body=(Ls.filter(l=>!l.own).length>=4?`<div class="note"><b>Was war schon dran?</b> Tippe bei einem Thema auf „Hatten wir“, sobald es im Unterricht vorkam. Dann zählt der Fortschritt nur diese Themen, und die anderen klappen weg.</div>`:'')+mk(Ls).map(g=>grp(g,'a',false)).join('')}
+else{const dr=Ls.filter(dran),no=Ls.filter(l=>!dran(l)),gd=mk(dr),gn=mk(no),defFold=dr.length>5,nc=fk('noch:'+V.f,true);sub=`${dr.length} von ${Ls.length} Themen dran`;
+body=`<h2 class="kap" style="margin-top:22px">Schon dran <small>${dr.length}</small></h2>`+gd.map((g,i)=>grp(g,'d',defFold&&i<gd.length-1)).join('')+(no.length?`<div class="kapr noch"><button class="kaph" data-act="fold" data-key="${esc('noch:'+V.f)}" data-state="${nc?'c':'o'}" aria-expanded="${!nc}">${chev(nc)}<span>Noch nicht dran</span><small>${no.length}</small></button></div>`+(nc?'':gn.map(g=>grp(g,'n',false)).join('')):'')}
+return `${band(F.n,'home',`<p class="sub">${sub}</p>`)}
+<main class="wrap"><div style="margin-top:22px">${body||'<p class="mut">Noch keine Themen.</p>'}</div>
+<p style="margin-top:16px"><button class="btn alt" data-act="newlist" data-f="${esc(V.f)}">${ic('plus')} Eigene Liste für ${esc(F.n)}</button></p>
+<p style="margin-top:10px"><button class="btn alt" data-act="hadall">Alle Themen als „hatten wir“ markieren</button>${on?' <button class="btn alt" data-act="hadnone">Markierungen entfernen</button>':''}</p></main>`},
 lesson(){const L=byId(V.id);if(!L){V={v:'home'};return VIEWS.home()}
 const F=fa(L.fach),tc=tierCounts([L]),n=L.woerter.length,ph=L.own?getPhoto(L.id):'';
 const dirs=[['f',F.f+' → '+F.t],['b',F.t+' → '+F.f],['mix','Gemischt']];
 if(F.math||L.train)return mathLesson(L,F,n,tc);
 return `${band(L.titel,'fach',`<p class="sub">${esc(L.quelle)}</p><div class="seg" role="group" aria-label="Abfragerichtung">${dirs.map(([k,t])=>`<button data-act="dir" data-v="${k}" aria-pressed="${S.dir===k}">${esc(t)}</button>`).join('')}</div>`)}
 <main class="wrap">
-${rulesBox(L)}
+${focusBanner(L)}${rulesBox(L)}
 ${n?'':'<p class="note">Dieses Thema hat noch keine Wörter.</p>'}
 ${zset(L)?`<h2>Welche Wörter üben?</h2><div class="seg2" role="group" aria-label="Welche Wörter üben?"><button data-act="pflicht" data-v="1" aria-pressed="${S.pflicht}">Nur Pflichtwörter (${n-L.zusatz.length})</button><button data-act="pflicht" data-v="0" aria-pressed="${!S.pflicht}">Alle Wörter (${n})</button></div><p class="mut" style="font-size:14px;margin-top:8px">Pflichtwörter sind im Buch fett gedruckt. Die brauchst du für die Arbeit. Zusatzwörter sind auf den Karten gestrichelt.</p>`:''}
 <h2>Spielmodus wählen</h2><div class="modes">
@@ -9079,7 +9122,7 @@ ${mode('test','test','Probetest','Wie eine Klassenarbeit, mit Note',!n)}
 ${statsBlock(L)}
 <h2>Deine Sammelkarten <small>${tc[3]+tc[4]+tc[5]} von ${act(L).length}${zset(L)&&S.pflicht?' Pflichtwörtern':''} auf Gold oder höher</small></h2>
 <p class="mut">Tippe eine Karte an, um die Bedeutung zu sehen. Jede richtige Antwort lässt sie aufsteigen: ${TIERS.slice(1).join(' → ')}. Ab Silber geht es höchstens eine Stufe pro Tag hoch, damit die Wörter hängen bleiben.</p>
-<div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w)),z=isZ(L,w);return `<button class="wc t${b}${z?' zus':''}" data-act="flipc"><span class="t">${TIERS[b]}${z?' · Zusatz':''}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}${shortForm(L,w)?`<em>${esc(shortForm(L,w))}</em>`:''}</span></button>`}).join('')}</div>
+<div class="deck">${L.woerter.map(w=>{const b=boxOf(cid(L,w)),z=isZ(L,w);return `<button class="wc t${b}${z?' zus':''}${FOCUS[L.id]&&!FOCUS[L.id].has(w[0])?' out':''}" data-act="flipc"><span class="t">${TIERS[b]}${z?' · Zusatz':''}</span><span class="w">${esc(w[0])}</span><span class="m">${esc(w[1])}${shortForm(L,w)?`<em>${esc(shortForm(L,w))}</em>`:''}</span></button>`}).join('')}</div>
 ${L.own?`<h2>Deine Liste</h2>${ph?`<button class="photo" data-act="bigphoto" aria-label="Foto vergrößern"><img src="${esc(ph)}" alt="Foto zur Liste"></button>`:''}<div class="acts"><button class="btn alt" data-act="edit" data-id="${esc(L.id)}">${ic('pen')} Bearbeiten</button><button class="btn alt" data-act="del" data-id="${esc(L.id)}">${ic('trash')} Löschen</button></div>`:''}
 <div style="height:40px"></div></main>`},
 game(){const s=sess,L=byId(s.lid),it=s.q[s.i],blitz=s.mode==='blitz',left=Math.max(0,(s.end||0)-Date.now());
@@ -9222,7 +9265,7 @@ out.push(`SchulArena-Lernbericht${S.name?' von '+S.name:''}, Stand ${fmtD(t)}${t
 out.push(`${S.xp} XP, Level ${lv.L} (${lv.rank}), Serie ${st} ${st===1?'Tag':'Tage'}, ${Object.keys(S.badges).length} Abzeichen`);
 let act=0,xp=0;for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const v=S.days[dkey(d)]||0;if(v){act++;xp+=v}}
 out.push(`Letzte 14 Tage: an ${act} ${act===1?'Tag':'Tagen'} gelernt, ${xp} XP`);
-{const up=arbUpcoming();if(up.length){out.push('','ANSTEHENDE ARBEITEN');for(const a of up){const d=daysTo(a.datum),Ls=arbLessons(a);out.push(`• ${fa(a.fach).n}: ${a.name}, ${dayLbl(d)}${a.datum?' ('+fmtD(a.datum)+')':''}${Ls.length?`, ${arbProg(a)} % sicher`:''}`);const ln=a.notes.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(ln.length)out.push('  Stichpunkte: '+ln.join('; '));if(Ls.length)out.push('  Übt: '+Ls.map(L=>`${L.titel} (${lessonProg(L)} %)`).join(', '))}}}
+{const up=arbUpcoming();if(up.length){out.push('','ANSTEHENDE ARBEITEN');for(const a of up){const d=daysTo(a.datum),Ls=arbLessons(a);out.push(`• ${fa(a.fach).n}: ${a.name}, ${dayLbl(d)}${a.datum?' ('+fmtD(a.datum)+')':''}${Ls.length?`, ${arbProg(a)} % sicher`:''}`);const rg=Ls.filter(L=>a.rng&&a.rng[L.id]&&!isTrain(L)&&(a.rng[L.id].f||a.rng[L.id].t)).map(L=>{const [i,j]=rngIdx(L,a.rng[L.id]);return `${L.titel}: ${L.woerter[i][0]} bis ${L.woerter[j][0]}`});if(rg.length)out.push('  Bereich: '+rg.join('; '));const ln=a.notes.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(ln.length)out.push('  Stichpunkte: '+ln.join('; '));if(Ls.length)out.push('  Übt: '+Ls.map(L=>`${L.titel} (${lessonProg(L)} %)`).join(', '))}}}
 for(const f of faecher()){const F=fa(f),Ls=lessons().filter(l=>l.fach===f),sum=histOf(Ls.map(l=>l.id));
 out.push('',F.n.toUpperCase()+(sum.n?`: ${sum.n} ${sum.n===1?'Runde':'Runden'}, ${sum.pct} % richtig`:': noch nicht geübt'));if(!sum.n)continue;
 const weak=[],good=[];
@@ -9274,15 +9317,16 @@ ${tasks.length?`<h2>Teil ${fpts?'C':'B'}</h2><ol>${tasks.map(sol).join('')}</ol>
 
 function doPrint(html){document.getElementById('sheet').innerHTML=html;try{window.print()}catch(e){toast('Drucken klappt in diesem Browser leider nicht.')}}
 function printSheet(L){doPrint(sheetHTML(L))}
-function arbLink(a){const o={i:a.id,f:a.fach,n:a.name,d:a.datum,t:a.notes,l:a.lids};return location.href.split('#')[0]+'#arb='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function arbLink(a){const o={i:a.id,f:a.fach,n:a.name,d:a.datum,t:a.notes,l:a.lids,r:a.rng||{}};return location.href.split('#')[0]+'#arb='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function arbFromHash(){const m=/^#arb=([\w-]+)$/.exec(location.hash||'');if(!m)return;try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));
 if(!o||typeof o.i!=='string'||typeof o.f!=='string'||!faecher().includes(o.f))return;
-const c={id:o.i.slice(0,20),fach:o.f.slice(0,30),name:String(o.n||'Arbeit').slice(0,40),datum:/^\d{4}-\d\d-\d\d$/.test(o.d||'')?o.d:'',notes:String(o.t||'').slice(0,800),lids:(Array.isArray(o.l)?o.l:[]).map(x=>String(x).slice(0,40)).filter(x=>byId(x)).slice(0,60),u:Date.now()};
+const c={id:o.i.slice(0,20),fach:o.f.slice(0,30),name:String(o.n||'Arbeit').slice(0,40),datum:/^\d{4}-\d\d-\d\d$/.test(o.d||'')?o.d:'',notes:String(o.t||'').slice(0,800),lids:(Array.isArray(o.l)?o.l:[]).map(x=>String(x).slice(0,40)).filter(x=>byId(x)).slice(0,60),rng:cleanRng(o.r),u:Date.now()};
 try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 const i=S.arb.findIndex(x=>x.id===c.id);
 ask(`Arbeit „${c.name}“ (${fa(c.fach).n}) ${i>=0?'aktualisieren':'übernehmen'}? Dein Lernfortschritt bleibt, wie er ist.`,i>=0?'Aktualisieren':'Übernehmen',()=>{if(i>=0)S.arb[i]=c;else S.arb.push(c);save();go('arbview',{id:c.id});toast('Arbeit übernommen.')})}catch(e){}}
+function inArb(a,fn){const o=FOCUS;FOCUS=focusOf(a);try{return fn()}finally{FOCUS=o}}
 function printArb(a){const Ls=arbLessons(a).filter(L=>L.woerter.length||L.gen||L.aufgaben.length);if(!Ls.length)return toast('Wähle zuerst Themen für diese Arbeit aus.');
-const parts=Ls.map(L=>sheetHTML(L).split('<div class="sol">')),tests=parts.map((x,i)=>(i?'<div style="break-before:page"></div>':'')+x[0]).join(''),sols=parts.map((x,i)=>'<div class="sol">'+x[1].replace('<h1>Lösungen</h1>',`<h1>Lösungen: ${esc(Ls[i].titel)}</h1>`)).join('');
+const parts=Ls.map(L=>inArb(a,()=>sheetHTML(L)).split('<div class="sol">')),tests=parts.map((x,i)=>(i?'<div style="break-before:page"></div>':'')+x[0]).join(''),sols=parts.map((x,i)=>'<div class="sol">'+x[1].replace('<h1>Lösungen</h1>',`<h1>Lösungen: ${esc(Ls[i].titel)}</h1>`)).join('');
 doPrint(tests+sols)}
 /* ---------- Fortschritt übertragen ---------- */
 function b64e(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)}
@@ -9303,20 +9347,32 @@ for(const[k,v]of Object.entries(o.syn||{})){if(!Array.isArray(v)||k.length>120)c
 if(Array.isArray(o.ovr)){const have=new Set(S.ovr.map(x=>x.w+'|'+x.g));for(const x of o.ovr){if(!x||typeof x!=='object')continue;const c={d:String(x.d||'').slice(0,10),l:String(x.l||'').slice(0,40),w:String(x.w||'').slice(0,60),a:String(x.a||'').slice(0,60),g:String(x.g||'').slice(0,40)};if(!have.has(c.w+'|'+c.g)){S.ovr.push(c);have.add(c.w+'|'+c.g)}}if(S.ovr.length>30)S.ovr.length=30}
 if(Array.isArray(o.seen))for(const f of o.seen)if(typeof f==='string'&&f.length<30&&!S.seen.includes(f))S.seen.push(f);
 if(Array.isArray(o.lastErr)){const have=new Set(S.lastErr.map(x=>x.p+'|'+x.g));for(const x of o.lastErr){if(!x||typeof x!=='object')continue;const c={d:String(x.d||'').slice(0,10),l:String(x.l||'').slice(0,40),p:String(x.p||'').slice(0,90),g:String(x.g||'').slice(0,60),a:String(x.a||'').slice(0,120)};if(!have.has(c.p+'|'+c.g)){S.lastErr.push(c);have.add(c.p+'|'+c.g)}}S.lastErr.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);if(S.lastErr.length>30)S.lastErr.length=30}
-if(Array.isArray(o.arb))for(const x of o.arb){if(!x||typeof x.id!=='string'||typeof x.fach!=='string')continue;const c={id:x.id.slice(0,20),fach:x.fach.slice(0,30),name:String(x.name||'Arbeit').slice(0,40),datum:/^\d{4}-\d\d-\d\d$/.test(x.datum||'')?x.datum:'',notes:String(x.notes||'').slice(0,800),lids:(Array.isArray(x.lids)?x.lids:[]).map(l=>String(l).slice(0,40)).slice(0,60),u:num(x.u)};const ex=S.arb.find(y=>y.id===c.id);if(!ex)S.arb.push(c);else if(c.u>(ex.u||0))Object.assign(ex,c)}
+if(o.had&&typeof o.had==='object')for(const k in o.had){if(o.had[k]&&typeof k==='string'&&k.length<60)S.had[k]=1}
+if(Array.isArray(o.arb))for(const x of o.arb){if(!x||typeof x.id!=='string'||typeof x.fach!=='string')continue;const c={id:x.id.slice(0,20),fach:x.fach.slice(0,30),name:String(x.name||'Arbeit').slice(0,40),datum:/^\d{4}-\d\d-\d\d$/.test(x.datum||'')?x.datum:'',notes:String(x.notes||'').slice(0,800),lids:(Array.isArray(x.lids)?x.lids:[]).map(l=>String(l).slice(0,40)).slice(0,60),rng:cleanRng(x.rng),u:num(x.u)};const ex=S.arb.find(y=>y.id===c.id);if(!ex)S.arb.push(c);else if(c.u>(ex.u||0))Object.assign(ex,c)}
 if(!S.name&&o.name)S.name=String(o.name).slice(0,24)}
 
 /* ---------- Aktionen ---------- */
-function go(v,p){V=Object.assign({v},p||{});render();window.scrollTo(0,0)}
+function go(v,p){if(['home','fach','arbliste','arbedit','arbview','settings','bericht'].includes(v))clearFocus();V=Object.assign({v},p||{});render();window.scrollTo(0,0)}
 const ACT={
 go:(v,b)=>go(v,{f:b.dataset.f,id:b.dataset.id}),
-arbnew:()=>{adraft={id:'',fach:'ma',name:'',datum:'',notes:'',lids:[]};go('arbedit')},
-arbedit:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;adraft={id:a.id,fach:a.fach,name:a.name,datum:a.datum||'',notes:a.notes||'',lids:(a.lids||[]).slice()};go('arbedit')},
+arbnew:()=>{adraft={id:'',fach:'ma',name:'',datum:'',notes:'',lids:[],rng:{},ro:{}};go('arbedit')},
+arbedit:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;adraft={id:a.id,fach:a.fach,name:a.name,datum:a.datum||'',notes:a.notes||'',lids:(a.lids||[]).slice(),rng:JSON.parse(JSON.stringify(a.rng||{})),ro:{}};go('arbedit')},
 arbsuggest:()=>{const d=adraft;if(!d)return;const m=arbMatch(d.fach,d.notes+' '+d.name).slice(0,5);if(!m.length)return toast('Dazu habe ich kein passendes Thema gefunden. Wähle es selbst aus.');d.lids=[...new Set(d.lids.concat(m))];render();toast(m.length+' Themen markiert.')},
 arbshare:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(!a)return;const u=arbLink(a);
 if(navigator.share){navigator.share({title:'Arbeit: '+a.name,text:'Arbeit für SchulArena:',url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(u).then(()=>toast('Link kopiert. Auf dem anderen Gerät öffnen.'),()=>toast('Kopieren klappt hier nicht.'))}catch(e){toast('Kopieren klappt hier nicht.')}}},
+goarb:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.arb);if(!a)return;FOCUS=focusOf(a);focusArbId=a.id;go('lesson',{id:b.dataset.id})},
+focusoff:()=>{keepY(()=>{clearFocus();render()})},
+rngopen:(v,b)=>{if(!adraft)return;adraft.ro[b.dataset.id]=1;keepY(render)},
+rngreset:(v,b)=>{if(!adraft)return;delete adraft.rng[b.dataset.id];delete adraft.ro[b.dataset.id];keepY(render)},
+arbrange:()=>{const d=adraft;if(!d)return;const Ls=lessons().filter(l=>l.fach===d.fach&&!l.extra&&!l.own);let i=Ls.findIndex(l=>l.id===document.getElementById('ar-tf').value),j=Ls.findIndex(l=>l.id===document.getElementById('ar-tt').value);if(i<0||j<0)return;if(i>j){const t=i;i=j;j=t}const ids=Ls.slice(i,j+1).map(l=>l.id);d.lids=[...new Set(d.lids.concat(ids))];keepY(render);toast(ids.length+' Themen markiert.')},
+hadtoggle:(v,b)=>{const L=byId(b.dataset.id);if(!L)return;const was=hadOn(L.fach);if(S.had[L.id])delete S.had[L.id];else S.had[L.id]=1;save();keepY(render);if(!was&&hadOn(L.fach))toast('Die anderen Themen sind jetzt unter „Noch nicht dran“.')},
+hadupto:(v,b)=>{const L=byId(b.dataset.id);if(!L)return;const Ls=lessons().filter(l=>l.fach===L.fach&&!l.own&&!l.extra),i=Ls.findIndex(l=>l.id===L.id);Ls.slice(0,i+1).forEach(l=>{S.had[l.id]=1});save();keepY(render);toast((i+1)+' Themen als „hatten wir“ markiert.')},
+hadkap:(v,b)=>{const ids=(b.dataset.ids||'').split(',').filter(Boolean),all=ids.every(id=>S.had[id]);ids.forEach(id=>{if(all)delete S.had[id];else S.had[id]=1});save();keepY(render)},
+hadall:()=>{lessons().filter(l=>l.fach===V.f&&!l.own&&!l.extra).forEach(l=>{S.had[l.id]=1});save();keepY(render)},
+hadnone:()=>{lessons().filter(l=>l.fach===V.f).forEach(l=>{delete S.had[l.id]});save();keepY(render)},
+fold:(v,b)=>{S.fold[b.dataset.key]=b.dataset.state==='c'?'o':'c';save();keepY(render)},
 arbprint:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(a)printArb(a)},
-arbtest:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id),L=a&&arbWeak(a);if(!L)return toast('Wähle zuerst Themen für diese Arbeit aus.');go('lesson',{id:L.id});startSession('test',L.id)},
+arbtest:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id),L=a&&arbWeak(a);if(!L)return toast('Wähle zuerst Themen für diese Arbeit aus.');FOCUS=focusOf(a);focusArbId=a.id;go('lesson',{id:L.id});startSession('test',L.id)},
 arbdel:(v,b)=>{const id=b.dataset.id;ask('Diese Arbeit wirklich löschen? Dein Lernfortschritt bleibt erhalten.','Löschen',()=>{S.arb=S.arb.filter(x=>x.id!==id);save();go('home')})},
 back:v=>{if(v==='fach'){const L=byId(V.id);go('fach',{f:L?L.fach:'la'})}else{draft=null;go(v||'home')}},
 dir:v=>{S.dir=v;save();render()},
@@ -9384,7 +9440,10 @@ else if(a==='arbsave')saveArb();
 else if(a==='setname'){const el=document.getElementById('nm'),n=el?el.value.trim().slice(0,24):'';if(n){S.name=n;save();render();toast('Hallo, '+n+'!')}}});
 app.addEventListener('input',e=>{if(V.v!=='edit'||!draft)return;const t=e.target;if(t.id==='ol-name')draft.name=t.value;else if(t.id==='ol-other')draft.other=t.value;else if(t.id==='ol-words'){draft.text=t.value;const c=document.getElementById('cnt');if(c)c.textContent=parseWords(t.value).length+' Wörter erkannt'}});
 app.addEventListener('input',e=>{if(V.v!=='arbedit'||!adraft)return;const t=e.target;if(t.id==='ar-name')adraft.name=t.value;else if(t.id==='ar-notes')adraft.notes=t.value;else if(t.id==='ar-date')adraft.datum=t.value});
-app.addEventListener('change',e=>{if(V.v!=='arbedit'||!adraft)return;const t=e.target;if(t.id==='ar-fach'){adraft.fach=t.value;adraft.lids=[];render()}else if(t.id==='ar-date')adraft.datum=t.value;else if(t.classList.contains('ar-l')){const i=adraft.lids.indexOf(t.value);if(t.checked&&i<0)adraft.lids.push(t.value);else if(!t.checked&&i>=0)adraft.lids.splice(i,1)}});
+app.addEventListener('change',e=>{if(V.v!=='arbedit'||!adraft)return;const t=e.target,d=adraft;if(t.id==='ar-fach'){d.fach=t.value;d.lids=[];d.rng={};d.ro={};render()}else if(t.id==='ar-date')d.datum=t.value;
+else if(t.classList.contains('ar-l')){const i=d.lids.indexOf(t.value);if(t.checked&&i<0)d.lids.push(t.value);else if(!t.checked&&i>=0){d.lids.splice(i,1);delete d.rng[t.value]}keepY(render)}
+else if(t.classList.contains('ar-rf')||t.classList.contains('ar-rt')){const r=d.rng[t.dataset.id]=d.rng[t.dataset.id]||{f:'',t:''};r[t.classList.contains('ar-rf')?'f':'t']=t.value;keepY(render)}
+else if(t.classList.contains('ar-pf')||t.classList.contains('ar-pt')){const L=byId(t.dataset.id);if(!L||!L.pg)return;const r=d.rng[L.id]=d.rng[L.id]||{f:'',t:''},from=t.classList.contains('ar-pf');if(!t.value)r[from?'f':'t']='';else{const p=+t.value,k=from?L.pg.findIndex(x=>x===p):L.pg.length-1-[...L.pg].reverse().findIndex(x=>x===p);r[from?'f':'t']=L.woerter[k][0]}keepY(render)}});
 app.addEventListener('change',e=>{if(V.v!=='edit'||!draft)return;const t=e.target;if(t.id==='ol-fach'){draft.fach=t.value;render()}else if(t.id==='ol-photo'&&t.files&&t.files[0]){loadPhoto(t.files[0]).then(d=>{if(draft){draft.photo=d;render()}},()=>toast('Das Foto konnte nicht geladen werden.'))}});
 render();
 arbFromHash();window.addEventListener('hashchange',arbFromHash);
