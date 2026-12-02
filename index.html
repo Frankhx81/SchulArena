@@ -9373,7 +9373,7 @@ hadnone:()=>{lessons().filter(l=>l.fach===V.f).forEach(l=>{delete S.had[l.id]});
 fold:(v,b)=>{S.fold[b.dataset.key]=b.dataset.state==='c'?'o':'c';save();keepY(render)},
 arbprint:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id);if(a)printArb(a)},
 arbtest:(v,b)=>{const a=S.arb.find(x=>x.id===b.dataset.id),L=a&&arbWeak(a);if(!L)return toast('Wähle zuerst Themen für diese Arbeit aus.');FOCUS=focusOf(a);focusArbId=a.id;go('lesson',{id:L.id});startSession('test',L.id)},
-arbdel:(v,b)=>{const id=b.dataset.id;ask('Diese Arbeit wirklich löschen? Dein Lernfortschritt bleibt erhalten.','Löschen',()=>{S.arb=S.arb.filter(x=>x.id!==id);save();go('home')})},
+arbdel:(v,b)=>{const id=b.dataset.id;ask('Diese Arbeit wirklich löschen? Dein Lernfortschritt bleibt erhalten.','Löschen',()=>{const x=S.arb.find(y=>y.id===id);if(x&&x.sh)S.fold['hide:'+id]=1;S.arb=S.arb.filter(x=>x.id!==id);save();go('home')})},
 back:v=>{if(v==='fach'){const L=byId(V.id);go('fach',{f:L?L.fach:'la'})}else{draft=null;go(v||'home')}},
 dir:v=>{S.dir=v;save();render()},
 pflicht:v=>{S.pflicht=v==='1';save();render()},
@@ -9447,6 +9447,10 @@ else if(t.classList.contains('ar-pf')||t.classList.contains('ar-pt')){const L=by
 app.addEventListener('change',e=>{if(V.v!=='edit'||!draft)return;const t=e.target;if(t.id==='ol-fach'){draft.fach=t.value;render()}else if(t.id==='ol-photo'&&t.files&&t.files[0]){loadPhoto(t.files[0]).then(d=>{if(draft){draft.photo=d;render()}},()=>toast('Das Foto konnte nicht geladen werden.'))}});
 render();
 arbFromHash();window.addEventListener('hashchange',arbFromHash);
+function loadShared(){try{fetch('arbeiten.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const ids=new Set();let ch=false;for(const x of j){if(!x||typeof x!=='object'||!x.id||!byId0(x.lids))continue;const id='sh-'+String(x.id).slice(0,30);ids.add(id);if(S.fold['hide:'+id])continue;const n={id,fach:String(x.fach||''),name:String(x.name||'Arbeit').slice(0,40),datum:/^\d{4}-\d{2}-\d{2}$/.test(x.datum||'')?x.datum:'',notes:String(x.notes||'').slice(0,800),lids:(Array.isArray(x.lids)?x.lids:[]).map(l=>String(l).slice(0,40)).filter(l=>byId(l)).slice(0,60),rng:cleanRng(x.rng),u:1,sh:1};const i=S.arb.findIndex(y=>y.id===id);if(i<0){S.arb.push(n);ch=true}else if(JSON.stringify(S.arb[i])!==JSON.stringify(n)){S.arb[i]=n;ch=true}}
+const k=S.arb.length;S.arb=S.arb.filter(y=>!y.sh||ids.has(y.id));if(S.arb.length!==k)ch=true;if(ch){save();if(['home','arbliste','arbview'].includes(V.v)&&!adraft)render()}}).catch(()=>{})}catch(e){}}
+function byId0(l){return Array.isArray(l)}
+loadShared();
 }
 </script>
 </body>
