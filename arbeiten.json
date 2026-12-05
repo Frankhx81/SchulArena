@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "musik-2026-12-07",
+    "fach": "mu",
+    "name": "Musik-Klassenarbeit",
+    "datum": "2026-12-07",
+    "notes": "Kapitel 2: Instrumentenschrank (Buch S. 25)\nKapitel 2: Melodiepuzzle zu im Unterricht gesungenen Liedern\nKapitel 3: Rhythmen erkennen\nKapitel 3: Rhythmusbausteine Textzeilen zuordnen\nKapitel 3: Rhythmus eines gesprochenen Textes notieren (schwierigste Anforderung)\nKapitel 6a: Taktarten hören und erfassen\nKapitel 6a: Liedanfänge – Taktart, Voll- oder Auftakt, Taktstriche setzen (schwierigste Anforderung)\nKapitel 8: Pausenzeichen",
+    "lids": ["mu-k2", "mu-k3", "mu-k6", "mu-k8"],
+    "rng": {}
+  }
+]
