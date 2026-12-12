@@ -18,7 +18,7 @@
     "fach": "ma",
     "name": "Mathe-Arbeit Natürliche Zahlen",
     "datum": "",
-    "notes": "Addition und Subtraktion (S. 55 Nr. 10; S. 56 Nr. 18, 19)\nMultiplikation und Division (S. 66 Nr. 2, 3; S. 69 Nr. 3; S. 70 Nr. 10; S. 63 Nr. 8, 10)\nTerme aufstellen und berechnen, Fachbegriffe (S. 77 Nr. 2–5)\nRechengesetze, Distributivgesetz (S. 84 Nr. 4)\nPotenzen (S. 86 Nr. 1, 2)\nTeiler und Vielfache (S. 96 Nr. 4a)\nPrimzahlen (S. 98 Nr. 2a, 5a, 6a)\nFachbegriffe: Summand, Summe, Minuend, Subtrahend, Differenz, Faktor, Produkt, Dividend, Divisor, Quotient, Term, Potenz, Teiler, Vielfaches, Primzahl",
+    "notes": "Addition und Subtraktion (S. 55 Nr. 10; S. 56 Nr. 18, 19)\nMultiplikation und Division (S. 66 Nr. 2, 3; S. 69 Nr. 3; S. 70 Nr. 10; S. 63 Nr. 8, 10)\nTerme aufstellen und berechnen, Fachbegriffe (S. 77 Nr. 2–5)\nRechengesetze, Distributivgesetz (S. 84 Nr. 4)\nPotenzen (S. 86 Nr. 1, 2)\nTeiler und Vielfache (S. 96 Nr. 4a)\nPrimzahlen (S. 98 Nr. 2a, 5a, 6a)\nFachbegriffe: Summand, Summe, Minuend, Subtrahend, Differenz, Faktor, Produkt, Dividend, Divisor, Quotient, Term, Potenz, Teiler, Vielfaches, Primzahl\nBist du fit? (Buch S. 101–102): gemischte Aufgaben zu allen Themen",
     "lids": [
       "ma-addsub",
       "ma-multdiv",
@@ -26,7 +26,8 @@
       "ma-gesetze",
       "ma-distributiv",
       "ma-potenzen",
-      "ma-teiler"
+      "ma-teiler",
+      "ma-fit"
     ],
     "rng": {}
   }
