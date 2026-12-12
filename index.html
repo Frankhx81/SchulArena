@@ -238,6 +238,7 @@ html,body{background:#fff!important;color:#000!important}
 #sheet ol{padding-left:22px;margin:0}
 #sheet li{margin-bottom:14px;break-inside:avoid}
 #sheet .big{font-size:13.5pt;font-weight:700;margin:4px 0}
+#sheet .kl::after{content:'';display:block;clear:both}#sheet .kl .kq{width:41%;float:left}#sheet .kar{float:right;width:56%;height:28mm;border:1px solid #9bb;background-color:#fff;background-image:linear-gradient(#bcd 1px,transparent 1px),linear-gradient(90deg,#bcd 1px,transparent 1px);background-size:5mm 5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #sheet .ln{border-bottom:1px solid #888;height:26px}
 #sheet .pt{color:#444;font-size:10pt;white-space:nowrap}
 #sheet .sw{justify-content:flex-start}#sheet .swt{flex:0 0 70px}#sheet .swt i{height:40px;border:1px solid #888}
@@ -9495,7 +9496,7 @@ return out.join('\n')}
 function mathHTML(L){const F=fa(L.fach),nums=genRound(L,14).filter(x=>x.t==='num').slice(0,8),ch=taskRound(L,nums.length?4:6).concat(genRound(L,12).filter(x=>x.t==='choice').slice(0,nums.length?2:5)),max=nums.length+ch.length;
 return `<h1>Probearbeit ${esc(F.n)}: ${esc(L.titel)}</h1>
 <div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
-${nums.length?`<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf.</p><ol>${nums.map(t=>`<li>${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></li>`).join('')}</ol>`:''}
+${nums.length?`<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf.</p><ol>${nums.map(t=>`<li class="kl"><div class="kq">${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></div><div class="kar"></div></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(t=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.sw?swRow(t.sw,t.swl):''}${t.svg?`<div class="gsvg">${t.svg}</div>`:''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>`:''}
 <div class="sol"><h1>Lösungen</h1>${nums.length?`<h2>Teil A</h2><ol>${nums.map(t=>`<li><b>${esc(t.q)}: ${fmtN(t.a)}</b> <span class="small">${esc(t.why)}</span></li>`).join('')}</ol>`:''}
 ${ch.length?`<h2>Teil ${nums.length?'B':'A'}</h2><ol>${ch.map(t=>`<li><b>${esc(t.a)}</b> <span class="small">${esc(t.why||'')}</span></li>`).join('')}</ol>`:''}
@@ -9539,7 +9540,7 @@ function inArb(a,fn){const o=FOCUS;FOCUS=focusOf(a);try{return fn()}finally{FOCU
 function mixArbHTML(a,Ls){const nums=[],ch=[];for(const L of Ls){const g=inArb(a,()=>genRound(L,L.mix?24:10));const n=g.filter(x=>x.t==='num').slice(0,L.mix?8:2),c=g.filter(x=>x.t==='choice').slice(0,L.mix?2:1),ta=L.gen?[]:taskRound(L,2);n.forEach(x=>nums.push({t:x,L}));c.concat(ta).slice(0,n.length?1:3).forEach(x=>ch.push({t:x,L}))}
 const max=nums.length+ch.length,F=fa(a.fach);
 return `<h1>Probearbeit ${esc(F.n)}: ${esc(a.name)}</h1><div class="meta"><span>Name:</span><span>Datum:</span><span>Punkte: &nbsp;&nbsp;&nbsp; / ${max}</span></div>
-<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf. Es kommen Aufgaben zu allen Themen der Arbeit dran.</p><ol>${nums.map(({t})=>`<li>${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></li>`).join('')}</ol>
+<h2>Teil A: Rechnen <span class="pt">(${nums.length} P.)</span></h2><p class="small">Schreibe den Rechenweg auf. Es kommen Aufgaben zu allen Themen der Arbeit dran.</p><ol>${nums.map(({t})=>`<li class="kl"><div class="kq">${t.ask?`<span class="small">${esc(t.ask)}</span>`:''}<p class="big">${esc(t.q)}</p><div class="ln"></div><div class="ln"></div></div><div class="kar"></div></li>`).join('')}</ol>
 <h2 style="break-before:page">Teil B: Ankreuzen <span class="pt">(${ch.length} P.)</span></h2><ol>${ch.map(({t})=>`<li><p class="big" style="font-size:12.5pt">${esc(t.q)}</p>${t.svg?`<div class="gsvg">${t.svg}</div>`:''}<p>${t.o.map(o=>'☐ '+esc(o)).join(' &nbsp;&nbsp; ')}</p></li>`).join('')}</ol>
 <div class="sol"><h1>Lösungen zum Selbstkontrollieren</h1><h2>Teil A</h2><ol>${nums.map(({t,L})=>`<li><b>${t.q.length>46?'':esc(t.q)+': '}${fmtN(t.a)}</b> <span class="small">${esc(t.why)} <i>(${esc(L.titel)})</i></span></li>`).join('')}</ol>
 <h2>Teil B</h2><ol>${ch.map(({t,L})=>`<li><b>${esc(t.a)}</b> <span class="small">${esc(t.why||'')} <i>(${esc(L.titel)})</i></span></li>`).join('')}</ol>
